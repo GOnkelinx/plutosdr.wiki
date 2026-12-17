@@ -1,0 +1,88 @@
+## 0.1.7
+
+*2026-12-17*
+
+- **Band plan**: a coloured strip under the waterfall shows what the frequencies are used for, from 150 kHz to 6 GHz: amateur bands with their parts, broadcast, aviation, maritime, CB and PMR446, mobile phone, satellites and more. Tap the strip for a list; a tap on a line tunes to it and sets the mode. Also in BAND > Band plan.
+- **Your own band plan**: the plan is a text file (bandplan.txt) that you can change; an update never overwrites your changes. Settings > Receive switches the strip on or off and reads the file again.
+- **Service log**: also contains the band plan.
+- **Radio pulled out**: after plugging it in again the radio (ADALM-Pluto, LimeSDR, HackRF, RTL-SDR) starts again by itself, with the same frequency, gain and mode. Transmitting stays off until you start it.
+
+## 0.1.6
+
+*2026-12-17*
+
+- **Service log**: the program keeps a log to find the cause of problems, with extra attention for sound and microphone. Settings tab Update exports it as one file, together with your settings (without passwords and keys): to a USB stick on the Raspberry Pi, to a folder on the PC.
+- **Release notes**: those of the installed version can be read at any time, also without a newer version (settings tab Update).
+- **PC**: after a double click the program now also comes back when it restarts by itself, for example after changing the language.
+- **About**: also shows the computer (system, memory, free memory, storage, temperature) and the connected devices.
+- **Test**: a new settings tab checks what is connected: radio, speed of its connection, sound, microphone, touch screen, knobs, GPS, internet, Bluetooth, camera, USB stick, storage and power supply. It says what to do when something does not work. Nothing is transmitted.
+- **Camera** (Raspberry Pi): internal video channels no longer appear in the DATV camera list as USB cameras.
+- **Volume**: a second slider sets the own volume of the headset or sound card, which is often at half. It is remembered.
+
+## 0.1.5
+
+*2026-12-17*
+
+- **Decoder view**: the bar above the spectrum (CENTER / FIX, HOLD, speed, reference level, averaging, peak hold, look) is now there too, with shorter names.
+- **Spectrum**: tap the text at the top right (such as 200 kHz / 10 dB) for the next span: narrower each time, after 16 kHz the full width again.
+- **Transmit power**: remembered, also after a restart, separately for the radio, the decoders, DATV and each instrument, and for each kind of radio. Nothing transmits by itself.
+- **Mouse wheel**: with the pointer on VOLUME, TX POWER, SQL or PRE-GAIN the wheel changes that value.
+- **Spectrum / waterfall**: drag the border between them up or down; double tap = the normal place.
+- **Clock**: the date and the texts beside the time no longer move with every second.
+- **Settings**: a copy is made before every update, and settings of an earlier version in another place are taken over. Settings tab Update has a button for the factory settings; you can put your own settings back afterwards.
+
+## 0.1.4
+
+*2026-12-17*
+
+- **Update tab**: shows which radio is in use and its firmware version (ADALM-Pluto, LimeSDR, HackRF One; an RTL-SDR has none).
+- **Keyboard**: the arrow keys move through all menus and screens, **Enter** chooses, **Esc** closes a menu.
+- **Mouse**: the wheel scrolls the list under the pointer (now also in the Windows version); scroll bars are wider and can be dragged.
+- **Settings**: the tab bar always follows the open tab; arrows at its ends show that there are more tabs.
+- **Menus**: the keys fill the whole width in straight columns.
+- **CTCSS**: the tones for receive and transmit moved from the settings to the squelch window (tap **SQL** in mode FM). With a receive tone the tone alone opens the squelch; the level counts again when it is off.
+- **PRE-GAIN** (was GAIN): now a label at the top. Tap = slider, double tap = 0 dB, red = 0 dB. Its old key is empty for now.
+- **Broadcast FM (WFM)**: RDS (station name, kind of programme, radio text) at the bottom of the waterfall, and stereo sound; the STEREO / MONO label switches.
+- **Headset**: hold **Volume +** or **Volume -** and the volume keeps changing.
+- **Spectrum and waterfall**: new look (line, white or coloured), a frequency scale, peak hold, hold, speed, reference level, averaging and CENTER / FIX in a bar above it. Zooming in now really measures finer, down to 16 kHz wide.
+- **Red line**: returns to the middle of the screen when you let go or stop turning; spectrum and waterfall move along. Signals in the waterfall no longer jump sideways a little when you tune.
+- **Windows version**: no longer stops when Windows switches to another sound device.
+
+## 0.1.3
+
+*2026-12-16*
+
+- **USB keyboard and mouse**: they now also work when plugged in while the program runs. The keyboard types letters, digits and accents in the layout of the Raspberry Pi (AZERTY, QWERTY ...).
+- **Mouse**: a normal arrow as pointer; the wheel scrolls lists and tunes.
+- **Keypad**: on an AZERTY keyboard the digit row works without Shift.
+- **Privacy**: keys of a keyboard are no longer written to the system log.
+- **Band**: **Custom frequency...** in the list lets you type any frequency.
+
+## 0.1.2
+
+*2026-12-16*
+
+- **Raspberry Pi OS Trixie**: the program now runs on the current Raspberry Pi OS Lite (64-bit). There are no new versions for Bookworm (Legacy) any more.
+- **Help**: the installation page is about Trixie.
+- **Updates**: an older version can never be installed over a newer one.
+
+## 0.1.1
+
+*2026-12-16*
+
+A small version, also to try out updating.
+- **Welcome screen**: shows the callsign of the maker, ON4BDH; your own callsign is shown large once it is filled in.
+- **Help**: clearer instructions for installing on a Raspberry Pi.
+- **Updates**: choose how often the program looks for a new version: never, 1 hour, 1 day, 7 days or 1 month.
+
+## 0.1.0
+
+*2026-12-16*
+
+First release for the Raspberry Pi.
+- Receiver and transmitter for the ADALM-Pluto, LimeSDR, HackRF One and RTL-SDR.
+- **Digital modes**: CW, FT8, FT4, WSPR, JS8, PSK, RTTY, SSTV, APRS, MeshCore, Meshtastic and more.
+- **DATV** for QO-100, also with a camera; the camera picture can be rotated.
+- **Measuring instruments**: spectrum analyser, generator, network analyser, power meter, tester.
+- **World clock** with day and night: tap a clock.
+- **Updates** from inside the program: Settings, tab Update.
