@@ -12,7 +12,7 @@ Nothing is ever transmitted until you allow it yourself in **MENU > Settings > T
 ## The basics of every screen
 
 - **?** opens the help of the screen you see. It is the same text as in this wiki.
-- **MENU** goes to the settings, the measuring instruments and DATV.
+- **MENU** goes to the settings, the measuring instruments, DATV and DAB+ radio.
 - Mouse and keyboard work too: the wheel tunes, or changes the value under the pointer.
 - Everything you choose is remembered, also after an update.
 

@@ -41,7 +41,7 @@ matching part of this page. Tapping the dark area beside a popup also closes it.
 | **7** | CLEAR PEAK | Starts the peak hold again. |
 | **8** | LINE / WHITE / COLOUR | The look of the spectrum. |
 | **9** | Spectrum | Tap or drag to tune to a signal. The red line is the receive frequency, the green band what you hear. |
-| **10** | Span | Tap = the next, narrower span. After 16 kHz the full width again. |
+| **10** | Span | Tap = the next, narrower span. After 2 kHz the full width again. |
 | **11** | Border | Drag up or down to give spectrum or waterfall more room. Double tap = normal. |
 | **12** | Waterfall | The signals of the last time, newest at the top. Tap or drag to tune. |
 | **13** | RDS | Only in WFM: name, programme type and text of the station. |
@@ -140,7 +140,8 @@ The box at the top right shows the transmit frequency:
   transmitting is disabled in the settings, or "this device cannot transmit".
 - While transmitting: **TRANSMIT 0:12 / 3:00**, the time on the air and the transmit timeout.
 - **Tap the box** to type the transmit frequency on the keypad; the shift becomes transmit
-  minus receive frequency. With a transverter split profile the shift is set in that profile.
+  minus receive frequency. With a transverter split profile (QO-100) the shift is set in that profile and
+  the repeater shift does not count.
 - In the spectrum an orange line marks the transmit frequency when it differs from the
   receive frequency, and while transmitting.
 
@@ -161,6 +162,9 @@ When the connection is lost (USB cable pulled out) a message appears and **no ra
 the radio in again and it starts by itself, with the same frequency, gain and mode. An ADALM-Pluto
 needs about half a minute for that. Transmitting never starts again by itself. The program also waits
 for a radio that is not ready yet when the program starts.
+
+Does it say **Demo** (orange), no radio is in use: you see demo signals and nothing is really
+transmitted. Without a choice of your own the program switches over as soon as there is a radio.
 
 ### On the screen: Station and radio box
 
@@ -185,8 +189,9 @@ for a radio that is not ready yet when the program starts.
   of them higher; both stay visible. Double tap = the normal place. It is remembered, separately for
   the decoder view.
 - Under the waterfall: the frequency scale in MHz. In the spectrum: the level at the top and the
-  bottom (dB), and at the right the distance between the grid lines. Tap that text for the next
-  span: narrower each time, after 16 kHz the full width again.
+  bottom (dB), and at the right the span (the same value as on the **SPECTRUM** key) and the 10 dB
+  between the grid lines. Tap that text for the next span: narrower each time, after 2 kHz the
+  full width again.
 - The colours follow the noise floor (automatic). A fixed range is set in Settings > Receive.
 - Messages (errors, transmit stops, decoder hints) appear top left over the waterfall for a
   few seconds.
@@ -232,12 +237,34 @@ CTCSS), **WFM** (broadcast FM), **USB**, **LSB** or **CW**.
 ## Band
 
 A list of bands and services with their usual mode: 160 m to 6 m, 4 m, FM broadcast,
-Airband, 2 m, Marine VHF, 70 cm, PMR446 and 23 cm. A tap tunes to the frequency shown and
-sets the mode. The key shows the band you are in, from the [band plan](Transceiver#band-plan). With a transverter profile
-such as QO-100 the key shows that band plan instead.
+Airband, 2 m, Marine VHF, 70 cm, PMR446 and 23 cm. A tap tunes to a usual frequency of that band and
+sets the mode. The key shows the band you are in, from the [band plan](Transceiver#band-plan). With the
+QO-100 profile it shows QO-100 NB or WB.
+
+**Inside the band**: after a tap on a band you can tune from its beginning to its end, not further, and
+transmitting outside it is refused (also with a repeater shift). At the edge a message appears. The limit is
+gone after **Custom frequency...**, after holding a digit of the frequency and typing one, or when you choose a
+frequency elsewhere in the band plan. The chosen band is blue in the list and is remembered. The limits are those of
+IARU region 1, such as 144-146 MHz for 2 m; your own licence may allow less.
+
+**Grey bands** cannot be chosen: the radio (with the transverter in use) cannot receive them.
+
+**QO-100** (at the end, as the highest band) goes to the satellite and back in one tap, without opening the settings:
+
+- **QO-100 SSB / CW**: the narrowband transponder, where you left it, the first time 10489.750 MHz USB.
+- **QO-100 DATV**: opens the [DATV](DATV) screen for the wideband transponder.
+- Any other band in the list leaves QO-100 again.
+
+The program switches the [transverter profile](Settings-Transverter) along: QO-100 with the LNB,
+converter and split set there, and for the other bands the profile you used before (none, or
+Transverter A or B).
 
 **Custom frequency...** (at the top) opens the [keypad](Keypad): type any frequency
 and end with the unit, e.g. 145.6 **MHz**. The mode stays as it is.
+
+A message appears when the radio cannot reach a frequency; it then stays where it was. An
+ADALM-Pluto as sold works from 325 to 3800 MHz (so not on 2 m and 4 m), an extended one from 70 to
+6000 MHz. HF needs a [transverter](Settings-Transverter).
 
 **Band plan...** (at the top) opens all bands and services from 150 kHz to 6 GHz.
 
@@ -248,8 +275,9 @@ and end with the unit, e.g. 145.6 **MHz**. The mode stays as it is.
 | No. | What | What it does |
 |---|---|---|
 | **1** | Band plan... | All bands and services from 150 kHz to 6 GHz. |
-| **2** | Custom frequency... | Type any frequency; the mode stays as it is. |
-| **3** | Bands | Tunes to the frequency shown and sets the usual mode. Scroll for more. |
+| **2** | Custom frequency... | Type any frequency; no band limits any more. |
+| **3** | Bands | Low to high. Tunes to the usual place of the band and keeps you inside it. Grey = the radio cannot receive it. |
+| **4** | QO-100 | The satellite, SSB / CW or DATV. The converter settings switch along. |
 
 ## Band plan
 
@@ -264,7 +292,9 @@ used for. The radio and the decoder view have it; the measuring instruments do n
 - **Tap the strip**: a list of everything in view, with the borders; what you tapped is marked. A tap
   on a line tunes to it and sets the mode. While a decoder runs only the frequency changes.
 - **All bands and services...** (also **BAND** > **Band plan...**): choose a colour, then a band.
-  Grey = outside the range of the connected radio.
+  Grey = outside the range of the connected radio. **QO-100** and **QO-100 TV** (green, at the end) take the
+  converters of the [QO-100 profile](Settings-Transverter#lnb-for-qo-100) along, other bands switch them off again.
+  The arrow in front of the title goes one step back, **Close** closes the window.
 
 The standard plan is the one for Europe (ITU Region 1), with the amateur bands as used in Belgium. It is
 for information: your licence decides where you may transmit, and the program does not stop you at
@@ -307,8 +337,7 @@ The plan is a text file, **bandplan.txt**, that you can change: see
 
 | No. | What | What it does |
 |---|---|---|
-| **1** | Grey | Outside the range of the connected radio. |
-| **2** | A band | Tap = tune to it, with its usual mode. Scroll for more. |
+| **1** | A band | Tap = tune to it, with its usual mode. Grey = outside the range of the connected radio. Scroll for more, QO-100 is at the end. |
 
 ## Pre-gain
 
@@ -339,9 +368,10 @@ mono when a weak station hisses. With **NR** or the notch filter on, the sound i
 
 ## Span
 
-The width shown by the spectrum and the waterfall: 2.048 MHz (everything the SDR receives),
-1.024 MHz, 512, 256, 128, 64, 32 or 16 kHz. Narrower = really finer: the chosen part is measured
-again with more detail, so narrow signals such as CW become sharp lines (at 16 kHz down to 16 Hz).
+The width shown by the spectrum and the waterfall: 2 MHz (nearly everything the SDR
+receives), 1 MHz, 500, 250, 200, 100, 50, 25, 20, 10, 5 or 2 kHz. The key, its list and the text at
+the top right of the spectrum always show the same value. Narrower = really finer: the chosen part is measured
+again with more detail, so narrow signals such as CW become sharp lines (at 10 kHz down to 10 Hz).
 
 ### On the screen: SPECTRUM
 
@@ -358,6 +388,22 @@ Transmitting only works when it is enabled in Settings > Transmit and the device
 transmit (otherwise the key shows "no TX"). The transmit timeout of the settings always
 applies; a controller button can also be push-to-talk.
 
+## Switching off
+
+Only on the Raspberry Pi: the red button with the power sign, next to the title of **MENU**. It
+asks what you want; **Close** does nothing.
+
+- **Restart the Raspberry Pi**: it starts again and the radio comes back by itself, in about a minute.
+- **Switch off the Raspberry Pi**: it stops. Wait until its green light no longer flashes before you
+  unplug the power supply. Pulling the plug without switching off can damage the SD card.
+
+**Switching on again**: press the power button of the Raspberry Pi. A Raspberry Pi 5 has one; a
+Raspberry Pi 4 only when your case or power supply has a switch. Without a button: unplug the power
+supply and plug it in again.
+
+A transmission stops at once and your settings are kept. While an update is being installed, switching
+off has to wait.
+
 ## MENU
 
 - **Settings**: station, transmit, receive, decoders, apps, controls, network, Bluetooth,
@@ -365,6 +411,7 @@ applies; a controller button can also be push-to-talk.
 - **Spectrum analyser**, **Signal generator**, **Network analyser (VNA)**, **Power meter**,
   **Signal analyser**, **Radio tester**: the measuring instruments, each on its own screen.
 - **DATV**: digital amateur television (QO-100).
+- **DAB+ radio**: digital broadcast radio.
 
 - [Spectrum analyser](Spectrum-analyser)
 - [Signal generator](Signal-generator)
@@ -373,6 +420,7 @@ applies; a controller button can also be push-to-talk.
 - [Signal analyser](Signal-analyser)
 - [Radio tester](Radio-tester)
 - [DATV](DATV)
+- [DAB+ radio](DAB-radio)
 
 ### On the screen: MENU
 
@@ -388,6 +436,7 @@ applies; a controller button can also be push-to-talk.
 | **6** | Signal analyser | Frequency error, deviation, modulation quality. |
 | **7** | Radio tester | Test a transceiver: transmitter, receiver and audio. |
 | **8** | DATV | Digital amateur television. |
+| **9** | DAB+ radio | Digital broadcast radio. |
 
 ## Audio output
 
@@ -395,6 +444,9 @@ The list of sound cards: **System default**, every output device (the system's d
 marked "(default)") and **No sound**. The choice is remembered. A USB headset or speaker
 appears here once it is plugged in. When a sound card stops responding (a USB headset that
 resets) the program closes it and opens it again as soon as it is back; a message shows this.
+
+Is the chosen sound card not there, or is **System default** chosen, a Raspberry Pi takes a USB
+headset by itself, also one that you plug in later. Your own choice takes over again when it is back.
 
 ## Squelch
 

@@ -20,7 +20,7 @@ The squelch and the tone squelch (CTCSS) are on the main screen: tap **SQL**
 ([Squelch](Transceiver#squelch)).
 
 - **Spectrum/waterfall bandwidth**: how much of the 2.048 MHz the SDR receives is shown:
-  2.048 MHz (all, default), 1.024 MHz, 512, 256, 128, 64, 32 or 16 kHz (zoom x2 to x128).
+  2 MHz (default), 1 MHz, 500, 250, 200, 100, 50, 25, 20, 10, 5 or 2 kHz.
 - **Look of the spectrum and waterfall**: Line, White (default) or Colour; for the radio and the
   decoder view. The measuring instruments keep their own look.
 - **Automatic waterfall range**: on (default) = the colours follow the noise floor.

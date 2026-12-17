@@ -14,19 +14,52 @@ minus the converter LO. The crystal correction (tab Station) stays separate.
 
 **Profile**: **Off (no converter)**, **QO-100**, **Transverter A** or **Transverter B**. Every
 profile keeps its own settings and its own last frequency and mode: switching to QO-100 and
-back returns to where you were. The first time QO-100 starts at 10489.750 MHz USB. The BAND
-key shows the QO-100 band plan while QO-100 is active.
+back returns to where you were. The first time QO-100 starts at 10489.750 MHz USB. **BAND**
+on the main screen switches to QO-100 and back by itself (see [Band](Transceiver#band)).
 
 ## Converters
 
-- **Receive converter (LNB, downconverter)**: **In use**; **LO frequency**: **9750** (standard
-  LNB) or **9739** MHz (common for modified PLL LNBs or an external reference), or tap the frequency to type any LO
-  (negative = upconverter); **Spectrum inverted (LO above the signal)**.
+- **Receive converter (LNB, downconverter)**: **In use**; **LO frequency**: tap it to
+  type the LO (negative = upconverter; for QO-100 see [LNB](Settings-Transverter#lnb-for-qo-100)); **Spectrum inverted (LO above the signal)**.
 - **Transmit converter (upconverter)**: **In use** (off = the SDR transmits directly), **LO
   frequency**, **Spectrum inverted**.
 - **Split (transmit linked to receive)**: **TX = RX + offset + XIT**; **Offset** (QO-100:
   -8089.5 MHz); **XIT (fine TX offset)**: -10 / +10 Hz, tap the value to type it, **0** resets
   it. XIT only moves the transmitter.
+
+## LNB for QO-100
+
+Some LNBs have two outputs with each its own LO: one for SSB / CW and one for DATV. The program takes the right
+one by itself for each frequency, also with **BAND**, the band plan and the DATV screen.
+
+- **Kind of LNB** fills in everything below:
+  - **Standard LNB, Bullseye, Goobay (9750)**: one LO of 9750 MHz. SSB / CW arrives at 739.75 MHz. A normal LNB
+    drifts tens of kHz, one with a TCXO such as the Bullseye much less. The beacon lock corrects both.
+  - **PLL LNB with another reference (9739)**.
+  - **Octagon Twin** (two outputs): SSB / CW at 432.775 MHz (70 cm, output 2) and DATV at 957 MHz (output 1).
+  - **Converter to 10 m, 2 m, 70 cm or 23 cm**: for SSB / CW, such as the downconverter of DX-Patrol. An
+    ADALM-Pluto does not receive 10 m.
+  - **Own values**: shown when you typed other frequencies.
+- **LO frequency for SSB / CW** and **LO frequency for DATV**: tap one to type the exact value of your LNB, for example
+  10056.975 MHz. **Same** = one LO for both.
+- **Output range of the LNB**: only for the warning below it, usually 400 to 2200 MHz.
+- **At the input of the radio** shows the frequency that the radio really receives. Orange = the LNB or the radio
+  cannot do that: check the LO.
+
+The radio has one receive input: with an LNB with two outputs, connect the output you want to use, or both through a
+switch or a satellite combiner. The LNB gets its power through the cable; always put a **bias-T with a DC block** in
+front of the radio, that voltage destroys its input.
+
+### On the screen: The LNB for QO-100
+
+![On the screen: The LNB for QO-100](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_set_qo100.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Profile | QO-100. |
+| **2** | Kind of LNB | Choose yours; the frequencies below are filled in. |
+| **3** | LO for SSB / CW | Tap to type the exact value of your LNB. |
+| **4** | LO for DATV | Only for an LNB with a second LO; else Same. Scroll down to see what arrives at the radio. |
 
 ## QO-100
 

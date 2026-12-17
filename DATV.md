@@ -63,6 +63,8 @@ highest symbol rate is 1000 kS/s. 16APSK and 32APSK are not supported.
 - **Picture size** and **Frame rate**: changing the symbol rate proposes a size (320x240
   at 15 fps up to 125 kS/s, 640x480 at 25 fps up to 500 kS/s, 1280x720 for 1000 kS/s).
 - **Video codec** H.264 or H.265, **Sound (microphone)** as MPEG audio layer II, 64 kbit/s.
+  H.265 is made by the processor: a Raspberry Pi 4 uses its fastest setting, with a little less picture
+  quality than a Raspberry Pi 5. H.264 is made by the video chip of the Raspberry Pi 4.
 - The preview shows the picture that is sent. The service name in the stream is your
   callsign (settings, station).
 

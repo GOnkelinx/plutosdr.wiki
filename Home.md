@@ -1,6 +1,6 @@
 **Pluto Radio** is a receiver, transmitter and set of measuring instruments for the ADALM-Pluto, LimeSDR,
 HackRF One and RTL-SDR, on a Raspberry Pi 4 with the 800x480 touch screen. This is the complete manual of
-version **0.1.7**. Pictures with numbers show what you can tap on each screen and what it does.
+version **0.1.9**. Pictures with numbers show what you can tap on each screen and what it does.
 
 ![The main screen](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/screen_main.png)
 
@@ -28,6 +28,7 @@ version **0.1.7**. Pictures with numbers show what you can tap on each screen an
 - [Transmit apps: CW keyer, FT8/FT4, WSPR](Transmit-apps)
 - [MeshCore (LoRa): channels, radio, region scopes](MeshCore)
 - [DATV (QO-100 wideband)](DATV)
+- [DAB+ radio](DAB-radio)
 
 ## Measuring instruments
 

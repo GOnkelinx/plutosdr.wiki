@@ -1,3 +1,31 @@
+## 0.1.9
+
+*2026-12-17*
+
+- **DAB+ radio** (MENU > DAB+ radio): listen to digital broadcast radio, with a scan of all channels, a station list, the running text and the pictures of the station. The stations found, the last station and its settings are remembered. The radio must reach 174 - 240 MHz.
+- **Band plan**: Digital radio DAB+ goes to the channel you listened to last and shows 2 MHz, so that you see the signal; the channels are in the strip.
+- **Span of the spectrum**: the SPECTRUM key, its list and the text at the top right of the spectrum now show the same value. New choices: 2 MHz, 1 MHz, 500, 250, 200, 100, 50, 25, 20, 10, 5 and 2 kHz.
+
+## 0.1.8
+
+*2026-12-17*
+
+- **ADALM-Pluto without sound and transmitting**: with some Plutos nothing was heard, no decoder worked and the message "Transmitting is not possible at this sample rate" appeared. They report a sample rate that is 1 Hz lower; that is now accepted.
+- **Demo instead of your radio**: when the radio was not ready yet at power-on, the program stayed on the demo signals, where nothing is really transmitted. It now switches to the radio as soon as that is ready, and says so when you transmit on the demo.
+- **Headset**: a USB headset is now used by itself, also another one than the last time and one that is plugged in later. Before, the sound could go to the headphone socket of the Raspberry Pi and the microphone stayed off. Your own choice still goes first.
+- **Microphone**: a microphone that is switched off or nearly at zero in the sound card itself is switched on.
+- **Mute button**: "microphone off" on the headset (with some headsets also raising the microphone arm) no longer switches the sound off.
+- **Transmitting**: a message when TX POWER is 0 % (nothing goes out then) or when there is no microphone.
+- **Frequency out of range**: a message when the radio cannot tune to a frequency, and it never transmits on another frequency instead. A standard ADALM-Pluto works from 325 to 3800 MHz: no 2 m or 4 m.
+- **Crash**: closing a window, for example with BAND > Custom frequency, could stop the program.
+- **Power button** (Raspberry Pi): a red button in MENU to restart the Raspberry Pi or to switch it off safely.
+- **QO-100 in BAND**: one tap to QO-100 SSB / CW or QO-100 DATV, and one tap back to any other band. The transverter settings switch along by themselves.
+- **Bands**: after choosing a band, tuning and transmitting stay inside that band; **Custom frequency** makes everything free again. Bands that your radio cannot receive are grey.
+- **DATV with H.265 on a Raspberry Pi 4**: the picture is now made fast enough.
+- **QO-100 transmit frequency**: a repeater shift that was still set no longer counts on QO-100.
+- **LNB for QO-100**: choose your kind of LNB in Settings > Transverter, also one with two outputs and its own LO for DATV (Octagon Twin). The program shows what arrives at the radio and takes the right LO by itself, also from the band plan.
+- **Band plan**: an arrow in front of the title goes back to the previous window.
+
 ## 0.1.7
 
 *2026-12-17*

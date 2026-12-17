@@ -35,6 +35,7 @@ Find what you see in the list and work from top to bottom. The quickest first st
 | What you see | What to do |
 |---|---|
 | No sound at all | 1. Is **VOLUME** above 0, and not "off"? 2. Is **MODE** something other than **Off**? 3. Is **SQL** off? 4. Tap **VOLUME > Audio output** and choose your headset. 5. **Play a tone** in the tab Test. |
+| Another headset than before stays silent | Version 0.1.8 or later takes it by itself. With an older version choose it in **VOLUME > Audio output** and in **Settings > Transmit > Microphone**. |
 | The headphone socket of the Raspberry Pi is silent | It does not work with this program. Use a USB headset, a USB sound card or Bluetooth. |
 | Sound is too soft at 100 | Raise the second slider in the volume window, **Sound card itself**. Also turn up the wheel on the headset. |
 | Sound only now and then | The squelch is too high: tap **SQL** and move the slider left. An orange **TSQ** means that only signals with the right CTCSS tone are heard: set **Receive** to **Off**. |
@@ -47,11 +48,13 @@ Find what you see in the list and work from top to bottom. The quickest first st
 | What you see | What to do |
 |---|---|
 | **PTT** does nothing | Switch on **MENU > Settings > Transmit > Transmit allowed**. |
+| **This radio cannot tune to ...** or transmitting on 2 m or 4 m does not work | An ADALM-Pluto as sold works from 325 to 3800 MHz only. 2 m and 4 m need a Pluto whose range was extended to 70-6000 MHz. HF needs a [transverter](Settings-Transverter). |
+| **Transmitting is not possible at this sample rate**, and no sound either | Some ADALM-Plutos report a sample rate that is 1 Hz lower. Update to version 0.1.8 or later. |
 | The key says **no TX** | This radio cannot transmit, for example an RTL-SDR. |
 | TX is red but nobody hears you | Raise **TX POWER**: it starts at 0 %, for each screen separately. Is the antenna on **TX**? The radio itself gives only a few milliwatt: without an amplifier you do not get far. |
 | The repeater does not open | Check the shift (box at the top right) and the CTCSS tone: tap **SQL** in mode FM, **Transmit**. |
 | Transmitting stops by itself | The transmit timeout. Choose a longer time in the tab Transmit. |
-| Red **MIC OFF** | The mute button of the headset is on. Press it again. |
+| Red **MIC OFF** | The mute button of the headset is on. Press it again. Some headsets also switch the microphone off when its arm is up: turn it down. |
 | They hear a carrier but no voice | Choose the right microphone in the tab Transmit and speak: the bar must move. With Bluetooth choose "(headset + mic, HFP)". On a PC: allow the microphone in the privacy settings of Windows. |
 
 ## Digital modes
