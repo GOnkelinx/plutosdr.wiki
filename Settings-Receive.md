@@ -63,6 +63,17 @@ The same functions as on the Xiegu X6100. They are off while a digital decoder r
   strongest whistle itself; otherwise set **Notch frequency** (100-3000 Hz in 10 Hz steps,
   default 1000 Hz) and **Notch width** (10-100 Hz, default 50 Hz).
 
+## Receiver LO beside the frequency
+
+**Receiver LO beside the frequency (against hum)**: Off, 50, 100 (default) or 200 kHz. The receiver
+of the radio does not tune exactly to your frequency but this much below it (or above it at the edge
+of its range); the program shifts the channel back. You notice nothing of it: the red line and the
+frequency stay the same. Why: a receiver like the Pluto's has a correction for its own DC offset in the
+middle of its band. A signal exactly there, such as an FM repeater that only sends its CTCSS tone, got
+a humming buzz from it. At the widest span (2 MHz) the picture then stays around the receiver, so the
+red line stands a little beside the middle, and the small line of its own DC offset can be visible
+there. **Off** = the way it was before version 0.1.13.
+
 ## S-meter calibration
 
 **S-meter calibration**: -60 to +40 dB, default -10 dB. The S-meter uses S9 = -73 dBm below

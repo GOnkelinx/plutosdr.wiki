@@ -1,3 +1,11 @@
+## 0.1.13
+
+*2026-12-19*
+
+- **No more hum in FM**: the receiver no longer tunes exactly to your frequency but 100 kHz beside it; the program shifts the channel back. A repeater's CTCSS tone no longer turns into a humming buzz through the receiver's DC correction. You see no difference; Settings > Receive > "Receiver LO beside the frequency" (Off = as before).
+- **Bluetooth headset**: after a restart the sound now returns to the Bluetooth headset by itself, also when it was still busy for a moment at the start.
+- **Restart the program**: a new button in the power window (next to MENU) restarts only the program, in a few seconds.
+
 ## 0.1.12
 
 *2026-12-18*

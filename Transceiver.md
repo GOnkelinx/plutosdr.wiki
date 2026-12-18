@@ -418,6 +418,8 @@ applies; a controller button can also be push-to-talk.
 Only on the Raspberry Pi: the red button with the power sign, next to the title of **MENU**. It
 asks what you want; **Close** does nothing.
 
+- **Restart the program**: only this program closes (transmitter off, settings saved) and starts
+  again, in a few seconds. Handy when a sound card or headset no longer plays.
 - **Restart the Raspberry Pi**: it starts again and the radio comes back by itself, in about a minute.
 - **Switch off the Raspberry Pi**: it stops. Wait until its green light no longer flashes before you
   unplug the power supply. Pulling the plug without switching off can damage the SD card.
