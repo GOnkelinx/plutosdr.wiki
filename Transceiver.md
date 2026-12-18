@@ -13,18 +13,19 @@ matching part of this page. Tapping the dark area beside a popup also closes it.
 |---|---|---|
 | **1** | Volume | Top line speaker, bottom line microphone. Tap = the Volume window. Mouse wheel on a line: that level. Double tap on a line: mute (red) / back. |
 | **2** | TX POWER | Opens the slider for the transmit power, 0 to 100 %. |
-| **3** | SQL | Squelch: silence when there is no signal. In FM also the CTCSS tones. |
-| **4** | PRE-GAIN | Gain of the receiver. Tap = slider, tap twice = 0 dB. |
+| **3** | SQL | Squelch: silence when there is no signal. In FM also the CTCSS / DTCS tones. |
+| **4** | GAIN | Gain of the receiver. Tap = slider, tap twice = 0 dB. |
 | **5** | STEREO / MONO | Only in WFM: choose stereo or mono. Green = stereo is received. |
 | **6** | NB | Noise blanker on or off, against pulses. |
 | **7** | NR | Noise reduction on or off. |
 | **8** | RX | Only shows something: green = a signal opens the squelch, red TX = transmitting. |
 | **9** | Frequency | Tap a digit = that digit becomes the tuning step. Hold a digit = type a frequency. |
-| **10** | Mode and step | Tap = next tuning step, from 1 Hz to 10 MHz. |
-| **11** | S-meter | Signal level. Drag left or right on it to set the squelch. |
-| **12** | Transmit box | Transmit frequency. Tap = type another one (repeater shift). |
-| **13** | Clock | Opens the world clock. |
-| **14** | Station and radio | Callsign and the SDR in use. Tap = choose, start, stop or search for a radio. |
+| **10** | Mode and step | Tap the step = list of tuning steps, mouse wheel over it = the next / previous step. |
+| **11** | Memory channel | The channel in use (MEM = none). Tap = the memory channels, mouse wheel = previous / next channel. |
+| **12** | S-meter | Signal level. Drag left or right on it to set the squelch. |
+| **13** | Transmit box | Transmit frequency. Tap = type another one (repeater shift). |
+| **14** | Clock | Opens the world clock. |
+| **15** | Station and radio | Callsign and the SDR in use. Tap = choose, start, stop or search for a radio. |
 
 ## On the screen: The main screen, bottom half
 
@@ -48,10 +49,11 @@ matching part of this page. Tapping the dark area beside a popup also closes it.
 | **14** | Band plan | What these frequencies are used for. Tap = a list to tune to. |
 | **15** | MODE | Off, AM, FM, WFM, USB, LSB or CW. |
 | **16** | BAND | List of bands, the whole band plan, and typing your own frequency. |
-| **17** | DECODER | Choose a digital mode: RTTY, SSTV, FT8, APRS, DMR, MeshCore... |
-| **18** | SPECTRUM | Choose how much spectrum is shown. In CW mode this key is CW KEYER. |
-| **19** | TRANSMIT | Transmitter on and off. Works only when it is allowed in Settings > Transmit. |
-| **20** | MENU | Settings, measuring instruments and DATV. |
+| **17** | MEMORY | The memory channels, in groups. |
+| **18** | DECODER | Choose a digital mode: RTTY, SSTV, FT8, APRS, DMR, MeshCore... |
+| **19** | SPECTRUM | Choose how much spectrum is shown. In CW this key is CW KEYER, in FM, AM and SSB VOICE (voice memories). |
+| **20** | TRANSMIT | Transmitter on and off. Works only when it is allowed in Settings > Transmit. |
+| **21** | MENU | Settings, measuring instruments and DATV. |
 
 ## Frequency
 
@@ -73,11 +75,11 @@ matching part of this page. Tapping the dark area beside a popup also closes it.
 
 The small labels above the frequency:
 
-- **SQL**: the squelch. "SQL off", "SQL -90" (the threshold in dB) or green "SQL open" when
-  a signal opens it. Tap it for the squelch slider (see [Squelch](Transceiver#squelch)).
+- **SQL**: the squelch. "SQL off", "SQL" (a threshold is set) or green when a signal opens
+  it. Tap it for the squelch slider (see [Squelch](Transceiver#squelch)).
 - **T 88.5** (green): the CTCSS tone heard in FM. **TSQ 88.5** (orange): a tone squelch is
   set (tap **SQL** in mode FM) but its tone is not heard.
-- **PRE-GAIN 20 dB**: the gain of the receiver itself. Tap it for the slider, **tap twice** for
+- **GAIN**: the gain of the receiver itself. Tap it for the slider, **tap twice** for
   0 dB. Red = 0 dB or less (see [Pre-gain](Transceiver#pre-gain)).
 - **STEREO** / **MONO**: only in WFM. Tap it to choose. Green = the station is received in
   stereo, grey = no stereo signal, or mono chosen (see [Broadcast FM](Transceiver#broadcast-fm-rds-and-stereo)).
@@ -88,7 +90,13 @@ The small labels above the frequency:
   without them.
 - **MIC OFF** (red): the microphone delivers exact digital silence. Many headsets do this
   when their own mute button is pressed.
+- **2.4K**, **500**: the filter bandwidth in use (not in WFM); see [Filters](Transceiver#filters).
+- **DTMF**: only in FM with transmitting allowed: the DTMF keypad and the 1750 Hz tone.
 - **RX** / **TX**: RX turns green when the squelch is open, TX (red) while transmitting.
+
+Below the frequency: the mode, the tuning step (tap = list, mouse wheel = next / previous step),
+the memory channel and, in FM, AM and SSB with transmitting allowed, the voice memory (see
+[Memory channels](Transceiver#memory-channels)). The S-meter is on the right.
 
 ## Volume
 
@@ -134,7 +142,7 @@ screen, DATV and each instrument, and for each kind of radio (first time: 0 %). 
 transmit. The tile is dimmed when the device cannot transmit. When transmitting is disabled
 the popup title says so: enable it in Settings > Transmit.
 
-With a mouse: put the pointer on **VOLUME**, **TX POWER**, **SQL** or **PRE-GAIN** and turn the
+With a mouse: put the pointer on **VOLUME**, **TX POWER**, **SQL** or **GAIN** and turn the
 wheel to change the value, without opening the slider.
 
 ### On the screen: TX POWER
@@ -361,12 +369,12 @@ The plan is a text file, **bandplan.txt**, that you can change: see
 The gain of the receiver itself, before the signal is digitised, in dB over the range of the
 device. It is not the volume. The value is remembered.
 
-Tap the **PRE-GAIN** label above the frequency for the slider; tap it twice quickly to go
+Tap the **GAIN** label above the frequency for the slider; tap it twice quickly to go
 straight to 0 dB. The label is red at 0 dB or less: weak signals are then easily missed.
 
-### On the screen: PRE-GAIN
+### On the screen: GAIN
 
-![On the screen: PRE-GAIN](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_gain.png)
+![On the screen: GAIN](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_gain.png)
 
 | No. | What | What it does |
 |---|---|---|
@@ -503,6 +511,103 @@ is no sound: **RX** then only shows that the signal is above the line.
 | **1** | Slider | Fully left = off. Move it right until the noise just stops. |
 | **2** | CTCSS Receive | Only open the sound for signals with this tone. |
 | **3** | CTCSS Transmit | The tone sent with your voice. Many repeaters need it. |
+
+## Memory channels
+
+Soft key **MEMORY** (third key) opens the list of the 1000 memory channels. **Store** puts the
+radio's current setting (frequency, mode, filter, split/duplex, tones, DTCS, DTMF code) in the chosen
+channel, **Edit** changes every field and the channel's own name, **Move** gives it another number,
+**Delete** empties it and **Go to** (or a tap on a used channel) recalls it. A channel with a digital
+mode opens the right decoder screen. The key shows the channel in use; it disappears as soon as you
+tune away. The list is the file `memories.csv` in the settings folder (CSV, `,` or `;`, decimals
+with a point). D-STAR fields (DSQL, code, your call) are stored as a receive filter only.
+
+The channels are kept in **groups** (like an Icom radio: "2m", "70cm", "23cm" ...). The bar above
+the list chooses the group (arrows, or tap the name for the whole list) and has **New group**,
+**Rename** and the bin to delete one. A tap on a channel uses it and closes the list; hold a channel
+to choose it for **Edit**, **Move** or **Delete**. A new channel starts without CTCSS/DTCS.
+
+On a new installation (and on an update of a device that has no memory channels yet) the program
+puts lists of Belgian repeaters in: 23cm, 70cm, 2m, 70cm D-STAR and 2m repeaters. Channels you
+already have are never changed by an update.
+
+Next to the tuning step the chip with the channel name (at most 8 characters) shows the channel
+in use: tap = the list, the mouse wheel over it = the previous / next channel of its group.
+After it, in FM/AM/SSB with transmitting enabled, the chip with a note shows the chosen voice
+memory: one tap sends it (a tap while it is sent stops it), a double tap opens the voice memory
+window, the mouse wheel chooses another recorded memory.
+
+### On the screen: MEMORY: memory channels
+
+![On the screen: MEMORY: memory channels](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_memory.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Keys | Store the radio's setting, edit, move or delete the chosen channel, go to a number, backups. |
+| **2** | Group | Previous / next group, tap the name for the list of groups; new group, rename, delete. |
+| **3** | Channels | Tap = use the channel (the window closes), hold = choose it for Edit / Move / Delete. |
+
+## Filters
+
+The filter chip in the header (also in the decoder view for RTTY and digital voice) shows the
+bandwidth in use, for example **500** (500 Hz) or **2.4K** (2.4 kHz); it sets the receive and the
+transmit bandwidth. Each mode has three filters (1, 2, 3), each with its own bandwidth: the mouse
+wheel over the chip switches between them, a tap opens the list of bandwidths, and a choice sets
+the bandwidth of the filter in use. The standard bandwidths:
+
+| Filter | SSB | CW | AM | FM, DV | RTTY |
+|---|---|---|---|---|---|
+| 1 | 3.0 kHz | 1.2 kHz | 9 kHz | 15 kHz | 2.4 kHz |
+| 2 | 2.4 kHz | 500 Hz | 6 kHz | 10 kHz | 500 Hz |
+| 3 | 1.8 kHz | 250 Hz | 3 kHz | 7 kHz | 250 Hz |
+
+Bandwidths to choose from: SSB 1.5, 1.8, 2.0, 2.2, 2.4, 2.6, 2.7, 2.8, 3.0, 3.5 kHz; CW 100, 200,
+250, 300, 400, 500 Hz, 1.2 kHz; AM 3, 5, 6, 6.5, 7, 9, 10, 15 kHz; FM 5.5, 6.5, 7, 10, 12.5, 15,
+25 kHz. RTTY has fixed bandwidths. In FM the bandwidth also sets the transmit deviation (15 kHz =
+5 kHz deviation, 10 kHz = 2.5 kHz, narrower = less, at least 1 kHz). Each mode remembers its own
+filter and the bandwidth of each of its three filters; the other decoders keep their fixed filter.
+
+### On the screen: The header in SSB
+
+![On the screen: The header in SSB](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_main_ssb.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Filter | The bandwidth in use (2.4K = 2.4 kHz). Tap = list of bandwidths, mouse wheel = filter 1 / 2 / 3. |
+| **2** | Step | Tap = list of tuning steps, mouse wheel = next / previous step. |
+| **3** | Memory channel | Tap = the memory channels, mouse wheel = previous / next channel of the group. |
+| **4** | Voice memory | Tap = send it, double tap = the voice memories, mouse wheel = another memory. |
+
+### On the screen: The filter window
+
+![On the screen: The filter window](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_filter.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Bandwidths | Tap one: the filter in use gets this bandwidth, for receive and transmit. Blue = in use. |
+
+## DTMF and 1750 Hz
+
+The chip **DTMF** (FM, transmitting enabled) opens a keypad. The keys add to the code, **SEND**
+transmits it with the chosen speed (50/100/200 ms per tone). Three codes can be kept: tap = use,
+hold = store the code shown. **1750 Hz** transmits the repeater opening tone as long as you hold it
+(at most 10 s). All the TX rules (enabled, timeout, power) apply. DTMF is not received.
+
+## Backups
+
+MENU > **Backups** exports the memory channels as a CSV file (folder on the PC, USB stick on the
+Raspberry Pi) or imports one. An import is checked completely first: every error is listed with its
+line and column, and nothing changes until you choose **Add** (same numbers are replaced) or
+**Replace all channels**. The previous list stays as `memories.csv.before-import`.
+
+### On the screen: Backups of the memory channels
+
+![On the screen: Backups of the memory channels](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_backups.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Export | Writes all groups to a CSV file, on a USB stick or in a folder. |
+| **2** | Import | Reads a CSV file of this program or of an Icom radio: as a new group, added, or replacing. |
 
 ---
 [Contents](Home) | [Troubleshooting](Troubleshooting)

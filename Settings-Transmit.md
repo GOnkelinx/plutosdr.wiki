@@ -10,10 +10,9 @@ power (**TX POWER** on the main screen) is remembered for each screen and each k
 | **1** | Transmit allowed | Must be on before anything can be transmitted. |
 | **2** | Transmit timeout | The transmitter stops by itself after this time. |
 | **3** | Repeater shift | The difference between your transmit and receive frequency. |
-| **4** | FM deviation | 2.5 kHz for narrow channels, 5 kHz for wide ones. |
-| **5** | Microphone | Which microphone is used. |
-| **6** | Microphone gain | Speak: the bar below shows the level. Keep it out of the end. |
-| **7** | Speech compressor | More punch in SSB. |
+| **4** | Microphone | Which microphone is used. |
+| **5** | Microphone gain | Speak: the bar below shows the level. Keep it out of the end. |
+| **6** | Speech compressor | More punch in SSB. |
 
 ## Transmitting
 
@@ -27,7 +26,6 @@ power (**TX POWER** on the main screen) is remembered for each screen and each k
   swaps the input and output frequency. Tapping the TX box on the main screen types the
   transmit frequency itself.
 - The **CTCSS tone** is on the main screen: mode FM, tap **SQL** ([Squelch](Transceiver#squelch)).
-- **FM deviation**: 2.5 kHz (default, 12.5 kHz channels) or 5 kHz (25 kHz channels).
 
 ## Microphone
 

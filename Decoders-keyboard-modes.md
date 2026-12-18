@@ -14,6 +14,7 @@ little to the right of the red line. Receive only.
 | **1** | Spectrum and waterfall | Put the red line just beside the signal, so that its tones fall in the audio spectrum. |
 | **2** | Audio spectrum | The tones of the signal must be visible here. |
 | **3** | Status | The tone found and the quality of the signal. |
+| **4** | Filter | RTTY filter 2.4 kHz, 500 or 250 Hz. Tap = choose, mouse wheel = next. |
 
 ## BPSK31, BPSK63, BPSK125
 

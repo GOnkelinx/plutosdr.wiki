@@ -102,7 +102,7 @@ decoder runs (the chips show NB- / NR-).
 |---|---|---|
 | **1** | Frequency | Tap a digit = tuning step, hold it = type a frequency. |
 | **2** | SQL | Squelch. The decoder keeps working when the sound is muted. |
-| **3** | PRE-GAIN | Gain of the receiver. Tap twice = 0 dB. |
+| **3** | GAIN | Gain of the receiver. Tap twice = 0 dB. |
 | **4** | TX | Transmit power of this screen. |
 | **5** | Decoder | The decoder in use and what it is doing. |
 | **6** | Clock | Opens the world clock. |
@@ -113,10 +113,11 @@ decoder runs (the chips show NB- / NR-).
 | **11** | Text | The decoded text appears here. |
 | **12** | DECODER | Another decoder, or off. |
 | **13** | FREQUENCY | The usual frequencies of this mode, or your own. |
-| **14** | TEXT | Clears the text. |
-| **15** | SPECTRUM | How much spectrum is shown. |
-| **16** | TRANSMIT | Transmitter on and off. With LoRa: type a message. |
-| **17** | MENU | Settings, instruments and DATV. |
+| **14** | MEMORY | The memory channels. |
+| **15** | TEXT | Clears the text. |
+| **16** | SPECTRUM | How much spectrum is shown. |
+| **17** | TRANSMIT | Transmitter on and off. With LoRa: type a message. |
+| **18** | MENU | Settings, instruments and DATV. |
 
 ## Frequency
 

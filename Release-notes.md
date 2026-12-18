@@ -1,3 +1,16 @@
+## 0.1.12
+
+*2026-12-18*
+
+- **Memory channels** (soft key MEMORY): up to 1000 channels with name, mode, frequency, shift or split, CTCSS/DTCS and filter, in **groups** like an Icom radio. Tap a channel to use it, hold it to edit, move or delete it. A new installation brings lists of Belgian repeaters (2 m, 70 cm, 23 cm, D-STAR); channels you already have are never changed.
+- **Backups**: export and import all memory groups as a CSV file, also Icom CSV files (as a new group, added to a group, or replacing a group).
+- **Header chips**: the tuning step, the memory channel and the voice memory are chips: tap = list, mouse wheel = next/previous. A single tap on the voice memory sends it, a double tap opens the voice memory window.
+- **Filters**: three filters per mode with a bandwidth you choose (SSB 1.5-3.5 kHz, CW 100 Hz-1.2 kHz, AM 3-15 kHz, FM 5.5-25 kHz), for receive and transmit. The chip shows the bandwidth ("2.4K"), the spectrum shows the filter shape.
+- **FM**: DTMF keypad and 1750 Hz tone, DTCS codes; the FM deviation follows the filter.
+- **Header**: shorter chips (SQL, GAIN), the S-meter on the right.
+- **FM receive**: the CTCSS tone is filtered out of the audio much better (steeper 300 Hz high-pass plus a notch on the tone): no hum any more.
+- **Fixed**: after a restart the sound did not return to a Bluetooth headset that connects a few seconds later.
+
 ## 0.1.11
 
 *2026-12-18*
