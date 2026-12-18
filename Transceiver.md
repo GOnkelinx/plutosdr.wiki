@@ -11,7 +11,7 @@ matching part of this page. Tapping the dark area beside a popup also closes it.
 
 | No. | What | What it does |
 |---|---|---|
-| **1** | VOLUME | Opens the volume slider, with sound on/off and the choice of sound card. Mouse wheel on it: louder or softer. |
+| **1** | Volume | Top line speaker, bottom line microphone. Tap = the Volume window. Mouse wheel on a line: that level. Double tap on a line: mute (red) / back. |
 | **2** | TX POWER | Opens the slider for the transmit power, 0 to 100 %. |
 | **3** | SQL | Squelch: silence when there is no signal. In FM also the CTCSS tones. |
 | **4** | PRE-GAIN | Gain of the receiver. Tap = slider, tap twice = 0 dB. |
@@ -92,23 +92,39 @@ The small labels above the frequency:
 
 ## Volume
 
-Tap the **VOLUME** tile (top left): a slider from 0 to 100. **Sound off** / **Sound on**
-mutes and unmutes (the tile then shows "off"); **Audio output** opens the list of sound
-cards (see [Audio output](Transceiver#audio-output)). The volume is remembered.
+The volume tile (top left) has two lines: the **speaker** volume (0-100) and the **microphone**
+level (0-100 %). A muted line turns red.
 
-The lower slider, **Sound card itself**, is the own volume of the headset or sound card. Many
-headsets start at about half. Is the sound too soft at 100, raise this one. On the PC it is the
-volume of Windows. It is remembered per sound card, and is only shown when the card has a volume.
+- **Tap** the tile: the Volume window (below).
+- **Mouse wheel** over a line: changes that level (and unmutes it).
+- **Double tap** on a line: mutes it; double tap again and it comes back at its last value.
 
-### On the screen: VOLUME
+The Volume window:
 
-![On the screen: VOLUME](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_volume.png)
+- **Devices**: the list of sound cards (see [Audio output](Transceiver#audio-output)).
+- **Speaker**: the small square key in front of the slider mutes and unmutes (green = on, red =
+  muted). The LED meter shows the level that goes to the sound card. The volume is remembered.
+- **Microphone**: the same key and slider for the microphone level, the same setting as
+  **Microphone gain** in [Settings > Transmit](Settings-Transmit#microphone). The slider runs from 0 to
+  100 % with the gain in dB next to it: 1 % = -28 dB, 70 % = 0 dB, 100 % = +12 dB, 0 % = silent.
+  The LED meter (green, yellow from -12 dBFS, red from -3 dBFS) shows what the transmitter
+  would get; muting the microphone is not remembered after a restart.
+- **VOX**: switches the transmitter on by your voice (FM, AM, USB, LSB; transmit must be
+  allowed). It is **off after every start**. Next to it: listening / transmitting and the
+  threshold. **Threshold** (-60 to 0 dBFS) sets where VOX keys; it is the white line on the
+  microphone meter. The hold time is in [Settings > Transmit](Settings-Transmit#voice-fm-am-usb-lsb).
+
+### On the screen: Volume window
+
+![On the screen: Volume window](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_volume.png)
 
 | No. | What | What it does |
 |---|---|---|
-| **1** | Slider | 0 to 100. The value is remembered. |
-| **2** | Sound off / Sound on | Mutes and unmutes. |
-| **3** | Audio output | Choose the headset, the sound card or no sound. |
+| **1** | Devices | Choose the headset, the sound card or no sound; also the sound card's own volume. |
+| **2** | Mute | Green = sound on, red = muted. The microphone has the same key. |
+| **3** | Slider | Speaker volume 0 to 100. The value is remembered. |
+| **4** | Meter | Level that goes to the sound card. |
+| **5** | Microphone | With a microphone: its level (0-100 %, gain in dB), mute key, meter, VOX and the VOX threshold. |
 
 ## Transmit power
 
@@ -216,8 +232,9 @@ shorter names (AVG, PEAK, CLEAR); the choices are shared.
 
 ## Soft keys
 
-Radio view, from left to right: **MODE**, **BAND**, an empty key (no function yet), **DECODER**,
-**SPECTRUM**, **TRANSMIT**, **MENU**. In CW mode **SPECTRUM** becomes **CW KEYER** (see
+Radio view, from left to right: **MODE**, **BAND**, **VOICE** (voice memories, in FM, AM, USB
+and LSB when the device can transmit; otherwise empty), **DECODER**, **SPECTRUM**, **TRANSMIT**,
+**MENU**. See [Voice memories](Settings-Transmit#voice-memories). In CW mode **SPECTRUM** becomes **CW KEYER** (see
 [CW keyer](Transmit-apps#cw-keyer)). The decoder view has its own keys (see
 [Decoders](Digital-modes)).
 
@@ -440,8 +457,12 @@ off has to wait.
 
 ## Audio output
 
-The list of sound cards: **System default**, every output device (the system's default
-marked "(default)") and **No sound**. The choice is remembered. A USB headset or speaker
+The list of sound cards (**Devices** in the Volume window): **System default**, every output
+device (the system's default marked "(default)") and **No sound**. The choice is remembered.
+
+Above the list, **Sound card itself** is the own volume of the headset or sound card in use. Many
+headsets start at about half: is the sound too soft at 100, raise this one. On the PC it is the
+volume of Windows. It is remembered per sound card, and is only shown when the card has a volume. A USB headset or speaker
 appears here once it is plugged in. When a sound card stops responding (a USB headset that
 resets) the program closes it and opens it again as soon as it is back; a message shows this.
 

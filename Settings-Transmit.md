@@ -33,11 +33,58 @@ power (**TX POWER** on the main screen) is remembered for each screen and each k
 
 - **Microphone**: None or one of the sound inputs of the computer (a USB headset, a Bluetooth
   headset in headset mode). The choice is remembered.
-- **Microphone gain**: 0 to 400 %, default 100 %. The bar below shows the level of the
-  microphone live: speak normally and keep the peaks below the end of the bar.
+- **Microphone gain**: 0 to 100 % with the gain in dB (1 % = -28 dB, 70 % = 0 dB = the default,
+  100 % = +12 dB). The same setting as the microphone slider in the
+  [Volume window](Transceiver#volume). The bar below shows the level of the microphone live: speak
+  normally and keep the peaks below the end of the bar.
 - **Speech compressor (USB/LSB)**: off by default. Raises the average power of SSB speech for
   the same peak power.
 - **Compression**: 0 to 20 dB, default 10 dB.
+
+## Voice (FM, AM, USB, LSB)
+
+- **Microphone EQ (presence boost at 2 kHz)**: off by default. Lifts the speech frequencies
+  around 2 kHz, for a clearer voice. **Presence boost**: 0 to 12 dB, default 6 dB.
+- **ALC (SSB peak limiter, against splatter)**: on by default. Follows the envelope of the
+  signal and holds the peaks below full power, so an SSB signal does not splatter onto the
+  neighbouring channels.
+- **Roger beep**: Off (default), Beep, Two tones or K (Morse), sent at the end of each
+  transmission.
+- **VOX threshold (microphone level)**: -60 to 0 dBFS, default -30 dBFS. VOX itself is switched
+  on in the [Volume window](Transceiver#volume) and is off after every start.
+- **VOX hold time**: 0.3 to 2 s, default 0.8 s: how long the transmitter stays on after you
+  stop speaking.
+- **Voice memory: pause between repeats**: 5 to 60 s, default 10 s.
+
+## Voice memories
+
+**VOICE** (soft key, FM, AM, USB, LSB) opens 8 memories of up to 60 seconds. Transmit must be
+allowed.
+
+- **Tap** a memory: send it once. **Long press**: repeat it, with the pause set above, until
+  **Stop** or the PTT.
+- **Record**: tap Record, then a memory, speak, and tap the memory again to keep it. Long press
+  a memory while Record is on = delete it.
+- **Listen**: tap Listen, then a memory: it plays on the speaker or headset; nothing is sent.
+- **Name**: tap Name, then a memory, and type a name (up to 16 characters).
+- **Import**: a WAV file from a USB stick (on the PC: a removable drive). Choose the file, then
+  the memory. It is brought to a standard level and cut at 60 seconds; a memory without a name
+  takes the file name.
+- **Microphone (recording)** and **Speaker (listening)**: own levels for this window, each with
+  an LED meter; they do not change the levels elsewhere in the program.
+
+The memories are WAV files (16 kHz, 16 bit, mono) in the folder `voice` of the settings folder.
+
+### On the screen: VOICE: voice memories
+
+![On the screen: VOICE: voice memories](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_voice.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Memories | Tap = send once, long press = repeat. Name and length are shown. |
+| **2** | Stop, Record, Listen, Name, Import | Stop sending; record into a memory; play a memory on the speaker; name a memory; import a WAV file from a USB stick. |
+| **3** | Microphone (recording) | Own recording level of this window, with a meter. |
+| **4** | Speaker (listening) | Own listening volume of this window, with a meter. |
 
 ---
 [Contents](Home) | [Troubleshooting](Troubleshooting)

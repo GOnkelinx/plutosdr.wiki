@@ -1,5 +1,5 @@
 Digital amateur television: receive and transmit DVB-S2 and DVB-S, made for the wideband
-transponder of QO-100 (uplink 2401.5-2409.5 MHz, downlink 10491-10499 MHz). Open it from
+transponder of QO-100 (uplink 2401.5-2410.0 MHz, downlink 10491-10499.5 MHz). Open it from
 **MENU > DATV**; **&lt; Transceiver** goes back, the **?** at the top right opens this page. All
 frequencies are sky frequencies: the transverter / LNB profile (QO-100) converts them for the
 SDR.
@@ -7,7 +7,7 @@ SDR.
 ## Receive
 
 - **Frequency (downlink)**: the centre of the DATV signal. Tap it to type a frequency, or
-  pick a **QO-100 channel** (500 kHz grid from 10492.75 MHz). The tuning knob moves 10 kHz.
+  pick a **QO-100 channel** (500 kHz grid from 10492.75 to 10499.25 MHz, 14 channels). The tuning knob moves 10 kHz.
 - **Symbol rate**: 33 to 1000 kS/s, or **Scan**: the receiver measures the bandwidth of
   the signal and tries the usual rates (333, 500, 1000, 250, 125, 66, 33 kS/s).
 - **Standard**: Automatic tries DVB-S2 and DVB-S at the same time; choose one to save CPU.
@@ -47,7 +47,7 @@ highest symbol rate is 1000 kS/s. 16APSK and 32APSK are not supported.
 
 - **Frequency (uplink)** or a **QO-100 channel**: the uplink frequency (downlink minus
   8089.5 MHz). With the QO-100 profile active the signal must lie completely inside
-  2401.5-2409.5 MHz.
+  2401.5-2410.0 MHz.
 - **Symbol rate**, **Modulation** (DVB-S2 QPSK / 8PSK, DVB-S QPSK), **FEC**, **Frame**
   (normal or short), **Roll-off** and **Pilots**. The status line shows the transport
   stream rate of the chosen mode and the video bit rate (automatic: about 75 % of the

@@ -42,5 +42,19 @@ On the Raspberry Pi you can plug them in (USB) at any time; they work within abo
 - **Mouse**: the left button is a tap. The wheel scrolls the list under the pointer; where
   there is nothing to scroll it tunes, one step per click. Scroll bars can be dragged.
 
+## Network control (rigctld)
+
+Programs such as WSJT-X, fldigi, Gpredict or a logbook can tune this radio over the network, as
+if it were a radio behind Hamlib's **rigctld** (choose the rig model "Hamlib NET rigctl", model 2).
+
+- **rigctld port**: on/off (off by default). **TCP port**: default 4532.
+- **Also from other computers on the network**: off = only programs on this computer.
+- **Allow PTT (transmit) over the network**: off by default. Even then all transmit rules apply
+  (transmit allowed, timeout, band limits); the transmitter is released when the program
+  disconnects.
+
+Understood: frequency, mode (USB, LSB, CW, AM, FM, WFM, PKTUSB ...), VFO, PTT, split frequency
+and the usual queries of WSJT-X and fldigi.
+
 ---
 [Contents](Home) | [Troubleshooting](Troubleshooting)

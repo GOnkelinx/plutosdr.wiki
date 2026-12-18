@@ -1,3 +1,16 @@
+## 0.1.11
+
+*2026-12-18*
+
+- **Voice**: microphone EQ (presence boost), ALC against SSB splatter, a roger beep, and **VOX** (in the Volume window, off after every start). Settings > Transmit, section Voice.
+- **Voice memories** (soft key VOICE in FM, AM, USB, LSB): 8 messages of up to 60 s with names; record, listen on the speaker, send once or repeated, import a WAV file from a USB stick.
+- **Volume**: the tile shows speaker and microphone on two lines; mouse wheel over a line changes it, double tap mutes it (red). The Volume window has mute keys, LED level meters for speaker and microphone, VOX with its threshold, and **Devices** for the sound card. The microphone level now runs 0-100 % with the gain in dB; your setting is kept.
+- **Network control**: a Hamlib rigctld port for WSJT-X, fldigi, Gpredict and logbooks (Settings > Controls; PTT over the network only when you allow it).
+- **QO-100 beacons**: decoders for the text of the middle PSK beacon and the DX spots of the multimedia beacon (decoder group Satellite).
+- **QO-100 DATV**: channel 14 (10499.25 MHz) added.
+- **Safer start**: the Pluto's transmitter is made quiet when the program opens it, also after a crash.
+- **Fixed**: after QO-100, choosing MeshCore or another decoder showed 10 GHz frequencies and ignored a typed frequency.
+
 ## 0.1.10
 
 *2026-12-18*

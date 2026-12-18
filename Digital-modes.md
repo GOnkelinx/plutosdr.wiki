@@ -42,6 +42,12 @@ Studio has no CW, FT8/FT4/WSPR and JS8 decoders.
 - [Meshtastic, free LoRa](Decoders-LoRa)
 - [MeshCore](MeshCore)
 
+- **Satellite**: the text of QO-100's beacons: **QO100-P3** (the middle beacon, 400 bit/s PSK
+  text, 8 lines of 64 characters) and **QO100-MM** (the multimedia beacon, 2400 Bd 8APSK: DX
+  spots and CW skimmer reports). Choosing one tunes to the beacon in USB; the multimedia beacon
+  uses a wider receive filter (100-4100 Hz). Needs the QO-100 receive set-up (LNB, see
+  [Transverter](Settings-Transverter)).
+
 The HF modes need an SDR that reaches HF: the ADALM-Pluto starts at 70 MHz, so use an HF
 upconverter with a transverter profile (see [Transverter](Settings-Transverter)).
 All decoders receive; sending is only possible for FT8/FT4, WSPR (see

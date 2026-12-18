@@ -76,7 +76,7 @@ front of the radio, that voltage destroys its input.
   crystal correction alone.
 - **Hear the own downlink while transmitting** (full duplex): not possible with a half-duplex
   device such as the HackRF.
-- Uplink 2400.000-2400.500 MHz (narrowband) and 2401.5-2409.5 MHz (wideband). The Pluto gives
+- Uplink 2400.000-2400.500 MHz (narrowband) and 2401.5-2410.0 MHz (wideband). The Pluto gives
   only a few mW at 2.4 GHz: a power amplifier is needed. Outside the uplink passbands the
   transmitter refuses.
 
