@@ -1,3 +1,13 @@
+## 0.1.10
+
+*2026-12-18*
+
+- **Crystal correction** (Settings > Station): one correction for receiving and transmitting, because the radio uses one crystal for both. Your value is kept.
+- **Calibration**: choose where the correction comes from: internet time (NTP), the network clock (PTP, Raspberry Pi), a DAB transmitter, manual, or an external reference (then no correction at all). Every measurement asks before its value is applied; NTP needs at least 10 minutes; every measurement has a time limit and stops when you leave the Station tab.
+- **QO-100**: transmitting uses the crystal correction only; receiving uses the beacon calibration, which now stays right when the crystal correction changes.
+- **GPS**: choose the port and the speed (also 38400 and 115200 Bd, e.g. Holux M-215), or search all ports with Scan. 4800 Bd now works on the Raspberry Pi.
+- **Position**: from the GPS or typed by hand (locator, latitude, longitude, with conversion both ways). The GPS position is updated at an interval you choose; without GPS data for a while the manual position is used again.
+
 ## 0.1.9
 
 *2026-12-17*

@@ -69,7 +69,11 @@ front of the radio, that voltage destroys its input.
   beacon in its place. Small corrections move the demodulator, large ones retune.
 - **LNB correction**: **Calibrate on beacon** measures the LNB error once (about 20 s; switches
   following off); **Reset** sets it back to 0. The line below shows the error, the lock state
-  and the signal-to-noise ratio of the beacon. The measured error is remembered.
+  and the signal-to-noise ratio of the beacon. The measured error is remembered, together with
+  the crystal correction it was measured with: when the crystal correction (tab
+  [Station](Settings-Station#frequency-calibration)) changes later, the LNB correction follows, so
+  the downlink stays in place. The beacon only corrects receiving; transmitting uses the
+  crystal correction alone.
 - **Hear the own downlink while transmitting** (full duplex): not possible with a half-duplex
   device such as the HackRF.
 - Uplink 2400.000-2400.500 MHz (narrowband) and 2401.5-2409.5 MHz (wideband). The Pluto gives
