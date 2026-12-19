@@ -104,20 +104,21 @@ decoder runs (the chips show NB- / NR-).
 | **2** | SQL | Squelch. The decoder keeps working when the sound is muted. |
 | **3** | GAIN | Gain of the receiver. Tap twice = 0 dB. |
 | **4** | TX | Transmit power of this screen. |
-| **5** | Decoder | The decoder in use and what it is doing. |
-| **6** | Clock | Opens the world clock. |
-| **7** | ? | Help of this decoder. |
-| **8** | Bar | The same keys as on the main screen, shorter names. Drag sideways for the last one. |
-| **9** | Spectrum and waterfall | Tap a signal to put the red line on it. |
-| **10** | Audio spectrum | What the decoder hears. |
-| **11** | Text | The decoded text appears here. |
-| **12** | DECODER | Another decoder, or off. |
-| **13** | FREQUENCY | The usual frequencies of this mode, or your own. |
-| **14** | MEMORY | The memory channels. |
-| **15** | TEXT | Clears the text. |
-| **16** | SPECTRUM | How much spectrum is shown. |
-| **17** | TRANSMIT | Transmitter on and off. With LoRa: type a message. |
-| **18** | MENU | Settings, instruments and DATV. |
+| **5** | S/Po meter | Signal level, on transmit the power. Drag left or right on it to set the squelch. |
+| **6** | Decoder | The decoder in use and what it is doing. |
+| **7** | Clock | Opens the world clock. |
+| **8** | ? | Help of this decoder. |
+| **9** | Bar | The same keys as on the main screen, shorter names. Drag sideways for the last one. |
+| **10** | Spectrum and waterfall | Tap a signal to put the red line on it. |
+| **11** | Audio spectrum | What the decoder hears. |
+| **12** | Text | The decoded text appears here. |
+| **13** | DECODER | Another decoder, or off. |
+| **14** | FREQUENCY | The usual frequencies of this mode, or your own. |
+| **15** | MEMORY | The memory channels. |
+| **16** | TEXT | Clears the text. |
+| **17** | SPECTRUM | How much spectrum is shown. |
+| **18** | TRANSMIT | Transmitter on and off. With LoRa: type a message. |
+| **19** | MENU | Settings, instruments and DATV. |
 
 ## Frequency
 

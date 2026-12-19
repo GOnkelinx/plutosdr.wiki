@@ -22,7 +22,7 @@ matching part of this page. Tapping the dark area beside a popup also closes it.
 | **9** | Frequency | Tap a digit = that digit becomes the tuning step. Hold a digit = type a frequency. |
 | **10** | Mode and step | Tap the step = list of tuning steps, mouse wheel over it = the next / previous step. |
 | **11** | Memory channel | The channel in use (MEM = none). Tap = the memory channels, mouse wheel = previous / next channel. |
-| **12** | S-meter | Signal level. Drag left or right on it to set the squelch. |
+| **12** | Meter | S/Po: signal level on receive, transmit power on transmit; the yellow line is the squelch, drag left or right on the bar to set it. ALC and COMP: how many dB the transmit level control and the speech compressor hold back. |
 | **13** | Transmit box | Transmit frequency. Tap = type another one (repeater shift). |
 | **14** | Clock | Opens the world clock. |
 | **15** | Station and radio | Callsign and the SDR in use. Tap = choose, start, stop or search for a radio. |
@@ -66,10 +66,16 @@ matching part of this page. Tapping the dark area beside a popup also closes it.
   the next step: 1, 10, 100 Hz, 1, 10, 12.5, 25, 50, 100 kHz, 1 MHz, 10 MHz, then 1 Hz again.
 - A tuning knob (Icom RC-28) or the tune buttons of a controller move the frequency in
   tuning steps (speed and acceleration: Settings > Controls).
-- The **S-meter** next to it shows the signal level in blocks from S1 to S9 and up to S9+60 dB (red above S9).
-  While transmitting it becomes the output power meter (**Po**, orange, 0 to 100 %): the power set
-  with TX POWER, times what the modulation uses of it. FM and CW show the full value, SSB moves
-  with your voice, AM rests at a quarter. It is calculated, not measured at the antenna.
+- The **meter** to the right of it has four bars, as on a transceiver:
+  - **S/Po**: while receiving the S-meter, S1 to S9 and up to S9+60 dB (red scale above S9). While
+    transmitting the output power (0 to 100 %, the lower scale): the power set with TX POWER, times
+    what the modulation uses of it. FM and CW show the full value, SSB moves with your voice, AM
+    rests at a quarter. It is calculated, not measured at the antenna.
+  - **ALC**: in SSB, how much the ALC turns the signal down (0 to 20 dB). Within the red line
+    (up to 10 dB) is normal; always far past it: turn the microphone down. Dark when the ALC does
+    not work (receiving, AM, FM, CW, ALC off in Settings > Transmit).
+  - **COMP**: in SSB with the speech compressor on, how much it compresses (0 to 20 dB).
+  - **SWR**: the standing wave ratio. The radios cannot measure it themselves; it stays empty.
 
 ## Status chips
 
@@ -88,20 +94,20 @@ The small labels above the frequency:
 - **NB** and **NR**: noise blanker and noise reduction. Tap to switch them on (blue) or off
   (grey). With a decoder active they show **NB-** / **NR-**: decoders always get the signal
   without them.
-- **MIC OFF** (red): the microphone delivers exact digital silence. Many headsets do this
-  when their own mute button is pressed.
 - **2.4K**, **500**: the filter bandwidth in use (not in WFM); see [Filters](Transceiver#filters).
 - **DTMF**: only in FM with transmitting allowed: the DTMF keypad and the 1750 Hz tone.
 - **RX** / **TX**: RX turns green when the squelch is open, TX (red) while transmitting.
 
 Below the frequency: the mode, the tuning step (tap = list, mouse wheel = next / previous step),
 the memory channel and, in FM, AM and SSB with transmitting allowed, the voice memory (see
-[Memory channels](Transceiver#memory-channels)). The S-meter is on the right.
+[Memory channels](Transceiver#memory-channels)). The meter is on the right.
 
 ## Volume
 
 The volume tile (top left) has two lines: the **speaker** volume (0-100) and the **microphone**
-level (0-100 %). A muted line turns red.
+level (0-100 %), each with a VU meter behind it. A line muted here turns red, the microphone with a
+struck-out icon. When the headset's own mute button silences the microphone (many headsets then
+deliver exact digital silence), only the icon turns red and struck out.
 
 - **Tap** the tile: the Volume window (below).
 - **Mouse wheel** over a line: changes that level (and unmutes it).
@@ -492,8 +498,8 @@ In mode **FM** the CTCSS tones are here too (in other modes they do nothing and 
 - **Transmit**: Off or one of the 50 standard tones, sent along with your voice; many
   repeaters need it.
 
-The yellow line on the S-meter is the same threshold: put a finger (or the mouse) on the S-meter
-and drag left or right. Fully left = off (grey line). A tap alone changes nothing. The line moves
+The yellow line and triangle on the S/Po bar of the meter are the same threshold: put a finger
+(or the mouse) on the meter and drag left or right. Fully left = off (grey triangle). A tap alone changes nothing. The line moves
 when you change the gain, because the threshold belongs to the received level after the gain.
 
 The decoder view has the same **SQL** field and line, **RX** (green = squelch open) and **TX** with

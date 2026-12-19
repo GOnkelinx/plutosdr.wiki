@@ -1,3 +1,12 @@
+## 0.1.14
+
+*2026-12-19*
+
+- **New meter beside the frequency**: like a transceiver, with S/Po (S-meter on receive, power on transmit), ALC and COMP (speech compressor, how many dB it holds back). Squelch is a yellow line and triangle on the S/Po bar; drag it as before. The decoder view shows only the S/Po bar.
+- **Volume tile with VU meters**: smaller icons, a VU behind the speaker and the microphone value. A muted microphone colours icon and value red; a headset that mutes itself only colours the icon red, struck out. The "MIC OFF" text is gone.
+- **TX shift in MHz**: a shift of 1 MHz or more is shown in MHz.
+- **Frequency digits**: all digits stand on one line again; a smaller font for frequencies of 10 digits or more.
+
 ## 0.1.13
 
 *2026-12-19*
