@@ -1,3 +1,13 @@
+## 0.1.17
+
+*2026-12-22*
+
+- **DATV spectrum of the whole wideband transponder**: under the received picture the 9 MHz (10490.5-10499.5 MHz) in the look of BATC's wideband monitor: green bars, dB and MHz lines, the band plan channels as blue dashes, and above every signal its symbol rate and frequency. With internet the data come from BATC's monitor; without, the receiver sweeps the 9 MHz itself. **Tap a signal** to receive it with its symbol rate.
+- **DATV side panel** works as on the transceiver screen: lips **Settings** and **Chat**, close with **>**, drag a lip for the width (remembered per view). The **TX** key is now in the top bar and the channel keys under the spectrum, so they are always in sight.
+- **BATC chat** in the DATV screen (lip **Chat**): the last 100 messages of the QO-100 wideband chat, a count on the lip for new ones. Reading needs no name; to write, register with **/nick Callsign Name**.
+- **DATV receive view**: drag the grip between picture and spectrum for a taller spectrum or a larger picture (double tap = normal).
+- **Transmit bands**: the QO-100 uplink ranges are now rows of the list of transmit bands ("QO-100 SSB/CW" 2400.005-2400.490 MHz, "QO-100 DATV" 2403.250-2409.750 MHz) and apply only to those two modes; a row that is switched off stops transmitting in its mode.
+
 ## 0.1.16
 
 *2026-12-21*

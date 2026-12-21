@@ -14,17 +14,36 @@ The received picture is shown large (16:9). A line at its bottom gives the servi
 of the station), the symbol rate, the mode and the MER. **Tap the picture** for the whole screen
 (see below).
 
-Under the picture the **spectrum strip** shows the 2 MHz the receiver sees, with the channel grid
-of the band plan (thin lines every 250 kHz, brighter every 500 kHz) and the received channel in
-red. **Tap a signal** to tune to the channel centre nearest to it. The keys **&lt; Ch** and **Ch >**
-step to the next occupied channel (a signal at least 3 dB above the noise), or to the next
-channel when none is seen. The tuning knob moves 10 kHz.
+Under the picture the **spectrum** shows the whole wideband transponder (10490.5 - 10499.5 MHz),
+in the look of BATC's wideband monitor: green bars, dashed lines every MHz and at 5 / 10 / 15 dB
+above the noise, the dividers between the beacon, the wide (1 MS) and the narrow part, the
+channels of the band plan as blue dashes at the bottom, and above every signal found its symbol
+rate and frequency (e.g. 333KS, '497.750). The received channel is the red line. With an internet
+connection the data come from **BATC's monitor** (about 4 times a second); without one the
+receiver makes its **own sweep** of the 9 MHz (about every 2 s, only while it receives nothing:
+it pauses while a signal is received, the last sweep then stays). The line between the channel
+keys says which one you see. **Tap a signal** to tune to it with its symbol rate (the beacon and
+signals above 1000 kS/s cannot be received); elsewhere you tune to the nearest channel centre.
+The keys **&lt; Ch** and **Ch >** step to the next occupied channel (a signal at least 3 dB above
+the noise), or to the next channel when none is seen. The tuning knob moves 10 kHz. The **grip**
+on the border between picture and spectrum: drag it up for a taller spectrum (the picture becomes
+smaller), down for a larger picture; double tap = the normal height. Remembered.
 
-On the right three panels; tap a title to open or close it (remembered). The handle with the arrow
-on the left edge of the panels (both views): **tap** it to fold the panels in, leaving only the
-**TX** key (transmit view: the picture then gets almost the whole screen) or the channel keys and
-the spectrum strip (receive view); tap it again to open them. **Drag** it to the left to pull the panels wider over the picture (long texts then fit; the
-picture becomes smaller meanwhile), to the right to make them narrow again. The width is remembered.
+On the right the **side panel** with the lip **Settings**, as on the transceiver screen: tap the
+lip to open or close it, the **>** key under it closes it too; **drag** the lip sideways to make
+the panel wider or narrower. Open/closed and the width are remembered, separately for the receive
+and the transmit view. With the panel closed the transmit picture gets almost the whole screen.
+The **TX** key is in the top bar (transmit view; while on air it shows STOP in both views) and the
+channel keys stay under the spectrum: neither is in the panel. In the panel the folding panels;
+tap a title to open or close it (remembered).
+
+The lip **Chat** (both views) shows the live chat of BATC's QO-100 wideband monitor, as on their web
+page (internet needed): the last 100 messages, the newest at the bottom, the time in UTC and the name
+in yellow; the head line says how many people are registered. A count on the lip shows new messages
+while the page is not open. Reading needs no name. To write, register first: type
+**/nick** followed by your callsign and name (e.g. "/nick ON9TST Jan", at most 20 characters) in the
+line at the top and press Enter or **>**; the name is remembered. After that every line you send goes
+to everybody in the chat. "/nick" alone removes the name again (read only).
 
 - **Signal**: **LOCK** with the symbol rate, else "Signal, no lock" or "Searching...". Below it
   the **MER** (signal quality in dB), the carrier offset, the transport stream rate and the
@@ -54,13 +73,16 @@ symbol rate is 1000 kS/s. 16APSK and 32APSK are not supported.
 | **3** | Transmit | Send a test card, a video or a camera. |
 | **4** | Channel | The downlink frequency and its QO-100 channel. |
 | **5** | Picture | The received picture. Tap = full screen. |
-| **6** | Spectrum | The 2 MHz around the channel. Tap a signal to tune to it. |
-| **7** | Signal | LOCK, symbol rate and MER. Tap a title to open or close a panel. |
-| **8** | Channel | Frequency, symbol rate, standard, band plan + spectrum. |
-| **9** | Output | Record TS, UDP output, hardware decoder. |
-| **10** | Handle | Tap = fold the panels in or out. Drag to the left = wider panels. |
-| **11** | &lt; Ch | The previous occupied channel. |
-| **12** | Ch > | The next occupied channel. |
+| **6** | Grip | Drag up or down: a taller spectrum or a larger picture. Double tap = normal. |
+| **7** | Spectrum | The whole wideband transponder (BATC's monitor, else an own sweep). Tap a signal to receive it. |
+| **8** | &lt; Ch | The previous occupied channel. |
+| **9** | Source | Where the spectrum comes from: BATC (internet) or the own sweep. |
+| **10** | Ch > | The next occupied channel. |
+| **11** | Settings | The settings of this view. Tap = open or close; drag sideways = wider or narrower. |
+| **12** | Chat | BATC's QO-100 wideband chat. A number = new messages. |
+| **13** | Signal | LOCK, symbol rate and MER. Tap a title to open or close a panel. |
+| **14** | Channel, Output | Frequency, symbol rate, standard; record TS, UDP output. |
+| **15** | > | Closes the side panel. |
 
 ## Whole screen
 
@@ -77,7 +99,7 @@ On the left the picture that goes out, large. Under it **Back from QO-100**: you
 the receiver gets it from the satellite (small picture, lock and MER), so you see at once
 whether it arrives. Under that the transport stream and video bit rates.
 
-On the right the panels **Source**, **Channel + modulation** and **Power**, and the **TX** key:
+In the side panel (lip **Settings**) the panels **Source**, **Channel + modulation** and **Power**; the **TX** key is in the top bar:
 
 - **Source**: **Test pictures** (the key under it opens the [test pictures](DATV-test-pictures):
   built-in cards and your own pictures, with callsign, clock and text over them), a **Video
@@ -143,13 +165,13 @@ slowly while you watch your own signal: the BATC band plan asks that a signal st
 
 | No. | What | What it does |
 |---|---|---|
-| **1** | Picture | What goes out. Tap = full screen. |
+| **1** | Picture | What goes out. Tap = full screen. With the side panel closed it gets almost the whole screen. |
 | **2** | Back from QO-100 | Your own signal as the satellite sends it back. |
 | **3** | State | Downlink, bit rates, and why transmitting is not possible. |
-| **4** | Source | Test pictures, a video file or a camera; rotate, zoom, move. |
-| **5** | Channel + modulation | Uplink frequency, mode, symbol rate, FEC. Power and the Pluto below. |
-| **6** | Handle | Tap = fold the panels in (larger picture). Drag to the left = wider panels. |
-| **7** | TX | Start or stop transmitting. Transmitting must be switched on in the settings. |
+| **4** | TX | Start or stop transmitting (STOP stays here in both views). Transmitting must be switched on in the settings. |
+| **5** | Source | Test pictures, a video file or a camera; rotate, zoom, move. |
+| **6** | Channel + modulation | Uplink frequency, mode, symbol rate, FEC. Power and the Pluto below. |
+| **7** | Settings | The settings of this view; the lip Chat beside it is the BATC chat. |
 
 ---
 [Contents](Home) | [Troubleshooting](Troubleshooting)
