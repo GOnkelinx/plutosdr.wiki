@@ -4,9 +4,10 @@ fill the whole screen; the tab bar at the top scrolls sideways when not all tabs
 - **?** opens the help page of the tab that is shown.
 - **Close** saves the settings and closes the dialog. Settings are also saved every 10 s
   while something changed and when the program ends.
-- Most settings act at once. The settings of the digital decoders (tab Digital, the callsign
-  and locator) are handed to a decoder when it starts: the running decoder is started again
-  when the dialog closes.
+- Most settings act at once. The callsign and locator are handed to a decoder when it starts:
+  the running decoder is started again when the dialog closes.
+- The settings of the decoders, the CW keyer, FT8/FT4 and the WSPR beacon are not here: they are
+  in the side panel of that mode, page **Settings**.
 
 ## On the screen: The settings window
 
@@ -29,14 +30,15 @@ swipe the bar, or swipe the page to go to the next tab.
 - [Station: language, callsign, location, time zone, frequency calibration](Settings-Station)
 - [Transmit: permission, timeout, shift, deviation, microphone](Settings-Transmit)
 - [Receive: waterfall, noise blanker, noise reduction, notch](Settings-Receive)
-- [Digital: decoders, digital voice, LoRa](Settings-Digital)
-- [Apps: CW keyer, FT8 / FT4, WSPR beacon](Settings-Apps)
 - [Controls: tuning knob and buttons](Settings-Controls)
+- [Keyboard: USB keyboard and on-screen keyboard layout](Settings-Keyboard)
 - [Network: address, Wi-Fi, network time (Raspberry Pi)](Settings-Network)
 - [Bluetooth: headsets (Raspberry Pi)](Settings-Bluetooth)
 - [Transverter: converters, LNB, QO-100](Settings-Transverter)
 - [Update: look for a new version and install it](Settings-Update)
+- [Backups: the settings database](Transceiver#backups)
 - [Test: check what is connected](Settings-Test)
+- [Tasks: processor, memory, threads and processes](Tasks)
 - [About: program, licence, SBOM](About-the-program)
 
 ---

@@ -49,8 +49,8 @@ antenna until the bar is green. The transverter settings are not used here.
 
 ## DAB in the spectrum
 
-**BAND > Band plan > Broadcast > Digital radio DAB+** shows the channel you listened to last in the
-spectrum of the transceiver, with the widest view (2 MHz). A DAB transmitter is no peak but a flat
+A tap on a DAB channel in the band plan strip (or a DAB band in **BAND**) shows it in the spectrum of the
+transceiver; choose the widest view (2 MHz) with **SPECTRUM**. A DAB transmitter is no peak but a flat
 block of 1.5 MHz with steep edges; in a narrower view it fills the whole picture and looks like
 noise. The strip under the waterfall shows the channels (DAB 12A); most of them are empty.
 

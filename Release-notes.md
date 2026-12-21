@@ -1,3 +1,27 @@
+## 0.1.15
+
+*2026-12-21*
+
+- **Transmitting with CTCSS fixed**: the carrier dropped out about 30 times a second for a few milliseconds (Pluto, LimeSDR), so other radios did not recognise the CTCSS tone and kept their squelch closed. Transmit samples now go to the radio from their own thread; the signal is continuous (checked on a spectrum analyser).
+- **Settings in a database**: settings, memory channels, band plan, DAB stations, QSO log and instrument presets are kept in one database. Older files are taken over once; nothing is lost.
+- **Backups**: a backup of the database now or on a schedule (day and time, optionally at start-up when one is due), with or without recordings and pictures, to a USB stick, an external disk, a NAS or a folder; restore from the same place.
+- **Side panel with tabs** on the radio screen, over the whole height of spectrum and waterfall, with the settings of the current mode under Setup; the buttons scroll when they do not fit.
+- **Band plan editor**: colour per category with a new colour picker (none, basic colours, custom colour), favourite tick on the buttons; QO-100 buttons moved to MODE; the two CW modes are one now.
+- **Repeater shift in the TX panel**, author on the welcome screen, LoRa presets with 3 decimals.
+- **IQ recorder** with a stop button; several controllers can be connected (one of each kind per function).
+- **New instruments**: EMI receiver (CISPR detectors, limit lines; when a limit line lies outside the scan, the scan moves to it), antenna analyser, Wi-Fi scanner (networks, channel use, time graph, SDR spectrum).
+- **Settings**: Tasks shows network, disk and memory graphs; keyboard layout has its own tab; Bluetooth shows progress while scanning and connecting, and forgetting a device works again.
+- **Many new decoders** (receive only, tested on synthetic signals; real signals may still show problems):
+  - weak signal and digital voice: MSK144, Q65, FST4, FST4W, JT65, FreeDV, M17, FSQ, PI4, OPERA, NXDN, dPMR, P25 (identities);
+  - pagers and data: FLEX, LoRa-APRS, RDS-TMC, ATIS, 5-tone selcall, ICAO SELCAL, MDC1200, ALE 2G, CCIR 493, FleetSync, UV-K5 messages, R09, SITOR-A, SITOR-B, EFR;
+  - aviation and navigation: VDL Mode 2, HFDL, UAT 978, Inmarsat Aero, VOR, ILS localizer and glide path, marker beacons, DGPS, GBAS, GPS L1 position;
+  - satellites: Meteor-M LRPT, Inmarsat-C EGC, ORBCOMM, FUNcube, COSPAS-SARSAT 406, Iridium (ring alerts, time, pager messages);
+  - radiosondes: RS41 (with temperature and humidity), RS92, M10, M20, DFM, iMet, LMS6, MRZ, Horus Binary;
+  - broadcast and time: DRM, DRM+, HamDRM, DCF77, MSF, TDF, WWV, RWM, BPM;
+  - networks (cell information only, no calls, no identities): TETRA, TETRAPOL, GSM, DECT, LTE, LTE-M, NB-IoT, Sigfox, Bluetooth LE;
+  - sensors: more ISM devices, tyre pressure, doorbells and alarm sensors.
+- **Fixed**: the waterfall stood still at a span of 2 MHz with the receiver LO beside the frequency; the BAND panel on the Pi.
+
 ## 0.1.14
 
 *2026-12-19*

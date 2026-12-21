@@ -47,6 +47,12 @@ when valid, red when invalid (vector session stopped, setting changed or TX time
 again). A scalar thru calibration stays valid after Stop as long as start, stop, points, level
 and RX gain stay the same.
 
+**Kept calibrations.** Every measured standard is saved in the database, per radio and per set-up
+(start, stop, points, level, RX gain). Opening the screen again, or coming back to that set-up,
+loads it. A scalar calibration is valid at once. A vector calibration comes back marked "from an
+earlier session": measure **one** standard again (S11: Open, S21: Thru) and the others are brought
+into the new session with it, then the calibration is valid. **Clear calibration** also removes the saved one.
+
 ## Connecting for S11 (reflection)
 
 ![TX - bridge IN; bridge DUT port - DUT; bridge CPL (coupled port) - RX.](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/vna_s11.png)

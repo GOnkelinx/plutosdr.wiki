@@ -10,10 +10,11 @@ same group and has its own page:
 | No. | What | What it does |
 |---|---|---|
 | **1** | Nodes | The stations heard, with the signal quality. |
-| **2** | Settings | Keys and channels. |
-| **3** | Power | Transmit power for messages. |
-| **4** | Messages | The received text. |
-| **5** | TRANSMIT message | Write and send a message. |
+| **2** | Settings | Lip of the page with keys and channels. |
+| **3** | TX POWER | Transmit power for messages. |
+| **4** | Status | Frequency, node id and how much transmit time is left this hour. |
+| **5** | Messages | The received text. |
+| **6** | TRANSMIT message | Write and send a message. |
 
 ## Common to all
 
@@ -25,12 +26,13 @@ bandwidth and sync word as the sender (the coding rate is in each frame's header
 - **Mode**: **FM** is set, but the LoRa decoders do not use the audio: they cut the radio
   signal (IQ) around the red line directly from the SDR stream, as wide as the LoRa
   bandwidth. The audio spectrum is hidden and the speaker / headset stays silent.
-- **No PTT**: controller and headset PTT are refused with a LoRa decoder; the **TRANSMIT**
-  soft key says "message" and opens the send window (Meshtastic, LoRa (adjustable) and MeshCore).
-- **Tuning**: on the channel centre frequency (**FREQUENCY** lists the default channel of
-  each region). The frequency is fixed: the tuning knob, the mouse wheel and taps in the
-  spectrum / waterfall do not move it; only **FREQUENCY** (choose or Custom frequency...) changes it. The decoder measures and removes the frequency offset of every packet and
-  reports it.
+- **No PTT**: controller and headset PTT are refused with a LoRa decoder; a tap on the **TRANSMIT** /
+  **PTT** soft key opens the send window instead (Meshtastic, LoRa (adjustable) and MeshCore).
+- **Tuning**: on the channel centre frequency (**PRESET** lists the default channel of
+  each region). The tuning knob, the mouse wheel, the frequency digits and taps in the
+  spectrum / waterfall tune as in every other mode; tune back to the channel centre to decode
+  (the decoder listens around the red line). The decoder measures and removes the frequency
+  offset of every packet and reports it.
 - **Every packet**: one or more lines, ending with "[SNR x dB, +y kHz]" (signal-to-noise
   ratio and frequency error).
 - **Status line**: the number of packets and nodes, CRC errors, and the SNR of the last
@@ -76,11 +78,25 @@ your own experiments. Nothing is decrypted or interpreted.
   is shown as "CRC error" without its content.
 - No node table.
 
+## LoRa-APRS
+
+APRS over LoRa, as sent by the common LoRa-APRS trackers and iGates (sync word 0x12, 125 kHz,
+the frame is the APRS text "SOURCE>DEST,PATH:information"). Two list entries:
+
+- **LoRa-APRS**: SF12, CR 4/5 (about 300 bit/s), the usual one: 433.775 MHz in Europe,
+  439.9125 MHz in the UK.
+- **LoRa-APRS 1200**: SF9, CR 4/7 (about 1200 bit/s): 434.855 MHz (Poland).
+
+Each frame is one line: time, SOURCE>DEST,PATH, then the APRS information explained as for
+packet radio (position with symbol and comment, Mic-E, object, message, status, weather,
+telemetry), then SNR and frequency offset. The table above the text lists the stations heard:
+callsign, path, time, SNR and the last position or information. Receive only.
+
 ## Sending Meshtastic messages
 
-With a Meshtastic decoder running, the decoder view shows **Settings**, a **Power** button
-(red at 0 %: the transmit power slider) and a line: frequency, preset, your node id and the
-duty cycle left this hour. The **TRANSMIT** soft key says "message" and opens the send window:
+With a Meshtastic decoder running, the decoder view shows a line: frequency, preset, your node id
+and the duty cycle left this hour. The transmit power is the **TX POWER** tile, the settings are in
+the side tab **Settings** (**Settings...**). A tap on the **TRANSMIT** / **PTT** soft key opens the send window:
 
 - **Channel** (the list next to the title): the primary channel of the running preset
   (LongFast, MediumFast or ShortFast, default key AQ==) and your own channels from the settings
@@ -119,8 +135,8 @@ radio; a radio amateur licence does not cover 868 MHz).
 
 ## Sending raw LoRa frames
 
-With **LoRa (adjustable)** running, the same **Settings** / **Power** buttons and state line
-(frequency, SF, bandwidth, sync word, duty cycle) appear, and **TRANSMIT** ("message") opens a
+With **LoRa (adjustable)** running, the same state line
+(frequency, SF, bandwidth, sync word, duty cycle) appear, and **TRANSMIT** / **PTT** opens a
 send window without a channel list: the typed text (UTF-8 bytes, at most 255) goes out as one
 LoRa frame with an explicit header and a CRC, on the decoder's frequency (the red line), with
 the decoder's **Spreading factor**, **Bandwidth** and **Sync word**, the **Coding rate** of the
@@ -134,7 +150,7 @@ its gateways would take for their own traffic.
 
 ## Settings
 
-With a LoRa decoder running, the decoder view has a **Settings** button. It opens a window
+With a LoRa decoder running, the side tab **Settings** of the decoder view has **Settings...**. It opens a window
 with only the settings of that decoder (on-screen keyboard for the text fields; **?** = this
 page). **Close** saves them and starts the decoder again with them.
 

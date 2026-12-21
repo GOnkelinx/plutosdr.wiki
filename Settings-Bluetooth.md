@@ -18,6 +18,8 @@ microphone for transmitting. On a PC this tab shows "Not available on this compu
 - **Visible to other devices**: the Pi can be found and paired from the other device.
 - **Scan** / **Stop scan**: put the headset in pairing mode first, then scan. A scan costs
   radio time (and Wi-Fi, on the same chip): stop it when the device is found.
+- **Progress bar** (below Scan): moves while a scan runs, or while pairing, connecting,
+  disconnecting or forgetting a device, with what it does and for how many seconds.
 - Each device shows its name, address, signal strength, battery and whether it is paired or
   connected, with buttons:
   - **Pair** (**Cancel** while pairing), then **Connect** / **Disconnect**;

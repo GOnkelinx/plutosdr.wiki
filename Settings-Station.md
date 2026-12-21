@@ -23,6 +23,13 @@ the language, closes the receiver cleanly and starts the program again (a few se
 reception); frequency, mode and all settings are kept. **Cancel** keeps the current language.
 On the Raspberry Pi the program restarts in place, so the autostart service keeps running.
 
+## Screen rotation
+
+Raspberry Pi only. **Screen rotation**: **Normal**, or **Upside down** for a display mounted the
+other way round (for instance to have its cable at the top). The picture turns at once and the touch
+screen and the mouse follow; the choice is kept and used from the next start on. A quarter turn
+(portrait) is not offered: the screens are made for 800 x 480 landscape.
+
 ## Station
 
 - **Callsign**: your callsign, up to 10 characters (stored in capitals). Used by the transmit

@@ -25,7 +25,7 @@ Find what you see in the list and work from top to bottom. The quickest first st
 | Signals everywhere that should not be there | Too much signal. Lower **PRE-GAIN**. |
 | Stations are a little off frequency | Normal for a cheap crystal. Correct it in [Station](Settings-Station). |
 | The coloured band plan strip is gone | Switch it on in [Receive](Settings-Receive#band-plan). |
-| The band plan does not fit my country | It is the European one. Change the file **bandplan.txt**: [how](Settings-Receive#band-plan). |
+| The band plan does not fit my country | It is the European one. Change it in BAND > Band plans, or import your own as CSV: [how](Settings-Receive#band-plan). |
 | My change in the band plan does not show | Tap **Read the file again**; the text under it tells which line is wrong. |
 | The picture stands still | **HOLD** is on (red): tap it. |
 | The sound stutters, test line **speed** is red | The connection is too slow. Use another port or cable, without a hub. |
@@ -61,7 +61,7 @@ Find what you see in the list and work from top to bottom. The quickest first st
 
 | What you see | What to do |
 |---|---|
-| No text | Put the red line on the right frequency (**FREQUENCY** has the usual ones), and wait: some modes only send now and then. Do you see the signal in the waterfall? |
+| No text | Put the red line on the right frequency (**PRESET** has the usual ones), and wait: some modes only send now and then. Do you see the signal in the waterfall? |
 | FT8, FT4, WSPR or JS8 decodes nothing | The clock must be right within a second. Check **Network > Network time (NTP)**. |
 | RTTY gives nonsense | Try **RTTY reverse** in the tab Digital. |
 | CW gives nonsense | Put the red line exactly on the signal. It must be a single station, clearly above the noise. |

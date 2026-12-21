@@ -1,11 +1,11 @@
 The MeshCore settings are in their own window: start the MeshCore decoder (DECODER - LoRa -
-MeshCore) and tap **Settings** in the decoder view. The window shows only the MeshCore
+MeshCore) and tap **Settings...** in the side tab **Settings** of the decoder view. The window shows only the MeshCore
 settings; **Close** saves them and restarts the decoder with them. Besides receiving, the
 program can send a text message to a group channel (part "Sending a group message" below); it
 sends nothing else (no adverts, no repeating).
 
 The frequency of a LoRa decoder is a fixed channel: the tuning knob, the mouse wheel and taps
-in the spectrum / waterfall do not move it. It changes only with **FREQUENCY** (choose or
+in the spectrum / waterfall do not move it. It changes only with **PRESET** (choose or
 Custom frequency...) or with the frequency in this settings window.
 
 Belgian references (type them in a browser):
@@ -22,15 +22,15 @@ Belgian references (type them in a browser):
 | No. | What | What it does |
 |---|---|---|
 | **1** | Nodes | The stations and repeaters heard. |
-| **2** | Settings | Channels, radio settings and region. |
-| **3** | Power | Transmit power for messages. |
+| **2** | Settings | Lip of the page with channels, radio settings and region. |
+| **3** | TX POWER | Transmit power for messages. |
 | **4** | Status | Frequency, region and how much transmit time is left this hour. |
 | **5** | Messages | The received text. |
 | **6** | TRANSMIT message | Write and send a group message. |
 
 ## Settings window
 
-**Settings** in the decoder view (next to **Power**) opens the window with, from top to
+**Settings...** (side tab **Settings**) opens the window with, from top to
 bottom: the known channels, own channels, radio and region scopes (below). The text fields use
 the on-screen keyboard (or a real keyboard); the frequency also has a **Keypad**. **?** opens
 this page, **Close** saves everything and restarts the decoder.
@@ -128,23 +128,23 @@ mention.
   Hidden packets are counted in the decoder status ("3 hidden (scope filter)"); adverts still
   update the node list. A sent message carries the default region scope.
 
-## FREQ. key
+## PRESET key
 
-With a decoder running, FREQ. lists its usual frequencies (for MeshCore the configured
-frequency first). **Custom frequency...** at the end opens the keypad to type any frequency; for
+With a decoder running, PRESET lists its presets. For MeshCore these are the region presets of the
+MeshCore apps (EU/UK (Narrow), EU/UK (Long Range), ..., USA/Canada, Australia, New Zealand): a tap sets
+frequency, bandwidth, SF and CR together, and also simplex, no CTCSS / DCS and the squelch open.
+Settings that match no preset are listed first as **Own setting**. **Custom frequency...** at the end opens the keypad to type any frequency; for
 MeshCore that frequency is also stored as the MeshCore frequency.
 
 ## Sending a group message
 
-With the MeshCore decoder running, the decoder view shows **Settings**, a **Power** button
-and a line: frequency, radio, scope, the duty cycle left this hour and the transmit power.
-**Power** (red at 0 %) opens the transmit power slider, the same as the TX POWER tile of the
-main screen. The speaker / headset stays silent with MeshCore: the decoder works on the radio
+With the MeshCore decoder running, the decoder view shows a line: frequency, radio, scope and the
+duty cycle left this hour. The transmit power is the **TX POWER** tile, as on the main screen. The speaker / headset stays silent with MeshCore: the decoder works on the radio
 signal itself, the audio of the channel would only be noise and chirps.
 There is no PTT with MeshCore (and the other LoRa decoders): speech on a LoRa channel makes no
-sense and the 868 MHz band has a duty cycle. The **TRANSMIT** soft key says "message" and opens
+sense and the 868 MHz band has a duty cycle. A tap on the **TRANSMIT** / **PTT** soft key opens
 the send window; PTT from a controller (RC-28) or headset button is refused.
-The **TRANSMIT** ("message") soft key opens the send window:
+The **TRANSMIT** / **PTT** soft key opens the send window:
 
 - **Channel** (the list next to the title; it scrolls when it is long): Public, the ticked
   known channels and your own channels (see Channels above). The last one used is remembered.
@@ -154,7 +154,8 @@ The **TRANSMIT** ("message") soft key opens the send window:
   160 bytes (accented letters and emoji take 2 to 4 bytes); longer text is cut off.
 - The sender name is your **callsign** (Settings - Station); without one nothing is sent.
 
-The message goes out once, as a flood packet, on the MeshCore frequency, bandwidth, spreading
+The message goes out once, as a flood packet, on the frequency shown (the red line: the MeshCore frequency,
+unless you tuned elsewhere on the waterfall), with the bandwidth, spreading
 factor and coding rate of the part Radio of the settings window (sync word 0x12, preamble 16), with the
 **Default region scope** and the **path hash size**. While it is on air the window says
 "Sending..."; when it is out the window closes and the decoder text gets the line with

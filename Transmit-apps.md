@@ -1,6 +1,6 @@
 Three helpers that transmit for you: the CW keyer with memories and a beacon, the FT8/FT4
 QSO list and the WSPR beacon. They follow the same safety rules as the PTT key: transmitting
-must be enabled in Settings > Transmit, the power is the **TX POWER** tile (remembered) and the transmit timeout applies. Their options are in Settings > Apps.
+must be enabled in Settings > Transmit, the power is the **TX POWER** tile (remembered) and the transmit timeout applies. Their options are in the side panel, page **Settings** (CW mode, or the FT8/FT4 or WSPR decoder).
 
 ## CW keyer
 
@@ -25,7 +25,7 @@ paddle (Settings > Controls). The keyer only works in CW mode.
 
 | No. | What | What it does |
 |---|---|---|
-| **1** | M1 to M8 | Tap = send this memory, hold = repeat it as a beacon. Fill them in Settings > Apps. |
+| **1** | M1 to M8 | Tap = send this memory, hold = repeat it as a beacon. Fill them in on the Settings page of the panel. |
 | **2** | Stop | Stops sending at once. |
 | **3** | KEY | Key by hand: down as long as you press it. |
 
@@ -53,11 +53,12 @@ With the WSPR decoder a **Beacon on** / **Beacon off** button appears above the 
 beacon sends your callsign, locator (4 characters) and the reported power in the periods
 chosen in the options; the line under the button shows how often it sends, how many times
 it has sent and why a period was skipped. Before it starts, choose how often it transmits
-(Settings > Apps) and fill in callsign and locator (Settings > Station).
+(side panel, page **Settings**) and fill in callsign and locator (Settings > Station).
 
-## Options (Settings > Apps)
+## Options (side panel, page Settings)
 
-Tap the value next to a slider to type it on the keypad.
+In CW mode, or with the FT8/FT4 or WSPR decoder, the side panel has a page **Settings**. A text
+field (a memory, the CQ modifier) opens the keyboard when tapped.
 
 CW keyer:
 

@@ -1,8 +1,11 @@
 Part of the [digital modes overview](Digital-modes). List group **Image**.
 
 The picture is drawn line by line above the text area while it comes in; the audio spectrum
-is hidden to make room. A new picture replaces the previous one; pictures are not saved.
-Both decoders are own code (no extra libraries) and are in every build.
+is hidden to make room. A new picture replaces the previous one on the screen. Every picture is kept as a PNG file in the folder
+`pictures` next to the settings (`&lt;date>-&lt;time>-&lt;mode>.png`, UTC start time) when it ends, when the next one
+starts or when nothing came in for 15 s (a picture that hardly started is not kept). Settings > Backups can
+take them along (**Received pictures (SSTV, WEFAX)**).
+The decoders are own code and are in every build (HamDRM reads the pictures with stb_image).
 
 ## On the screen: SSTV
 
@@ -12,7 +15,7 @@ Both decoders are own code (no extra libraries) and are in every build.
 |---|---|---|
 | **1** | Picture | The picture appears here line by line. |
 | **2** | Status | Waits for the start code of a picture (VIS). |
-| **3** | FREQUENCY | The usual SSTV frequencies. |
+| **3** | PRESET | The usual SSTV frequencies. |
 
 ## SSTV
 
@@ -62,9 +65,30 @@ HF radiofax: weather charts sent by meteorological stations, 120 lines per minut
   "N lines done, waiting for the start tone". The text area notes start and end of every
   chart.
 
+## HamDRM
+
+HamDRM ("digital SSTV", sent by EasyPal, QSSTV and WinDRM): pictures as files over a 2.3 or 2.5
+kHz wide OFDM signal (the DRM system squeezed into an SSB channel). Receive only.
+
+- **Mode** and **tuning**: **USB**; put the dial frequency on the red line (the signal sits 350 Hz -
+  2.75 kHz above it; up to about 1 kHz off is found by itself). Usual frequencies: 14.233, 7.173,
+  3.733, 21.340 and 28.700 MHz.
+- **What is decoded**: robustness modes A, B and E, 4-, 16- and 64-QAM, short and long interleaving
+  (all signalled by the sender, nothing to set); the sender's callsign; the files (MOT), put together from
+  their segments, repeats included, so a segment missed the first time is filled in by the next pass.
+- **Text**: "signal found" with mode and offset; the callsign with mode, bandwidth, QAM and interleaving;
+  "picture received: name (width x height, bytes)" or "file received" for other files.
+- **Picture**: JPEG, PNG, BMP and GIF are shown above the text and kept like the other pictures. JPEG 2000
+  (.jp2) is not shown. Files in the Reed-Solomon wrapper (.rs1 - .rs4) are unpacked, but only when every
+  segment came in (no repair of missing segments).
+- **Status line**: mode, bandwidth, QAM, SNR, frequency offset, good and bad FAC blocks, and the file being
+  received ("receiving name: 12 of 40 segments").
+- Not decoded: HamDRM digital voice, and the bad segment reports (BSR) other stations send back.
+- 64-QAM needs a strong signal (more than about 25 dB SNR); 4-QAM in mode E works down to about 8 dB.
+
 ## Settings
 
-SSTV and WEFAX have no settings: modes, offset and line timing are measured from the signal.
+SSTV, WEFAX and HamDRM have no settings: modes, offset and line timing are measured from the signal.
 Noise blanker and noise reduction are off while a decoder runs.
 
 - [Back to the overview](Digital-modes)

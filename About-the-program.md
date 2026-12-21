@@ -47,7 +47,7 @@ README.md) and, for some libraries, the version that is really loaded.
   the decoders that need liquid-dsp or gcc in the Visual Studio build of the PC, or FFmpeg.
 
 mbelib (DMR, D-STAR and C4FM speech) is an open implementation of patented speech codecs: check
-the rules of your country, or use a licensed AMBE dongle (Settings - Digital).
+the rules of your country, or use a licensed AMBE dongle (side panel of the decoder, page Settings).
 
 The same list is in the source code as a machine-readable file for other tools: docs/sbom/sbom.cdx.json
 (CycloneDX format, written by tools/sbom.py from src/app/sbom_table.inc).

@@ -25,7 +25,7 @@ telemetry, sent as AX.25 UI frames at 1200 baud AFSK (Bell 202, 1200/2200 Hz).
 The same 1200 baud AFSK demodulator for packet that is not APRS (BBS, nodes, DX cluster):
 only the TNC2 line, no APRS summary.
 
-- **Frequencies**: no fixed list (**FREQUENCY** says so); use the frequency of the local
+- **Frequencies**: no fixed list (**PRESET** says so); use the frequency of the local
   packet channel (long press on the frequency = keypad).
 
 ## Packet 9600 Bd (G3RUH)

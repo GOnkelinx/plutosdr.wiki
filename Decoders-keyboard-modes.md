@@ -88,6 +88,43 @@ paths.
 - **Frequencies (dial, USB)**: 3.584, 7.073, 14.073 and 21.073 MHz.
 - **Status line**: "sync" or "searching", the frequency error in Hz and a quality figure Q.
 
+## DominoEX, THOR
+
+18-tone modes from fldigi. Every character is sent as steps from one tone to the next (IFK+),
+so a slightly mistuned or drifting signal still reads.
+
+- **DominoEX 4, 5, 8, 11, 16, 22**: the number is the speed (about baud); no error
+  correction, the fastest are good for everyday QSOs.
+- **THOR 4, 5, 8, 11, 16, 22**: the same tones with error correction (as MFSK): slower to
+  start, but much more robust on noisy or fading paths.
+- **Tuning**: none needed: the decoder finds the 18 tones anywhere between 200 and 3000 Hz
+  audio. Keep one signal in the passband.
+- **Frequencies (dial, USB)**: 3.583, 7.078, 10.142 and 14.078 MHz (activity is low; often
+  announced on the PSK frequencies).
+- **Status line**: "sync" or "searching", the audio centre of the signal in Hz and a quality
+  figure Q.
+- The first character or two of a transmission can be lost while the decoder settles; THOR
+  shows its text with a delay of a few seconds (the error correction needs it).
+- Not decoded: THOR 25x4, 50x1, 50x2, 100 and the secondary (idle) text.
+
+## MT63
+
+64 carriers side by side with strong error correction and time interleaving: very robust against
+noise, fading and interference, used by emergency-communication nets. The receiver is fldigi's.
+
+- **MT63-500, -1000, -2000**: the bandwidth in Hz (5, 10 or 20 characters per second); **S** =
+  short interleave, **L** = long (twice the delay, better against long fades). The transmitter's
+  choice must be matched.
+- **Tuning**: the centre of the signal on **1500 Hz audio** (fldigi's default); the receiver
+  follows an offset of some tens of Hz by itself.
+- **Frequencies (dial, USB)**: 3.583, 7.040 and 14.109 MHz (activity varies per region and net).
+- **Status line**: "sync" or "searching", the frequency offset in Hz and the signal-to-noise
+  ratio seen by the error correction. Text is only shown above about 5 dB there (noise alone
+  would give random characters).
+- The text appears a few seconds after it was sent (the interleaving needs it); the first
+  characters of a transmission can be lost while the receiver locks.
+- Characters 128-255 (fldigi's 8-bit mode) are shown as Latin-1.
+
 ## Feld Hellschreiber
 
 Feld Hell: an on/off keyed carrier that "draws" the letters, 2.5 characters per second, as
@@ -102,20 +139,30 @@ timing.
 - **View**: the picture instead of the audio spectrum, above the text area.
 - **Status line**: the signal level above the noise in dB.
 
+## FSQ
+
+FSQ (Fast Simple QSO) is an HF chat mode: 33 tones 8.8 Hz apart, about 300 Hz wide, 2 to 6 baud.
+Tune in USB so the signal sits around 1500 Hz audio (the usual FSQ centre); the decoder looks
++-175 Hz around it. Every speed (FSQ-2, -3, -4.5, -6) is recognised by itself, no setting needed.
+Text is shown once per transmission, starting with the sender's callsign: `n0call: allcall hello`.
+"CRC ok" means a directed FSQCall header whose checksum matches. Noise never prints text: a
+transmission is only shown after a valid `callsign:` header. The table lists the stations heard.
+Receive only: FSQCall's automatic replies (?, &, ^ ...) are not sent.
+
 ## Settings
 
-MENU > Settings > Digital:
+In the side panel, page **Settings**:
 
 - **RTTY reverse (mark/space)**: off (default) = mark is the higher tone; on = swapped, for
   stations that send the other way round. Applies to all three RTTY decoders.
 
-Only in the settings file (settings.ini in the settings folder, no control in the program):
+Only in the settings database (pluto_radio.db in the settings folder, table decoder_param or setting; no control in the program):
 
 - **digi_center**: the audio centre of the PSK and RTTY decoders in Hz, 400-2600, default
   1000.
 - **rtty_usos**: 0 turns unshift-on-space off, default on.
 
-Olivia, Contestia, MFSK and Hellschreiber have no settings. A change takes effect when the
+Olivia, Contestia, MFSK, DominoEX, THOR, MT63 and Hellschreiber have no settings. A change takes effect when the
 settings dialog closes (the decoder is started again).
 
 ## Limits
@@ -123,8 +170,9 @@ settings dialog closes (the decoder is started again).
 - Receive only: these modes cannot be sent from the program.
 - One station at a time: the decoder follows the strongest signal near its audio
   frequency. To read another station, move the red line.
-- These decoders are own code (no extra libraries) and are in every build, also the
-  Windows build made with Visual Studio.
+- These decoders are own code (MT63: fldigi's code, built in), with no extra libraries, and are in
+  every build, also the Windows build made with Visual Studio.
+- FSQ: one signal around 1500 Hz at a time; a transmission whose `callsign:` header was missed is not shown.
 
 - [Back to the overview](Digital-modes)
 

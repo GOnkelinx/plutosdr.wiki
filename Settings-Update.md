@@ -61,7 +61,7 @@ another place, they are taken over by themselves at the first start.
 
 - **Factory settings...**: gives everything you have set its default value again, also the callsign,
   the language (English) and the keys. The program asks first and then restarts.
-- The log, recordings, Wi-Fi and Bluetooth connections are not touched.
+- The log, recordings, memory channels, band plan, DAB stations, Wi-Fi and Bluetooth connections are not touched.
 - A copy of your settings is kept. While it is there, the tab has a second button: **Put my earlier
   settings back...**. What you have set since the reset is lost then.
 - It does not work while transmitting or during an update.
@@ -79,9 +79,10 @@ gaps, volume, a card that drops out, mute).
 - Export soon after the problem, preferably before switching off. Then send the file
   (pluto-service-....zip) to the maker.
 
-In the file: the log, your settings (settings.ini), the band plan (bandplan.txt), what the tab About shows (versions, system, memory,
+In the file: the log, your settings (as settings.ini), the band plan (as bandplan.txt), a copy of the database
+(pluto_radio.db, without passwords, keys, the logbook and licence documents; locator and position coarse), what the tab About shows (versions, system, memory,
 and all connected devices) and the messages of the system.
-It is compressed and has a password that the maker knows. Passwords, decoder keys, names of
+It is compressed and has a password that the maker knows (kept with your settings in the database, table update_cfg). Passwords, decoder keys, names of
 networks in what you tapped, hardware addresses and your exact locator are left out; your callsign
 is in it. It is never sent by itself.
 

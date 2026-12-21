@@ -47,13 +47,12 @@ matching part of this page. Tapping the dark area beside a popup also closes it.
 | **12** | Waterfall | The signals of the last time, newest at the top. Tap or drag to tune. |
 | **13** | RDS | Only in WFM: name, programme type and text of the station. |
 | **14** | Band plan | What these frequencies are used for. Tap = a list to tune to. |
-| **15** | MODE | Off, AM, FM, WFM, USB, LSB or CW. |
+| **15** | MODE | The analog modes AM, FM, WFM, USB, LSB and CW, and below them the digital modes (decoders): RTTY, SSTV, FT8, APRS, DMR, MeshCore... |
 | **16** | BAND | List of bands, the whole band plan, and typing your own frequency. |
 | **17** | MEMORY | The memory channels, in groups. |
-| **18** | DECODER | Choose a digital mode: RTTY, SSTV, FT8, APRS, DMR, MeshCore... |
-| **19** | SPECTRUM | Choose how much spectrum is shown. In CW this key is CW KEYER, in FM, AM and SSB VOICE (voice memories). |
-| **20** | TRANSMIT | Transmitter on and off. Works only when it is allowed in Settings > Transmit. |
-| **21** | MENU | Settings, measuring instruments and DATV. |
+| **18** | SPECTRUM | Choose how much spectrum is shown. In CW this key is CW KEYER, in FM, AM and SSB VOICE (voice memories). |
+| **19** | TRANSMIT | Transmitter on and off. Works only when it is allowed in Settings > Transmit. |
+| **20** | MENU | Settings, measuring instruments and DATV. |
 
 ## Frequency
 
@@ -169,8 +168,10 @@ The box at the top right shows the transmit frequency:
 - Under the frequency: the mode and the CTCSS tone that is sent, "(transmit off)" when
   transmitting is disabled in the settings, or "this device cannot transmit".
 - While transmitting: **TRANSMIT 0:12 / 3:00**, the time on the air and the transmit timeout.
-- **Tap the box** to type the transmit frequency on the keypad; the shift becomes transmit
-  minus receive frequency. With a transverter split profile (QO-100) the shift is set in that profile and
+- **Tap the box** for the **repeater shift** (None, -600 kHz, +600 kHz, -1.6 MHz, +1.6 MHz,
+  -7.6 MHz, +7.6 MHz or **Custom...** to type one, with "-" for a negative shift; the same list as in the
+  settings) or **Type the transmit frequency...** on the keypad; the shift then becomes transmit minus
+  receive frequency. With a transverter split profile (QO-100) the shift is set in that profile and
   the repeater shift does not count.
 - In the spectrum an orange line marks the transmit frequency when it differs from the
   receive frequency, and while transmitting.
@@ -220,8 +221,8 @@ transmitted. Without a choice of your own the program switches over as soon as t
   the decoder view.
 - Under the waterfall: the frequency scale in MHz. In the spectrum: the level at the top and the
   bottom (dB), and at the right the span (the same value as on the **SPECTRUM** key) and the 10 dB
-  between the grid lines. Tap that text for the next span: narrower each time, after 2 kHz the
-  full width again.
+  between the grid lines. Tap that text for the list of spans (as **SPECTRUM**); the mouse wheel on
+  it steps through the spans (up = narrower).
 - The colours follow the noise floor (automatic). A fixed range is set in Settings > Receive.
 - Messages (errors, transmit stops, decoder hints) appear top left over the waterfall for a
   few seconds.
@@ -246,16 +247,26 @@ shorter names (AVG, PEAK, CLEAR); the choices are shared.
 
 ## Soft keys
 
-Radio view, from left to right: **MODE**, **BAND**, **VOICE** (voice memories, in FM, AM, USB
-and LSB when the device can transmit; otherwise empty), **DECODER**, **SPECTRUM**, **TRANSMIT**,
-**MENU**. See [Voice memories](Settings-Transmit#voice-memories). In CW mode **SPECTRUM** becomes **CW KEYER** (see
-[CW keyer](Transmit-apps#cw-keyer)). The decoder view has its own keys (see
+Radio view, from left to right: **MODE**, **BAND**, **MEMORY**, **SPECTRUM**, an empty key,
+**TRANSMIT**, **MENU**. In FM, AM, USB and LSB, when the device can transmit, **SPECTRUM** becomes
+**VOICE** (voice memories, see [Voice memories](Settings-Transmit#voice-memories)); in CW mode it becomes
+**CW KEYER** (see [CW keyer](Transmit-apps#cw-keyer)). The decoder view has its own keys (see
 [Decoders](Digital-modes)).
 
 ## Mode
 
-Choose the demodulator: **Off**, **AM**, **FM** (narrow FM, also for transmitting with
-CTCSS), **WFM** (broadcast FM), **USB**, **LSB** or **CW**.
+The list starts with the **analog modes**: **AM**, **FM** (narrow FM, also for transmitting with
+CTCSS), **USB**, **LSB** and **CW**. **CW** always runs with the [CW decoder](Decoder-CW): the decoded Morse
+is on the **Decoder** page of the side panel, the keyer on its **Keyer** page. Under **Wideband**: **WFM** (broadcast FM). Under **QO-100**:
+
+- **QO-100 SSB / CW**: the narrowband transponder, where you left it, the first time 10489.750 MHz USB.
+- **QO-100 DATV**: opens the [DATV](DATV) screen for the wideband transponder.
+
+The program switches the [transverter profile](Settings-Transverter) along (the LNB, converter
+and split set there); a band in **BAND** outside QO-100 switches back to the profile used before. Grey =
+the radio cannot reach it. Then **Digital TV and radio** (DATV, DAB+ radio) and the digital modes
+(decoders), in groups: choosing one switches to the decoder view (see [Decoders](Digital-modes#choosing-a-decoder));
+an analog mode goes back to the radio view.
 
 ### On the screen: MODE
 
@@ -263,41 +274,26 @@ CTCSS), **WFM** (broadcast FM), **USB**, **LSB** or **CW**.
 
 | No. | What | What it does |
 |---|---|---|
-| **1** | Modes | Tap one; the window closes. Blue = in use. FM is narrow FM (amateur, PMR), WFM is broadcast FM. |
+| **1** | Analog modes | Tap one; the window closes. Blue = in use. FM is narrow FM (amateur, PMR), WFM is broadcast FM. |
+| **2** | Digital modes | The decoders, grouped by kind: scroll down. Choosing one opens the decoder view. |
 
 ## Band
 
-A list of bands and services with their usual mode: 160 m to 6 m, 4 m, FM broadcast,
-Airband, 2 m, Marine VHF, 70 cm, PMR446 and 23 cm. A tap tunes to a usual frequency of that band and
-sets the mode. The key shows the band you are in, from the [band plan](Transceiver#band-plan). With the
-QO-100 profile it shows QO-100 NB or WB.
+Your favourite bands, as keys. A tap only tunes to the band (to its tune frequency, else its middle)
+and sets the span so that the band fits on the screen (at most 2 MHz). When the band has a **MODE**
+(in **Band plans...**), that mode is set too (a decoder is left); with MODE "none" the mode stays as it is. The key shows the band you are in, from the [band plan](Transceiver#band-plan);
+with the QO-100 profile it shows QO-100 NB or WB.
 
-**Inside the band**: after a tap on a band you can tune from its beginning to its end, not further, and
-transmitting outside it is refused (also with a repeater shift). At the edge a message appears. The limit is
-gone after **Custom frequency...**, after holding a digit of the frequency and typing one, or when you choose a
-frequency elsewhere in the band plan. The chosen band is blue in the list and is remembered. The limits are those of
-IARU region 1, such as 144-146 MHz for 2 m; your own licence may allow less.
+Which bands are keys here is chosen in **Band plans...** (at the top): mark a band as favourite, see
+[Band plans](Transceiver#band-plans). The standard favourites are 160 m to 4 m, FM broadcast, Airband, 2 m,
+Marine VHF, 70 cm, PMR446 and 23 cm.
 
-**Grey bands** cannot be chosen: the radio (with the transverter in use) cannot receive them.
-
-**QO-100** (at the end, as the highest band) goes to the satellite and back in one tap, without opening the settings:
-
-- **QO-100 SSB / CW**: the narrowband transponder, where you left it, the first time 10489.750 MHz USB.
-- **QO-100 DATV**: opens the [DATV](DATV) screen for the wideband transponder.
-- Any other band in the list leaves QO-100 again.
-
-The program switches the [transverter profile](Settings-Transverter) along: QO-100 with the LNB,
-converter and split set there, and for the other bands the profile you used before (none, or
-Transverter A or B).
-
-**Custom frequency...** (at the top) opens the [keypad](Keypad): type any frequency
-and end with the unit, e.g. 145.6 **MHz**. The mode stays as it is.
-
-A message appears when the radio cannot reach a frequency; it then stays where it was. An
+**Grey bands** cannot be chosen: the radio (with the transverter in use) cannot receive them. An
 ADALM-Pluto as sold works from 325 to 3800 MHz (so not on 2 m and 4 m), an extended one from 70 to
 6000 MHz. HF needs a [transverter](Settings-Transverter).
 
-**Band plan...** (at the top) opens all bands and services from 150 kHz to 6 GHz.
+Any other frequency: hold a digit of the frequency and type it on the [keypad](Keypad). QO-100 is
+under [MODE](Transceiver#mode).
 
 ### On the screen: BAND
 
@@ -305,34 +301,28 @@ ADALM-Pluto as sold works from 325 to 3800 MHz (so not on 2 m and 4 m), an exten
 
 | No. | What | What it does |
 |---|---|---|
-| **1** | Band plan... | All bands and services from 150 kHz to 6 GHz. |
-| **2** | Custom frequency... | Type any frequency; no band limits any more. |
-| **3** | Bands | Low to high. Tunes to the usual place of the band and keeps you inside it. Grey = the radio cannot receive it. |
-| **4** | QO-100 | The satellite, SSB / CW or DATV. The converter settings switch along. |
+| **1** | Band plans... | All bands and services from 150 kHz to 6 GHz, by category; the favourites (star) are the keys below. |
+| **2** | Bands | The favourites. Tunes to the band with its span and usual mode. Grey = the radio cannot receive it. |
 
 ## Band plan
 
 The coloured strip between the waterfall and the frequency scale shows what the frequencies are
 used for. The radio and the decoder view have it; the measuring instruments do not.
 
-- Green = amateur radio, purple = broadcast, blue = aviation, blue-green = maritime, orange =
-  licence-free (CB, PMR446, Wi-Fi ...), violet = mobile phone, grey-blue = satellites and space, red =
-  time signals, grey = other services.
+- Every category has its colour: as standard green = amateur radio, purple = broadcast, blue = aviation,
+  blue-green = maritime, orange = licence-free (CB, PMR446, Wi-Fi ...), violet = mobile phone, grey-blue =
+  satellites and space, red = time signals, grey = other services. Colours and categories can be changed
+  in [Band plans](Transceiver#band-plans).
 - A band that is narrow on the screen shows its own name (**40 m**). Zoom in (**SPECTRUM**) and
   its parts get a name: **40 m CW**, **40 m digital**, **40 m SSB**.
 - **Tap the strip**: a list of everything in view, with the borders; what you tapped is marked. A tap
-  on a line tunes to it and sets the mode. While a decoder runs only the frequency changes.
-- **All bands and services...** (also **BAND** > **Band plan...**): choose a colour, then a band.
-  Grey = outside the range of the connected radio. **QO-100** and **QO-100 TV** (green, at the end) take the
-  converters of the [QO-100 profile](Settings-Transverter#lnb-for-qo-100) along, other bands switch them off again.
-  The arrow in front of the title goes one step back, **Close** closes the window.
+  on a line tunes to it, as a key in **BAND**. **Band plans...** at the top opens the editor.
 
 The standard plan is the one for Europe (ITU Region 1), with the amateur bands as used in Belgium. It is
 for information: your licence decides where you may transmit, and the program does not stop you at
 the border of a band. Other countries have other limits.
 
-The plan is a text file, **bandplan.txt**, that you can change: see
-[Settings > Receive](Settings-Receive#band-plan).
+The plan is kept with your settings: see [Settings > Receive](Settings-Receive#band-plan).
 
 ### On the screen: The band plan under the waterfall
 
@@ -360,7 +350,8 @@ The plan is a text file, **bandplan.txt**, that you can change: see
 
 | No. | What | What it does |
 |---|---|---|
-| **1** | Services | The colours are those of the strip. Tap one for its bands. |
+| **1** | New category | A service of your own, with its colour. |
+| **2** | Categories | Tap one to see, change, add or delete its bands. |
 
 ### On the screen: The bands of one service
 
@@ -368,7 +359,26 @@ The plan is a text file, **bandplan.txt**, that you can change: see
 
 | No. | What | What it does |
 |---|---|---|
-| **1** | A band | Tap = tune to it, with its usual mode. Grey = outside the range of the connected radio. Scroll for more, QO-100 is at the end. |
+| **1** | New band | Adds a band to this category. |
+| **2** | Name, colour, delete... | The name and colour of the category, or delete it. |
+| **3** | A band | Tap = change it. The star makes it a favourite: a key in the window BAND. |
+
+## Band plans
+
+**BAND** > **Band plans...** changes the band plan on the screen:
+
+- **Categories**: each key has the colour of its category in the strip; a tap opens the bands of a category. **New category** adds one. In a category,
+  **Name, colour, delete...** renames it, gives it another colour in the strip (at once, no Save needed; the cross = no colour, only the names; the pencil = an own colour: a tap or a drag in the field picks the hue (across) and the saturation (down), the bar next to it the brightness; or type #RRGGBB, move the sliders for red, green and blue or tap a basic colour, then **OK**) or deletes it with all
+  its bands (tap **Delete** twice). The last category stays.
+- **Bands**: the list shows every band and part of a band of the category, by frequency. The star left in a key
+  turns the favourite on or off at once (gold = a key in the window **BAND**); a darker key = a part inside a wider band. **New band** adds one.
+- **A band**: name, lower and upper edge, the frequency a tap tunes to (between the edges), **MODE**
+  (none, AM, FM, WFM, USB, LSB or CW), its category and **Favourite**. Only MODE may stay at none; the
+  other fields must be filled in. **Favourite**: tap the star, gold = a key in the window **BAND**. **Save** stores it at once;
+  **Delete** (twice) removes it.
+
+The names are kept in English and Dutch; you change the one of the language in use. The band plan is in the
+backup of the settings database (see [Backups](Transceiver#backups)).
 
 ## Pre-gain
 
@@ -401,8 +411,9 @@ mono when a weak station hisses. With **NR** or the notch filter on, the sound i
 
 The width shown by the spectrum and the waterfall: 2 MHz (nearly everything the SDR
 receives), 1 MHz, 500, 250, 200, 100, 50, 25, 20, 10, 5 or 2 kHz. The key, its list and the text at
-the top right of the spectrum always show the same value. Narrower = really finer: the chosen part is measured
-again with more detail, so narrow signals such as CW become sharp lines (at 10 kHz down to 10 Hz).
+the top right of the spectrum always show the same value: tap that text for the list, or turn the mouse
+wheel on it. Narrower = really finer: the chosen part is measured again with more detail, so narrow
+signals such as CW become sharp lines (at 10 kHz down to 10 Hz).
 
 ### On the screen: SPECTRUM
 
@@ -418,6 +429,28 @@ again with more detail, so narrow signals such as CW become sharp lines (at 10 k
 Transmitting only works when it is enabled in Settings > Transmit and the device can
 transmit (otherwise the key shows "no TX"). The transmit timeout of the settings always
 applies; a controller button can also be push-to-talk.
+
+Outside the transmit bands (your licence, kept in the database) the key stays, but **PTT** is
+red and struck through: it does not transmit, a tap only says why (the transmit frequency, with
+the shift, lies outside the bands).
+
+## Side panel
+
+In CW, and for every decoder, a panel slides in from the right over the height of the spectrum
+and waterfall, between the top band and the soft keys (both always stay). On its left edge are the **lips** (vertical tabs), one per page:
+
+- **Decoder** (decoders only): audio scope, picture and the decoded text. A number on the lip
+  (not in CW) counts new lines while another page is shown or the panel is closed.
+- **Keyer** (CW): the eight memories, Stop and the paddles (or the straight key). The **CW KEYER**
+  key opens and closes this page.
+- **Settings**: the settings of this mode or decoder (keyer, FT8/FT4, WSPR, RTTY, JS8, DMR, C4FM,
+  LoRa). A change works at once; a decoder starts again with it when you let go.
+
+Tap a lip to open its page; tap the open lip (or the arrow under the lips) to close the panel.
+Drag a lip (or the strip of lips) sideways to change the width: the panel follows your finger,
+from a quarter to three quarters of the screen, and stays where you let go. Each
+mode and decoder remembers its page, width and whether the panel was open. With the panel open,
+the keys above the spectrum use two lines; what does not fit is under **•••**.
 
 ## Switching off
 
@@ -525,10 +558,11 @@ is no sound: **RX** then only shows that the signal is above the line.
 Soft key **MEMORY** (third key) opens the list of the 1000 memory channels. **Store** puts the
 radio's current setting (frequency, mode, filter, split/duplex, tones, DTCS, DTMF code) in the chosen
 channel, **Edit** changes every field and the channel's own name, **Move** gives it another number,
-**Delete** empties it and **Go to** (or a tap on a used channel) recalls it. A channel with a digital
+**Delete** empties it. A tap on a used channel recalls it; hold a channel to choose it for Edit,
+Move or Delete. The keys and the groups stay at the top, only the list scrolls. A channel with a digital
 mode opens the right decoder screen. The key shows the channel in use; it disappears as soon as you
-tune away. The list is the file `memories.csv` in the settings folder (CSV, `,` or `;`, decimals
-with a point). D-STAR fields (DSQL, code, your call) are stored as a receive filter only.
+tune away. The list is kept in the settings database; export and import it as CSV (`,` or `;`, decimals
+with a point) in Settings > Backups. D-STAR fields (DSQL, code, your call) are stored as a receive filter only.
 
 The channels are kept in **groups** (like an Icom radio: "2m", "70cm", "23cm" ...). The bar above
 the list chooses the group (arrows, or tap the name for the whole list) and has **New group**,
@@ -603,19 +637,93 @@ hold = store the code shown. **1750 Hz** transmits the repeater opening tone as 
 
 ## Backups
 
-MENU > **Backups** exports the memory channels as a CSV file (folder on the PC, USB stick on the
-Raspberry Pi) or imports one. An import is checked completely first: every error is listed with its
-line and column, and nothing changes until you choose **Add** (same numbers are replaced) or
-**Replace all channels**. The previous list stays as `memories.csv.before-import`.
+**Settings database** (top of Settings > tab **Backups**): a copy of the whole database
+`pluto_radio.db` with everything you set (settings, memory channels, band plan, logbook, DAB stations,
+instrument settings and calibrations), called `pluto-settings-&lt;date>-&lt;time>.zip` (UTC, a ZIP file with `pluto_radio.db` in it).
 
-### On the screen: Backups of the memory channels
+**Also in the backup**: switch on which of your own files go in the same ZIP file besides the database: **Service log**
+(on unless you switch it off; a copy of `log/debug.log` and its older parts, for help with a problem later; a restore never
+writes it back), **Received pictures (SSTV, WEFAX)** (`pictures/*.png`), **Voice messages**,
+**Own waveforms (function generator)** (the `.csv` files), **IQ recordings** and **DATV recordings**. Each line shows how many
+files there are now and their size. The database is always in it. Recordings can be gigabytes: the archive is written
+straight to the destination as it is made (nothing is copied on the SD card first), takes longer and needs that room there.
+A FAT32 stick holds at most 4 GB per file: use exFAT or NTFS for large backups.
 
-![On the screen: Backups of the memory channels](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_backups.png)
+- **Back up now**: makes one at once; a small window shows what it does (copy, compress, write, remove old ones)
+  with a bar. Next to the button: when the last one was made, and why the last attempt failed.
+- **Automatically**: off, every day, every week or every month, **Which day** (a weekday for every week, day 1-28
+  for every month), **At** the chosen hour (the time of the clocks). Was the computer off then, the backup is made as
+  soon as it is on again. A failed one is tried again an hour later.
+- **At start-up, when one is overdue**: at start-up the program first looks whether a backup is due; if so it makes
+  it before the radio starts, on the welcome screen with a bar.
+- A destination where **nothing moves for 30 seconds** (a stick that does not mount, a NAS that is off) is given
+  up with a message; the program goes on (also at start-up). A large backup may take longer, as long as it moves.
+  The window shows how many MB are done.
+- **Password on the ZIP file**: optional. Without one anyone with the file can read your settings (also the
+  password of the network server and LoRa keys). It is kept hidden in the database, as every password there. **Restore...** uses it, and asks
+  for the password when a backup has another one. Keep it well: without it the backup cannot be restored. Windows
+  Explorer, 7-Zip and others open such a ZIP file with the password too.
+- **Keep at most**: 3 to 20 backups (typed in) at the destination; after a new one the oldest are removed. Not on a Windows share
+  (`smb://`): curl cannot list or remove files there.
+- **Where to**:
+  - **USB stick or external disk** (Raspberry Pi): the first USB stick or USB hard disk (FAT32, exFAT, NTFS or ext4).
+  - **This device (SD card)** (PC: **This computer**): a fixed folder, `backups` next to the settings (Raspberry Pi:
+    `~/.config/pluto_radio/backups`; shown under the choice). Handy, but **not ideal**: the backups are on the same SD
+    card (or disk) as the settings, so when it breaks they are gone too. Copy one to a USB stick or NAS now and then.
+  - **Folder** (PC only): **Choose...** any folder, also a NAS (`\\server\share`) or an external disk; none chosen = the
+    program's own `backups` folder. The folder is shown under the choice.
+  - **Network server (NAS)** (Raspberry Pi): **Server address** `smb://server/share/folder` (a Windows share,
+    most NAS), `ftp://server/folder` or `sftp://server/folder`, with **User name** and **Password** of that server.
+    The password stays in your database; it never appears in the log or a service report.
+- **Restore...**: lists the backups found where **Where to** points (newest first; a Windows share cannot be
+  listed: there only the last backup made from here is offered). On a PC **Other file...** opens any `.zip` or `.db` file.
+  A backup on the stick or the server is fetched first (with a bar; it needs that room on this device). When the backup holds
+  files too, you choose what to restore: **Settings (the database)** and each kind of file in it. Files with the same name
+  are replaced, other files stay. The settings database is checked first: a damaged file, a file that is not a backup of these settings or one of a newer
+  version of the program is refused. After **Restore and restart** the program restarts with it; everything set
+  now (settings, memory channels, band plan, logbook, ...) is replaced. The current state is kept: it is the first
+  entry of the list next time, **The state before the last restore**, to go back.
+
+### On the screen: Settings tab Backups
+
+![On the screen: Settings tab Backups](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_set_backups.png)
 
 | No. | What | What it does |
 |---|---|---|
-| **1** | Export | Writes all groups to a CSV file, on a USB stick or in a folder. |
-| **2** | Import | Reads a CSV file of this program or of an Icom radio: as a new group, added, or replacing. |
+| **1** | Back up now | Makes a backup at once; next to it: when the last one was made, or why it failed. |
+| **2** | Restore... | Puts a backup back: choose the place and the file. |
+| **3** | Also in the backup | Which of your own files go in the same ZIP file besides the database, with their number and size. |
+
+## IQ recorder
+
+MENU > IQ recorder records the raw IQ signal around the red line, for looking at it again later.
+
+- **Bandwidth**: from the whole picture (about 1.6 MHz, 8 MB/s) down to 12 kHz. The list shows how much
+  disk space a minute takes. The Pi's SD card has little room: choose a narrow bandwidth, or copy
+  recordings to a USB stick and delete them.
+- **At most**: the recording stops by itself after this time. It always stops before the disk is full.
+- **Save to**: where recordings go.
+  - **Internal SD card** (Pi): at most 100 MB per recording (12 s of the whole picture, 6.5 min at
+    64 kHz), and only one: the next recording replaces it. The orange line says so, and which
+    recording **Record** will replace; afterwards a message names the recording that was replaced.
+    On a PC: **This computer**, without these limits.
+  - **USB: name (type, size)**: a USB stick or an external hard disk / SSD (FAT, exFAT, NTFS or ext4).
+    The recordings go in its folder `pluto-iq`, only limited by the free room. The refresh button
+    finds a disk plugged in later. **Eject** (Pi) writes everything out: pull the disk out only after
+    "The disk can be pulled out now". A chosen disk that is not plugged in stays chosen ("not connected").
+- **Record** starts, **Stop** (red while recording) ends the recording. The window may be closed
+  meanwhile: the radio and decoder screens then show a red **REC m:ss** next to RX/TX; a tap on it
+  stops the recording too. While recording, the line shows the length, the size, the free space and the
+  samples lost because the disk was too slow (normally 0).
+- Recordings are SigMF files (`.sigmf-data` with 16-bit IQ, `.sigmf-meta` with frequency, sample rate,
+  time, device and gain), in the folder `iq` next to the settings. GNU Radio, inspectrum, SDR++ and
+  Universal Radio Hacker read them too.
+- **Play**: the recording becomes the receiver, played in real time in a loop. The radio view,
+  the decoders and the measuring instruments that receive (spectrum analyser, signal analyser,
+  power meter) then work on it. You can tune within the recorded band. Transmitting is not possible.
+  **Back to the radio** returns to the device you had before.
+- **USB** (Pi): copies the recording to the first USB stick. A FAT stick holds at most 4 GB per file.
+- **Delete** (bin): hold the button.
 
 ---
 [Contents](Home) | [Troubleshooting](Troubleshooting)

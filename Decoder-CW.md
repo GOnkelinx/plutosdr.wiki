@@ -12,7 +12,7 @@ as they come in.
   so when the decoder starts). The decoder listens to a narrow channel around the red line
   only, so a station next to it does not disturb it. Fine-tune with the knob or the digits
   until the status shows a steady tone.
-- **Frequencies**: no fixed list (**FREQUENCY** says "No fixed frequencies for this
+- **Frequencies**: no fixed list (**PRESET** says "No fixed frequencies for this
   decoder"). Use the CW parts of the bands, for example 3.510-3.560, 7.000-7.040,
   10.100-10.130 or 14.000-14.070 MHz; a long press on the frequency at the top opens the
   keypad to type one.
@@ -23,8 +23,8 @@ as they come in.
 ## Settings
 
 The CW decoder has no settings of its own: speed and tone are measured from the signal. The
-keyer settings (speed, pitch, memories) in MENU > Settings > Apps only affect sending, see
-[Settings: Apps](Settings-Apps#cw-keyer).
+keyer settings (speed, pitch, memories) in the side panel, page **Settings** only affect sending, see
+[CW keyer options](Transmit-apps#options-side-panel-page-settings).
 
 ## Limits
 

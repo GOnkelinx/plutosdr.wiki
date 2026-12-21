@@ -9,10 +9,9 @@
 | **1** | Bandwidth | How much spectrum is shown. |
 | **2** | Look | Line, white or colour. |
 | **3** | Band plan | The coloured strip under the waterfall, on or off. |
-| **4** | Read the file again | After you changed bandplan.txt. |
-| **5** | Standard band plan | Back to the plan of the program; your own file is kept. |
-| **6** | The file | Number of bands, wrong lines, and where the file is. |
-| **7** | Automatic range | The colours follow the noise by themselves. Below it: the range by hand, noise blanker, noise reduction and notch. |
+| **4** | Standard band plan | The plan of the program again; the plan you had is kept as text in bandplan.txt.old. |
+| **5** | The plan | Number of bands and the database file it is kept in. |
+| **6** | Automatic range | The colours follow the noise by themselves. Below it: the range by hand, noise blanker, noise reduction. |
 
 ## Display
 
@@ -33,23 +32,20 @@ The squelch and the tone squelch (CTCSS) are on the main screen: tap **SQL**
 **Band plan under the waterfall**: shows or hides the coloured strip (see
 [Band plan](Transceiver#band-plan)). On by default.
 
-The plan is a file of its own, **bandplan.txt**, in the folder with your settings; the full name is shown
-here. You can change it with any text editor:
+The plan is kept in the database with your settings (**pluto_radio.db**; the full name is shown here).
+Change it on the screen with **BAND > Band plans...** (see [Band plans](Transceiver#band-plans)), or export it as
+CSV in **Settings > Backups**, change it on a PC and import it again. Every line is one band:
+`from MHz; to MHz; category; mode; tune MHz; English name; Dutch name; favourite`, for example
+`145.775; 145.800; amateur; NFM; 145.7875; My repeater; Mijn relais; yes`. A narrow band lies on top of a
+wider one, so you can add your own channels. A **bandplan.txt** of an older version is taken over once, then removed.
 
-- PC: the folder `%APPDATA%\pluto_radio\pluto_radio`.
-- Raspberry Pi: `~/.config/pluto_radio`.
+- **Standard band plan**: the plan of the program again. The plan you had is kept as text in
+  **bandplan.txt.old** in the settings folder.
 
-Every line is one band: `from MHz; to MHz; kind; mode; tune MHz; English name; Dutch name`. For
-example `145.775; 145.800; amateur; NFM; 145.7875; My repeater; Mijn relais`. The top of the file
-explains it. A narrow line lies on top of a wider one, so you can add your own channels.
-
-- **Read the file again**: after a change, without starting the program again. The text under the keys
-  tells how many bands there are and which line could not be read.
-- **Standard band plan**: the plan of the program again. A file you changed is kept as
-  **bandplan.txt.old**.
-
-An update never overwrites a file you changed; the newest standard plan is then put next to it
-as **bandplan.default.txt**. The file is also part of the [service log](Settings-Update#service-log).
+An update renews only the bands and categories of the standard plan that you left as they were; bands
+you changed or made yourself are always kept, and a standard band you deleted does not come back.
+Ticking a favourite does not count as a change. The plan is also part of the
+[service log](Settings-Update#service-log).
 
 ## Noise blanker, noise reduction, notch
 

@@ -9,15 +9,20 @@ plugged in later.
 
 | No. | What | What it does |
 |---|---|---|
-| **1** | Use | Use this controller or not. |
-| **2** | Speed | How fast the knob tunes. |
-| **3** | Acceleration | Turning faster takes bigger steps. |
-| **4** | Button TRANSMIT | What this button does. |
-| **5** | Button F-1 and F-2 | The same for the others. |
+| **1** | Controllers | One list per controller in use, one of each kind; None removes it. Choosing a kind adds an empty list below. |
+| **2** | Gear | Opens the setup window of that controller: port, knob speed and acceleration, what every button does. |
+
+## Which controllers
+
+- **Controller 1, 2, ...**: the controllers in use, one of each kind. Choose a kind in the last list
+  (**None** at first) and a new empty list appears below it, until every kind is chosen. **None** in a
+  list removes that controller: it is ignored from then on. Each list shows whether the controller is
+  connected.
+- The gear next to a list opens that controller's setup window (port, knob, what every button does,
+  learning); **Close** shuts it. A newly chosen controller opens it at once.
 
 ## Per controller
 
-- **Use**: on (default) = the controller works; off = it is ignored.
 - **Tuning knob: speed**: x0.25 (very slow) to x4 (very fast), default x1 = one tuning step
   per click. Slower than x1, several clicks make one step.
 - **Tuning knob: acceleration (faster turning = bigger steps)**: on by default.
