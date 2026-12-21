@@ -1,3 +1,17 @@
+## 0.1.16
+
+*2026-12-21*
+
+- **SDR firmware** (Settings > Update): shows the firmware of every connected radio and whether a newer one exists, and writes it only when you ask (never while transmitting). For the Pluto also the settings inside the Pluto itself, which can be kept through a firmware update.
+- **DATV with F5OEO's Pluto firmware**: the DATV screen shows the Pluto's state (over MQTT), and with **Let the Pluto modulate** the Pluto makes the DVB-S2 signal itself; the program sends the transport stream over the network. After STOP the program puts the Pluto's sample rate back.
+- **DATV camera**: a rotated camera fills the picture; no more test card at the start; **Zoom** (also out: whole picture, 0.75x) and **move the picture** with arrow keys. Arrows without room to move are grey.
+- **DATV screen**: the side panel folds in with the handle on its left edge (transmit view: a larger picture) or gets wider when the handle is dragged; test pictures and a channel picker with the QO-100 band plan; a page about the test set-up.
+- **QO-100 transmit limits**: SSB/CW transmits only on 2400.005-2400.490 MHz, DATV only with its centre on 2403.250-2409.750 MHz.
+- **Band plan**: the segments of the QO-100 narrowband transponder (beacons, CW, digital modes, SSB, emergency frequency, ...) in the strip under the waterfall.
+- **RTL-SDR**: choice of the kind of stick and direct sampling for HF.
+- **Fan on a GPIO pin** (Raspberry Pi): on above a set temperature, off at power-off.
+- **Fixed**: the transmit clock and the transmit timeout ran too fast while the Pluto modulated itself; the scroll bar of the DATV panel sits against the screen edge.
+
 ## 0.1.15
 
 *2026-12-21*

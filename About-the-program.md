@@ -19,7 +19,7 @@ temperature and how long it has been on. The values are refreshed every few seco
 The radio with its firmware, the sound outputs and microphones (with the ones **in use**), tuning
 knobs, GPS, touch screen and everything on USB, with its USB number (maker:product) and speed. A device that
 you plug in is shown when you open the settings again. The same information is in an exported
-service log (tab Update).
+service log (tab Service).
 
 ## Licence
 

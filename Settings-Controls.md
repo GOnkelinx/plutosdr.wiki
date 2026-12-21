@@ -61,5 +61,10 @@ if it were a radio behind Hamlib's **rigctld** (choose the rig model "Hamlib NET
 Understood: frequency, mode (USB, LSB, CW, AM, FM, WFM, PKTUSB ...), VFO, PTT, split frequency
 and the usual queries of WSJT-X and fldigi.
 
+## Fan
+
+At the end of the tab, on the Raspberry Pi: a fan switched by a GPIO pin through a transistor, so it
+stops at **Switch off**. Wiring diagram and settings: [Fan on a GPIO pin](Settings-Fan-on-a-GPIO-pin).
+
 ---
 [Contents](Home) | [Troubleshooting](Troubleshooting)

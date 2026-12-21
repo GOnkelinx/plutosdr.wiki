@@ -2,7 +2,7 @@ Settings (gear wheel) - tab **Test**: checks whether what is connected works. No
 
 **Test everything** runs the tests that need no help, and the microphone. Each line can also be tested
 on its own. Green = works, orange = needs attention, red = does not work, grey = not present. The
-results also go into the service log (tab Update), so an exported log shows them.
+results also go into the service log (tab Service), so an exported log shows them.
 
 ## On the screen: Tab Test
 

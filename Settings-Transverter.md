@@ -76,9 +76,10 @@ front of the radio, that voltage destroys its input.
   crystal correction alone.
 - **Hear the own downlink while transmitting** (full duplex): not possible with a half-duplex
   device such as the HackRF.
-- Uplink 2400.000-2400.500 MHz (narrowband) and 2401.5-2410.0 MHz (wideband). The Pluto gives
-  only a few mW at 2.4 GHz: a power amplifier is needed. Outside the uplink passbands the
-  transmitter refuses.
+- Uplink 2400.000-2400.500 MHz (narrowband) and 2401.5-2410.0 MHz (wideband). The radio transmits
+  SSB/CW only on 2400.005-2400.490 MHz and DATV only with its centre on 2403.250-2409.750 MHz;
+  elsewhere the transmitter refuses. The Pluto gives only a few mW at 2.4 GHz: a power amplifier
+  is needed.
 
 A dish with feed is an antenna: never transmit into it for tests. Transmitting must be
 allowed (tab Transmit), the power is the one of the last time and the TX timeout applies.

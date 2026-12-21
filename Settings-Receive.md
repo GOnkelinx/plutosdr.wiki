@@ -45,7 +45,7 @@ wider one, so you can add your own channels. A **bandplan.txt** of an older vers
 An update renews only the bands and categories of the standard plan that you left as they were; bands
 you changed or made yourself are always kept, and a standard band you deleted does not come back.
 Ticking a favourite does not count as a change. The plan is also part of the
-[service log](Settings-Update#service-log).
+[service log](Service#service-log).
 
 ## Noise blanker, noise reduction, notch
 
@@ -69,6 +69,33 @@ middle of its band. A signal exactly there, such as an FM repeater that only sen
 a humming buzz from it. At the widest span (2 MHz) the picture then stays around the receiver, so the
 red line stands a little beside the middle, and the small line of its own DC offset can be visible
 there. **Off** = the way it was before version 0.1.13.
+
+## RTL-SDR: kind and HF
+
+Only for an RTL-SDR; the other radios ignore these settings. An RTL-SDR only receives: the
+**TRANSMIT** key then shows "no TX" and does not transmit.
+
+**RTL-SDR kind**: **Detect automatically** (default), **Generic dongle**, **RTL-SDR Blog V3** or
+**RTL-SDR Blog V4**. The program recognises the kind from the USB data of the stick. Copies and sticks
+with rewritten data exist: if the line **RTL-SDR now** shows the wrong kind, choose it here.
+
+- **Generic dongle**: 24 - 1766 MHz. Lower only after a change on the board (a wire to the Q or I
+  input of the RTL2832U chip); then choose the input below.
+- **RTL-SDR Blog V3**: from 0.1 MHz with direct sampling (default **Auto**).
+- **RTL-SDR Blog V4**: from 0.5 MHz. It has a converter for HF built in; the driver switches it in
+  below 28.8 MHz. No direct sampling needed, the gain control keeps working.
+
+**RTL-SDR HF (direct sampling)**: **As the kind** (default: Auto on a V3, Off otherwise), **Off**,
+**Auto (Q input below 24 MHz)**, **Q input, always** or **I input, always** (only 0.1 - 28.8 MHz then).
+With direct sampling the chip samples the antenna itself, without the tuner:
+
+- weaker than the tuner and easily overloaded by strong broadcast stations;
+- the gain control does not work, the chip's own AGC sets the level (a message says so);
+- between 14.4 and 28.8 MHz signals from 0 - 14.4 MHz appear mirrored: use a low-pass filter of 30 MHz;
+- below about 0.5 MHz the input is weak (long wave needs a good antenna);
+- Auto switches between the tuner and direct sampling at 24 / 26 MHz; that gives a short gap.
+
+The antenna voltage (bias tee) of the V3 and V4 always stays off.
 
 ## S-meter calibration
 
