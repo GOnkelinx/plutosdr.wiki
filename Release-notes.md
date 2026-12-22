@@ -1,3 +1,12 @@
+## 0.1.18
+
+*2026-12-22*
+
+- **DATV and QO-100 DATV are now two separate modes** in MODE, with the same look. **QO-100 DATV** works as before (QO-100 converter, BATC spectrum and chat, mosaic, channel keys, receive own signal; transmits only within 2403.250-2409.750 MHz) and keeps your current DATV settings. **DATV** is for every other band: it never uses the QO-100 converter, has its own settings (starting at 1255 MHz, 333 kS), shows the spectrum of the receiver itself under the picture (tap it to tune; the channel keys jump to the next signal) and transmits within your list of transmit bands.
+- **DATV mosaic** (QO-100 DATV, receive): the switch **Picture | Mosaic** shows a tile for every station in the wideband spectrum. The receiver tunes to them in turn and keeps one picture of each; tap a tile to watch that station.
+- **16APSK and 32APSK** for DVB-S2, receive and transmit (APSK is sent 1.4 dB lower to keep the amplifier linear). They need a strong signal: about 9-10 dB MER for 16APSK, 12-13 dB for 32APSK.
+- **Fixed:** switching on "Receive own signal" while the Pluto modulates (F5OEO firmware) could make the Pluto drop off USB and freeze the program. The receiver now waits while the Pluto modulates ("Own signal: not while the Pluto modulates"), and a radio that is gone gets no more commands.
+
 ## 0.1.17
 
 *2026-12-22*

@@ -1,12 +1,39 @@
-Digital amateur television: receive and transmit DVB-S2 and DVB-S, made for the wideband
-transponder of QO-100 (uplink 2401.5-2410.0 MHz, downlink 10491-10499.5 MHz). Open it from
-**MENU > DATV**; **&lt; Transceiver** goes back, **Receive** / **Transmit** switch the view, the **?**
+Digital amateur television: receive and transmit DVB-S2 and DVB-S. The screen comes in two
+separate modes, chosen with **MODE**; they look the same but keep their own settings:
+
+- **QO-100 DATV**: the wideband transponder of QO-100 (uplink 2401.5-2410.0 MHz, downlink
+  10491-10499.5 MHz) through the QO-100 converters, with BATC's wideband spectrum and chat, the
+  mosaic, the channel keys and "Receive own signal". Transmitting only within 2403.25-2409.75 MHz.
+  Everything on this page is about this mode unless it says otherwise.
+- **DATV**: DATV on any other band (e.g. 1255 MHz or 437 MHz) through the radio's own converter
+  profile, never the QO-100 one. No BATC spectrum, no chat, no mosaic, no QO-100 channels: the
+  spectrum under the picture is the receiver's own (2 MHz around the receive frequency, **tap** in
+  it to tune there), the channel keys go to the next signal in it (else 100 kHz further), and
+  receive and transmit frequency are set apart. Transmitting only within the list of transmit
+  bands (your licence).
+
+Open it from **MODE** (or the last one comes back at the next start); **&lt; Transceiver** goes back, **Receive** / **Transmit** switch the view, the **?**
 at the top right opens this page. All frequencies are sky frequencies: the transverter / LNB
 profile (QO-100) converts them for the SDR. The bar at the top shows where you are tuned and the
 channel of the band plan (e.g. N10); messages appear there in orange for a few seconds.
 
 The settings of this screen (frequencies, rates, test picture, favourite channels, open panels)
 are kept in the settings database and come back the next time.
+
+## On the screen: MODE DATV (other bands than QO-100)
+
+![On the screen: MODE DATV (other bands than QO-100)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_datvt.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | TX / STOP | Here the demo source sends its own test card back to itself, so there is a picture. Transmitting must be switched on in the settings and stays within your list of transmit bands. |
+| **2** | Frequency | Where the view is tuned. No QO-100 channel names in this mode. |
+| **3** | Picture | The received picture. Tap = full screen. |
+| **4** | Spectrum | The receiver's own spectrum, 2 MHz around the receive frequency. Tap = tune there. |
+| **5** | &lt; Ch | The previous signal in the spectrum, else 100 kHz lower. |
+| **6** | Source | Spectrum: own receiver. No BATC monitor and no sweep in this mode. |
+| **7** | Ch > | The next signal in the spectrum, else 100 kHz higher. |
+| **8** | Settings | The settings of this mode, kept apart from QO-100 DATV. No Chat lip and no mosaic here. |
 
 ## Receive
 
@@ -28,6 +55,17 @@ The keys **&lt; Ch** and **Ch >** step to the next occupied channel (a signal at
 the noise), or to the next channel when none is seen. The tuning knob moves 10 kHz. The **grip**
 on the border between picture and spectrum: drag it up for a taller spectrum (the picture becomes
 smaller), down for a larger picture; double tap = the normal height. Remembered.
+
+The key **Picture | Mosaic** top left switches between the picture and a **mosaic**: a tile for every
+station on the air in the spectrum (at most 9; not the beacon or signals above 1000 kS/s). There is
+one receiver, so it tunes to each channel in turn, waits for a lock (7 s, 10 s below 250 kS) and
+keeps one picture as the tile, with the service name (usually the callsign) in the corner. Under a
+tile: channel, symbol rate and how old the picture is, or "tuning...", "no lock" or "no picture".
+The channel being looked at has a blue border and the red line in the spectrum. A round of six
+channels takes about half a minute. **Tap a tile** to tune to that station and show its picture;
+tapping the spectrum, the channel keys or the knob also go back to the picture. The sound is off
+in the mosaic, and your own receive frequency is not changed by it (Picture returns to it). The
+mosaic pauses in the transmit view and comes back with Receive. Remembered.
 
 On the right the **side panel** with the lip **Settings**, as on the transceiver screen: tap the
 lip to open or close it, the **>** key under it closes it too; **drag** the lip sideways to make
@@ -60,7 +98,9 @@ to everybody in the chat. "/nick" alone removes the name again (read only).
   H.264 is decoded by the GPU (h264_v4l2m2m); H.265 in software.
 
 The 1.5 MS/s QO-100 beacon is too wide for the receiver (2.048 MS/s sample rate): the highest
-symbol rate is 1000 kS/s. 16APSK and 32APSK are not supported.
+symbol rate is 1000 kS/s. DVB-S2 16APSK (FEC 2/3 to 9/10) and 32APSK (FEC 3/4 to 9/10) are
+received and sent too; they need a much stronger signal than QPSK (roughly 10 dB more Es/N0 than
+QPSK 3/4 for 32APSK). The DVB-S2X modes (8APSK-L and others) are not supported.
 
 ### On the screen: DATV receive
 
@@ -123,7 +163,7 @@ In the side panel (lip **Settings**) the panels **Source**, **Channel + modulati
 - **Channel + modulation**: **Frequency (uplink)** (downlink minus 8089.5 MHz; with the QO-100
   profile the centre must lie between 2403.250 and 2409.750 MHz), **Band plan + spectrum...**
   ("Transmit here" in the channel picker sets the uplink of a channel), **Symbol rate**,
-  **Modulation** (DVB-S2 QPSK / 8PSK, DVB-S QPSK), **FEC**, **Frame** (normal or short),
+  **Modulation** (DVB-S2 QPSK / 8PSK / 16APSK / 32APSK, DVB-S QPSK), **FEC**, **Frame** (normal or short),
   **Roll-off**, **Pilots**, **Picture size** and **Frame rate** (changing the symbol rate
   proposes a size: 320x240 at 15 fps up to 125 kS/s, 640x480 at 25 fps up to 500 kS/s, 1280x720
   for 1000 kS/s), **Video codec** H.264 or H.265 and **Sound (microphone)** (MPEG audio layer II,
