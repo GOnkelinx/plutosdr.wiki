@@ -1,4 +1,4 @@
-Transmitting is protected: it must be allowed here and the transmit timeout always applies. The
+Transmitting is protected: it must be allowed here and a transmit timeout applies (DATV: can be set to never). The
 power (**TX POWER** on the main screen) is remembered for each screen and each kind of radio.
 
 ## On the screen: Tab Transmit
@@ -9,17 +9,19 @@ power (**TX POWER** on the main screen) is remembered for each screen and each k
 |---|---|---|
 | **1** | Transmit allowed | Must be on before anything can be transmitted. |
 | **2** | Transmit timeout | The transmitter stops by itself after this time. |
-| **3** | Repeater shift | The difference between your transmit and receive frequency. |
-| **4** | Microphone | Which microphone is used. |
-| **5** | Microphone gain | Speak: the bar below shows the level. Keep it out of the end. |
-| **6** | Speech compressor | More punch in SSB. |
+| **3** | Transmit timeout DATV | For DATV and QO-100 DATV instead of the line above: Never up to 24 h. |
+| **4** | Repeater shift | The difference between your transmit and receive frequency. |
+| **5** | Microphone | Which microphone is used. |
+| **6** | Microphone gain | Speak: the bar below shows the level. Keep it out of the end. |
 
 ## Transmitting
 
 - **Transmit allowed**: off (default) = the PTT does nothing and shows a message. Switching it
   off during a transmission stops it.
 - **Transmit timeout**: 1, 2, 3 (default), 5 or 10 minutes; the transmitter switches off after
-  this time.
+  this time. Not for DATV and QO-100 DATV: they have their own line below.
+- **Transmit timeout DATV**: for DATV and QO-100 DATV only: **Never** (default) or 5 minutes up to
+  24 hours. Taken over the next time the DATV screen opens.
 - **Repeater shift (transmit)**: None, -600 / +600 kHz (2 m), -1.6 / +1.6 MHz, -7.6 / +7.6 MHz
   (70 cm), or **Custom...** to type any offset (TX - RX, with - for a negative shift). The
   transmit frequency is shown as an orange line in the spectrum. **REV** on the main screen

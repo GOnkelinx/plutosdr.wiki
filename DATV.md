@@ -15,8 +15,13 @@ separate modes, chosen with **MODE**; they look the same but keep their own sett
 Open it from **MODE** (or the last one comes back at the next start); **Back** (the last key at the bottom) goes back, **Receive** / **Transmit** switch the view, the **?**
 at the top right opens this page. All frequencies are sky frequencies: the transverter / LNB
 profile (QO-100) converts them for the SDR. The bar at the top shows where you are tuned and the
-channel of the band plan (e.g. N10); messages appear there in orange for a few seconds. On QO-100 the
-processor load of the computer (all cores together, once a second) is shown under the clock.
+channel of the band plan (e.g. N10); messages appear there in orange for a few seconds. Under the clock the
+processor load of the computer (all cores together, once a second) is shown.
+
+The **tile at the top left** is the same as on the radio screen: the speaker (received sound) with
+its volume and level meter, under it the microphone (the sound you transmit with the picture) with
+its level. **Tap** it for the **Volume** window (sound card and microphone, speaker volume,
+microphone level); a **double tap** on a line mutes the speaker or the microphone, or gives it back.
 
 The settings of this screen (frequencies, rates, test picture, favourite channels, open panels)
 are kept in the settings database and come back the next time.
@@ -37,8 +42,11 @@ are kept in the settings database and come back the next time.
 
 ## Receive
 
-The received picture is shown large (16:9). A line at its bottom gives the service (the callsign
-of the station), the symbol rate, the mode and the MER. **Tap the picture** for the whole screen
+The received picture is shown large (16:9). At its bottom left **tap = full screen** and after it the signal information: without
+lock **No signal**, **Searching...** or **Signal, no lock** (with the MER); with lock the service
+(the callsign of the station), **LOCK**, the symbol rate, the mode and the MER, then the frequency
+offset, the useful TS rate and the packet errors, video / sound format, a recording in progress and
+a warning when the CPU is too slow. **Tap the picture** for the whole screen
 (see below).
 
 Under the picture the **spectrum** shows the whole wideband transponder (10490.5 - 10499.5 MHz),
@@ -52,7 +60,7 @@ receiver makes its **own sweep** of the 9 MHz (about every 2 s, only while it re
 it pauses while a signal is received, the last sweep then stays). **Tap a signal** to tune to it with its symbol rate (the beacon and
 signals above 1000 kS/s cannot be received); elsewhere you tune to the nearest channel centre.
 The keys **&lt; Ch** and **Ch >** at the bottom step through the receive memory channels of
-[Band plan + spectrum](DATV-channels) when there are any; else to the next occupied channel (a
+[Choose channel](DATV-channels) when there are any; else to the next occupied channel (a
 signal at least 3 dB above the noise), or to the next channel when none is seen. In the transmit
 view **&lt; Ch** / **Ch >** step through the transmit memory channels only (also on air: stop and
 start again there); without any they are grey. The tuning knob moves 10 kHz. The **grip**
@@ -91,14 +99,10 @@ while the page is not open. Reading needs no name. To write, register first: typ
 line at the top and press Enter or **>**; the name is remembered. After that every line you send goes
 to everybody in the chat. "/nick" alone removes the name again (read only).
 
-- **Signal**: **LOCK** with the symbol rate, else "Signal, no lock" or "Searching...". Below it
-  the **MER** (signal quality in dB), the carrier offset, the transport stream rate and the
-  number of damaged packets, the received mode (e.g. DVB-S2 QPSK 2/3), service and provider,
-  video and sound format.
 - **Channel**: **Frequency (downlink)**: tap it to type a frequency; the channel of the band plan
   is shown under it. **Symbol rate**: 33 to 1000 kS/s, or **Scan** (the receiver measures the
   bandwidth of the signal and tries the usual rates). **Standard**: Automatic tries DVB-S2 and
-  DVB-S at the same time; choose one to save CPU. **Band plan + spectrum...** opens the
+  DVB-S at the same time; choose one to save CPU. **Choose channel...** opens the
   [channel picker](DATV-channels).
 - **Output**: **Record TS** writes the transport stream to a file datv-&lt;date>-&lt;time>.ts in the
   settings folder (play it with VLC). **UDP output** sends it to address:port (default
@@ -116,20 +120,20 @@ QPSK 3/4 for 32APSK). The DVB-S2X modes (8APSK-L and others) are not supported.
 
 | No. | What | What it does |
 |---|---|---|
-| **1** | Receive | This view. |
-| **2** | Transmit | Send a test card, a video or a camera. |
-| **3** | Channel | The downlink frequency and its QO-100 channel; messages appear here in orange. |
-| **4** | Clock, CPU | The clock (tap = world clock) and the processor load of the computer. |
-| **5** | Picture | The received picture. Tap = full screen. |
-| **6** | Grip | Drag up or down: a taller spectrum or a larger picture. Double tap = normal. |
-| **7** | Spectrum | The whole wideband transponder (BATC's monitor, else an own sweep). Tap a signal to receive it. Red = where you transmit. |
-| **8** | &lt; Ch  Ch > | Your receive memory channels; without them the previous / next occupied channel. |
-| **9** | VIEW | Picture or mosaic: each tap switches. |
-| **10** | Back | Back to the transceiver. Not while on air. |
-| **11** | Settings | The settings of this view. Tap = open or close; drag sideways = wider or narrower. |
-| **12** | Chat | BATC's QO-100 wideband chat. A number = new messages. |
-| **13** | Signal | LOCK, symbol rate and MER. Tap a title to open or close a panel. |
-| **14** | Channel, Output | Frequency, symbol rate, standard, band plan + memory channels; record TS, UDP output. |
+| **1** | Sound | Speaker and microphone with their level meters. Tap = Volume window; double tap = mute. |
+| **2** | Receive | This view. |
+| **3** | Transmit | Send a test card, a video or a camera. |
+| **4** | Channel | The downlink frequency and its QO-100 channel; messages appear here in orange. |
+| **5** | Clock, CPU | The clock (tap = world clock) and the processor load of the computer. |
+| **6** | Picture | The received picture. Tap = full screen. The line at its bottom: the signal (lock, symbol rate, mode, MER, errors). |
+| **7** | Grip | Drag up or down: a taller spectrum or a larger picture. Double tap = normal. |
+| **8** | Spectrum | The whole wideband transponder (BATC's monitor, else an own sweep). Tap a signal to receive it. Red = where you transmit. |
+| **9** | &lt; Ch  Ch > | Your receive memory channels; without them the previous / next occupied channel. |
+| **10** | VIEW | Picture or mosaic: each tap switches. |
+| **11** | Back | Back to the transceiver. Not while on air. |
+| **12** | Settings | The settings of this view. Tap = open or close; drag sideways = wider or narrower. |
+| **13** | Chat | BATC's QO-100 wideband chat. A number = new messages. |
+| **14** | Channel, Output | Frequency, symbol rate, standard, Choose channel (band plan + memory channels); record TS, UDP output. Tap a title to open or close it. |
 | **15** | > | Closes the side panel. |
 
 ## Whole screen
@@ -169,7 +173,7 @@ In the side panel (lip **Settings**) the panels **Source**, **Channel + modulati
   only room in a direction when the camera sees more there than is shown: at 1× with a camera
   turned a quarter only up / down moves; zoom in for left / right.
 - **Channel + modulation**: **Frequency (uplink)** (downlink minus 8089.5 MHz; with the QO-100
-  profile the centre must lie between 2403.250 and 2409.750 MHz), **Band plan + spectrum...**
+  profile the centre must lie between 2403.250 and 2409.750 MHz), **Choose channel...**
   (a transmit memory channel of the channel picker sets the uplink of a channel), **Symbol rate**,
   **Modulation** (DVB-S2 QPSK / 8PSK / 16APSK / 32APSK, DVB-S QPSK), **FEC**, **Frame** (normal or short),
   **Roll-off**, **Pilots**, **Picture size** and **Frame rate** (changing the symbol rate
@@ -231,7 +235,7 @@ slowly while you watch your own signal: the BATC band plan asks that a signal st
 | **6** | TRANSMIT | Start transmitting (STOP while on air). CHANNEL IN USE: BATC's monitor shows a station there. |
 | **7** | Back | Back to the transceiver. Not while on air. |
 | **8** | Source | Test pictures (tap the picture to choose and place the texts), a video file or a camera. |
-| **9** | Channel + modulation | Uplink frequency, band plan + transmit memory channels, mode, symbol rate, FEC. Power and the Pluto below. |
+| **9** | Channel + modulation | Uplink frequency, Choose channel (band plan + transmit memory channels), mode, symbol rate, FEC. Power and the Pluto below. |
 | **10** | Settings | The settings of this view; the lip Chat beside it is the BATC chat. |
 
 ---

@@ -1,8 +1,14 @@
 Opened from the key under **Source** (transmit view) when the source is **Test pictures**.
-**&lt; Transmit** goes back without another picture (texts placed in the editor are kept); **Use this
+**Back** goes back without another picture (texts saved in the editor are kept); **Use this
 picture** takes the choice. Tap a picture: it is shown larger on the right, with its texts. Tap that
-larger picture, **Place the texts...** or the pen on a picture to open the
+larger picture or the pen on a picture to open the
 [test picture editor](DATV-test-picture-editor).
+
+**Camera** (under the built-in pictures): the same texts over the live camera picture. The pen opens the
+editor over a recent camera picture (grey when the camera has not run yet); **Texts on the camera**
+switches them on or off, **Save** in the editor stores them and switches them on. They are only sent while
+the source is a camera; in the transmit panel the key under **Source** then reads **Texts on the camera:
+on/off** and opens the editor directly.
 
 **Built in**:
 

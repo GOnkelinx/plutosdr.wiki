@@ -1,3 +1,14 @@
+## 0.1.20
+
+*2026-12-23*
+
+- **Test picture editor**: the text's **Style** (plain, news bar, LED ticker) and **Running text** now sit right under the text, side by side: everything of the text fits without scrolling.
+- **Back** at the top of the test pictures and the editor (instead of "< Transmit" and "< Pictures"). The key "Place the texts..." is gone: tap the larger picture or the pen on a picture.
+- Scroll bars never cover texts or switches any more, on every screen.
+- **Own colours** for the texts and their background (the pen at the end of the rows opens the colour picker); a background colour for every style, also transparent; the news bar and LED band can change colour.
+- **Texts on the camera picture**: the same texts as on the test pictures (tile **Camera** in the test pictures, key under **Source** when a camera transmits).
+- **DATV / QO-100 DATV**: the speaker / microphone tile of the radio screen at the top left (tap = Volume window, double tap = mute); the microphone level and mute now also apply to the DATV sound. The signal information is in the line on the picture (after "tap = full screen"); the key "Band plan + spectrum..." is now **Choose channel...**; a DATV transmit timeout of its own (Settings > Transmit, Never up to 24 h); the processor load in both modes.
+
 ## 0.1.19
 
 *2026-12-23*

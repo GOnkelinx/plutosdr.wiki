@@ -1,4 +1,4 @@
-Opened from **Band plan + spectrum...** in the DATV screen. **&lt; Back** goes back to the DATV screen.
+Opened from **Choose channel...** in the DATV screen. **Back** goes back to the DATV screen.
 
 At the top the wideband transponder from 10490.75 to 10499.75 MHz. The receiver sees 2 MHz of it
 at a time (sample rate 2.048 MS/s): that part shows the spectrum, the rest stays dark. The red
