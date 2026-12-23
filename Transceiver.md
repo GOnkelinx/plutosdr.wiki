@@ -5,27 +5,31 @@ active the screen switches to the decoder view (see [Decoders](Digital-modes)).
 Every popup opened from this screen has a **?** button next to **Close** that opens the
 matching part of this page. Tapping the dark area beside a popup also closes it.
 
-## On the screen: The main screen, top half
+## On the screen: The main screen, top half (FM on the repeater ON0LB)
 
-![On the screen: The main screen, top half](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_main.png)
+![On the screen: The main screen, top half (FM on the repeater ON0LB)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_main.png)
 
 | No. | What | What it does |
 |---|---|---|
 | **1** | Volume | Top line speaker, bottom line microphone. Tap = the Volume window. Mouse wheel on a line: that level. Double tap on a line: mute (red) / back. |
 | **2** | TX POWER | Opens the slider for the transmit power, 0 to 100 %. |
 | **3** | SQL | Squelch: silence when there is no signal. In FM also the CTCSS / DTCS tones. |
-| **4** | GAIN | Gain of the receiver. Tap = slider, tap twice = 0 dB. |
-| **5** | STEREO / MONO | Only in WFM: choose stereo or mono. Green = stereo is received. |
-| **6** | NB | Noise blanker on or off, against pulses. |
-| **7** | NR | Noise reduction on or off. |
-| **8** | RX | Only shows something: green = a signal opens the squelch, red TX = transmitting. |
-| **9** | Frequency | Tap a digit = that digit becomes the tuning step. Hold a digit = type a frequency. |
-| **10** | Mode and step | Tap the step = list of tuning steps, mouse wheel over it = the next / previous step. |
-| **11** | Memory channel | The channel in use (MEM = none). Tap = the memory channels, mouse wheel = previous / next channel. |
-| **12** | Meter | S/Po: signal level on receive, transmit power on transmit; the yellow line is the squelch, drag left or right on the bar to set it. ALC and COMP: how many dB the transmit level control and the speech compressor hold back. |
-| **13** | Transmit box | Transmit frequency. Tap = type another one (repeater shift). |
-| **14** | Clock | Opens the world clock. |
-| **15** | Station and radio | Callsign and the SDR in use. Tap = choose, start, stop or search for a radio. |
+| **4** | TSQ / T | FM: orange TSQ = tone squelch on (here 131.8 Hz, from the memory channel); green T = the CTCSS tone heard. |
+| **5** | GAIN | Gain of the receiver. Tap = slider, tap twice = 0 dB. |
+| **6** | REV | Only with a repeater shift: listen on the repeater's input (swap receive and transmit). |
+| **7** | NB | Noise blanker on or off, against pulses. |
+| **8** | NR | Noise reduction on or off. |
+| **9** | Filter | The receive filter (here 15 kHz). Tap = choose another width. |
+| **10** | DTMF | FM with transmitting allowed: the DTMF keypad and the 1750 Hz tone. |
+| **11** | RX | Only shows something: green = a signal opens the squelch, red TX = transmitting. In WFM a STEREO / MONO chip sits in this row. |
+| **12** | Frequency | Tap a digit = that digit becomes the tuning step. Hold a digit = type a frequency. |
+| **13** | Mode and step | Tap the step = list of tuning steps, mouse wheel over it = the next / previous step. |
+| **14** | Memory channel | The channel in use (MEM = none). Tap = the memory channels, mouse wheel = previous / next channel. |
+| **15** | Voice memory | FM, AM, SSB with transmitting allowed: tap = send the voice memory, double tap = record it. |
+| **16** | Meter | S/Po: signal level on receive, transmit power on transmit; the yellow line is the squelch, drag left or right on the bar to set it. ALC and COMP: how many dB the transmit level control and the speech compressor hold back. |
+| **17** | Transmit box | Transmit frequency (here the repeater's input, -7.6 MHz) and its CTCSS tone. Tap = type another one. |
+| **18** | Clock | Opens the world clock. |
+| **19** | Station and radio | Callsign and the SDR in use. Tap = choose, start, stop or search for a radio. |
 
 ## On the screen: The main screen, bottom half
 
@@ -44,15 +48,14 @@ matching part of this page. Tapping the dark area beside a popup also closes it.
 | **9** | Spectrum | Tap or drag to tune to a signal. The red line is the receive frequency, the green band what you hear. |
 | **10** | Span | Tap = the next, narrower span. After 2 kHz the full width again. |
 | **11** | Border | Drag up or down to give spectrum or waterfall more room. Double tap = normal. |
-| **12** | Waterfall | The signals of the last time, newest at the top. Tap or drag to tune. |
-| **13** | RDS | Only in WFM: name, programme type and text of the station. |
-| **14** | Band plan | What these frequencies are used for. Tap = a list to tune to. |
-| **15** | MODE | The analog modes AM, FM, WFM, USB, LSB and CW, and below them the digital modes (decoders): RTTY, SSTV, FT8, APRS, DMR, MeshCore... |
-| **16** | BAND | List of bands, the whole band plan, and typing your own frequency. |
-| **17** | MEMORY | The memory channels, in groups. |
-| **18** | SPECTRUM | Choose how much spectrum is shown. In CW this key is CW KEYER, in FM, AM and SSB VOICE (voice memories). |
-| **19** | TRANSMIT | Transmitter on and off. Works only when it is allowed in Settings > Transmit. |
-| **20** | MENU | Settings, measuring instruments and DATV. |
+| **12** | Waterfall | The signals of the last time, newest at the top. Tap or drag to tune. In WFM the RDS text of the station is shown at its bottom. |
+| **13** | Band plan | What these frequencies are used for. Tap = a list to tune to. |
+| **14** | MODE | The analog modes AM, FM, WFM, USB, LSB and CW, and below them the digital modes (decoders): RTTY, SSTV, FT8, APRS, DMR, MeshCore... |
+| **15** | BAND | List of bands, the whole band plan, and typing your own frequency. |
+| **16** | MEMORY | The memory channels, in groups. |
+| **17** | VOICE | Voice memories (FM, AM, SSB). In CW this key is CW KEYER, in the other modes SPECTRUM (how much spectrum is shown). |
+| **18** | TRANSMIT | Transmitter on and off. Works only when it is allowed in Settings > Transmit. |
+| **19** | MENU | Settings, measuring instruments and DATV. |
 
 ## Frequency
 
@@ -61,11 +64,17 @@ matching part of this page. Tapping the dark area beside a popup also closes it.
 - **Tap a digit** (1 Hz up to 10 MHz): that digit becomes the tuning step. Tapping a higher
   digit opens the keypad.
 - **Long press a digit**: type the frequency on the keypad (see [Keypad](Keypad)).
-- The line under the frequency shows the mode and the tuning step. **Tap it** for
-  the next step: 1, 10, 100 Hz, 1, 10, 12.5, 25, 50, 100 kHz, 1 MHz, 10 MHz, then 1 Hz again.
+- **Mouse wheel** over the digits: tunes up or down in tuning steps.
+- Under the frequency: the mode and the **tuning step** key. **Tap the step** for the list
+  **Tuning step**: 1, 10, 50, 100, 500 Hz, 1, 2.5, 5, 6.25, 8.33 (air band), 9 (medium wave), 10,
+  12.5, 20, 25, 50, 100 kHz, 1 MHz and 10 MHz. The mouse wheel over the step takes the next smaller
+  or larger one. The step is remembered.
 - A tuning knob (Icom RC-28) or the tune buttons of a controller move the frequency in
   tuning steps (speed and acceleration: Settings > Controls).
-- The **meter** to the right of it has four bars, as on a transceiver:
+- With the QO-100 SSB / CW mode, tuning stops at the edge of the narrowband transponder (a
+  message says so). To go elsewhere: **BAND**, or hold the digits and type a frequency.
+- The **meter** to the right of it has three bars, as on a transceiver (a fourth, **SWR**, is not
+  shown: these radios cannot measure the standing wave ratio):
   - **S/Po**: while receiving the S-meter, S1 to S9 and up to S9+60 dB (red scale above S9). While
     transmitting the output power (0 to 100 %, the lower scale): the power set with TX POWER, times
     what the modulation uses of it. FM and CW show the full value, SSB moves with your voice, AM
@@ -74,18 +83,22 @@ matching part of this page. Tapping the dark area beside a popup also closes it.
     (up to 10 dB) is normal; always far past it: turn the microphone down. Dark when the ALC does
     not work (receiving, AM, FM, CW, ALC off in Settings > Transmit).
   - **COMP**: in SSB with the speech compressor on, how much it compresses (0 to 20 dB).
-  - **SWR**: the standing wave ratio. The radios cannot measure it themselves; it stays empty.
+  - The yellow line and triangle on the S/Po bar are the squelch threshold: drag on the meter
+    to set it (see [Squelch](Transceiver#squelch)).
 
 ## Status chips
 
-The small labels above the frequency:
+The small labels above the frequency, from left to right:
 
-- **SQL**: the squelch. "SQL off", "SQL" (a threshold is set) or green when a signal opens
-  it. Tap it for the squelch slider (see [Squelch](Transceiver#squelch)).
+- **SQL**: the squelch. **SQL off**, **SQL** (a threshold is set) or green **SQL open** when a
+  signal opens it. Tap it for the squelch slider (see [Squelch](Transceiver#squelch)); the mouse
+  wheel over it changes the threshold in steps of 1 dB.
 - **T 88.5** (green): the CTCSS tone heard in FM. **TSQ 88.5** (orange): a tone squelch is
-  set (tap **SQL** in mode FM) but its tone is not heard.
+  set (tap **SQL** in mode FM) but its tone is not heard. **DTCS 023**: a DTCS code squelch (set
+  with a memory channel); green when its code is heard, orange when not. A tap opens the squelch
+  window too.
 - **GAIN**: the gain of the receiver itself. Tap it for the slider, **tap twice** for
-  0 dB. Red = 0 dB or less (see [Pre-gain](Transceiver#pre-gain)).
+  0 dB, mouse wheel = 1 dB up or down. Red = 0 dB or less (see [Pre-gain](Transceiver#pre-gain)).
 - **STEREO** / **MONO**: only in WFM. Tap it to choose. Green = the station is received in
   stereo, grey = no stereo signal, or mono chosen (see [Broadcast FM](Transceiver#broadcast-fm-rds-and-stereo)).
 - **REV**: only shown when a repeater shift is set. Tap it to swap receive and transmit
@@ -93,13 +106,18 @@ The small labels above the frequency:
 - **NB** and **NR**: noise blanker and noise reduction. Tap to switch them on (blue) or off
   (grey). With a decoder active they show **NB-** / **NR-**: decoders always get the signal
   without them.
-- **2.4K**, **500**: the filter bandwidth in use (not in WFM); see [Filters](Transceiver#filters).
-- **DTMF**: only in FM with transmitting allowed: the DTMF keypad and the 1750 Hz tone.
+- **2.4K**, **500**: the filter bandwidth in use (not in WFM); blue = filter 1 or 3, grey =
+  filter 2. Tap = the filter window, mouse wheel = the next filter; see [Filters](Transceiver#filters).
+- **DTMF**: only in FM with a device that can transmit: the DTMF keypad and the 1750 Hz tone. It
+  shows **DTMF TX** (red) while tones are sent.
 - **RX** / **TX**: RX turns green when the squelch is open, TX (red) while transmitting.
+- **REC m:ss** (red): only while the [IQ recorder](Transceiver#iq-recorder) records; a tap stops it.
 
 Below the frequency: the mode, the tuning step (tap = list, mouse wheel = next / previous step),
-the memory channel and, in FM, AM and SSB with transmitting allowed, the voice memory (see
-[Memory channels](Transceiver#memory-channels)). The meter is on the right.
+the memory channel (**MEM** when none is in use) and, in FM, AM and SSB with transmitting allowed,
+the voice memory (see [Memory channels](Transceiver#memory-channels)). The meter is on the right.
+
+The decoder view shows the same top band, with the same chips and tiles.
 
 ## Volume
 
@@ -110,18 +128,22 @@ deliver exact digital silence), only the icon turns red and struck out.
 
 - **Tap** the tile: the Volume window (below).
 - **Mouse wheel** over a line: changes that level (and unmutes it).
-- **Double tap** on a line: mutes it; double tap again and it comes back at its last value.
+- **Double tap** on a line: mutes it; double tap again and it comes back at its last value. A
+  short message says "Sound off" / "Sound on" or "Microphone off" / "Microphone on".
+- No microphone: its line shows a grey "-".
 
 The Volume window:
 
-- **Devices**: the list of sound cards (see [Audio output](Transceiver#audio-output)).
+- **Devices**: the list of sound cards (see [Audio output](Transceiver#audio-output)). Next to it, **Out:**
+  the sound card in use and **Mic:** the microphone in use ("none" when there is none).
 - **Speaker**: the small square key in front of the slider mutes and unmutes (green = on, red =
   muted). The LED meter shows the level that goes to the sound card. The volume is remembered.
 - **Microphone**: the same key and slider for the microphone level, the same setting as
   **Microphone gain** in [Settings > Transmit](Settings-Transmit#microphone). The slider runs from 0 to
   100 % with the gain in dB next to it: 1 % = -28 dB, 70 % = 0 dB, 100 % = +12 dB, 0 % = silent.
   The LED meter (green, yellow from -12 dBFS, red from -3 dBFS) shows what the transmitter
-  would get; muting the microphone is not remembered after a restart.
+  would get; muting the microphone is not remembered after a restart. Without a microphone this
+  part only says **Microphone: none (Settings - Transmit)**.
 - **VOX**: switches the transmitter on by your voice (FM, AM, USB, LSB; transmit must be
   allowed). It is **off after every start**. Next to it: listening / transmitting and the
   threshold. **Threshold** (-60 to 0 dBFS) sets where VOX keys; it is the white line on the
@@ -145,10 +167,17 @@ Tap the **TX POWER** tile: a slider from 0 to 100 % of the transmit range of the
 The power is **remembered**, also after a restart: separately for the radio screen, the decoder
 screen, DATV and each instrument, and for each kind of radio (first time: 0 %). Check it before you
 transmit. The tile is dimmed when the device cannot transmit. When transmitting is disabled
-the popup title says so: enable it in Settings > Transmit.
+the popup title says so (**Transmit power (transmitting is disabled: MENU)**): enable it in
+Settings > Transmit.
 
-With a mouse: put the pointer on **VOLUME**, **TX POWER**, **SQL** or **GAIN** and turn the
-wheel to change the value, without opening the slider.
+- **Double tap** the tile: the power goes to 0 % at once (the number turns red, like a mute); a
+  second double tap brings back the power you had. Choosing a level with the slider also ends it.
+- 0 % is always shown in red. Transmitting at 0 % sends nothing; a message says so.
+
+With a mouse: put the pointer on the volume tile, **TX POWER**, **SQL**, **GAIN**, the filter
+chip, the tuning step, the memory or voice memory chip, or the slider of an open window, and turn
+the wheel to change the value, without opening anything. Over the frequency digits the wheel tunes;
+elsewhere it scrolls a list, or tunes.
 
 ### On the screen: TX POWER
 
@@ -165,22 +194,30 @@ The box at the top right shows the transmit frequency:
 
 - **TX simplex** (transmit = receive frequency), **TX shift +600.0 kHz** (repeater shift) or
   the split of a transverter profile (QO-100).
-- Under the frequency: the mode and the CTCSS tone that is sent, "(transmit off)" when
-  transmitting is disabled in the settings, or "this device cannot transmit".
-- While transmitting: **TRANSMIT 0:12 / 3:00**, the time on the air and the transmit timeout.
-- **Tap the box** for the **repeater shift** (None, -600 kHz, +600 kHz, -1.6 MHz, +1.6 MHz,
-  -7.6 MHz, +7.6 MHz or **Custom...** to type one, with "-" for a negative shift; the same list as in the
-  settings) or **Type the transmit frequency...** on the keypad; the shift then becomes transmit minus
-  receive frequency. With a transverter split profile (QO-100) the shift is set in that profile and
-  the repeater shift does not count.
+- Under the frequency: the tone that is sent in FM (**CTCSS 88.5** or **DTCS 023 N**, R =
+  inverted), "(transmit off)" when transmitting is disabled in the settings, or "this device cannot
+  transmit".
+- While transmitting: **TRANSMIT 0:12 / 3:00** (red), the time on the air and the transmit timeout.
+- At the right of the top line, small icons: **Wi-Fi**, **wired network** and **Bluetooth**.
+  Green = connected (Bluetooth: blue = a device connected, white = on), grey = present but not
+  connected or off; no icon = no such hardware. A tap on an icon opens its settings tab (Network
+  or Bluetooth).
+- **Tap the box** for the window **Transmit frequency**: under **Repeater shift (transmit)** the
+  shifts None, -600 kHz, +600 kHz, -1.6 MHz, +1.6 MHz, -7.6 MHz, +7.6 MHz or **Custom...** to type
+  one on the keypad (**Repeater shift (TX - RX)**, with "-" for a negative shift; a custom shift in
+  use is shown under it). The same list is in the settings. Under **Transmit frequency**: **Type the
+  transmit frequency...** on the keypad; the shift then becomes transmit minus receive frequency.
+  With a transverter split profile (QO-100) the box only says "Split by the transverter profile:
+  set TX there"; the repeater shift does not count then.
+- Choosing a shift while **REV** is on first switches reverse off.
 - In the spectrum an orange line marks the transmit frequency when it differs from the
   receive frequency, and while transmitting.
 
 ## Clock and device
 
 The box under it shows the time and date (look: Settings > Station; a tap on the time opens the [world clock](World-clock)), your
-callsign and locator, and the SDR in use ("stopped" when none runs). **Tap it** for the
-device popup:
+callsign and the SDR in use ("stopped" when none runs). **Tap it** (beside the time) for the
+window **Device**:
 
 - the list of SDRs found (ADALM-Pluto, LimeSDR, HackRF One, RTL-SDR, demo source); choosing
   one opens it at once and is remembered for the next start. Without a choice the program starts
@@ -214,7 +251,8 @@ transmitted. Without a choice of your own the program switches over as soon as t
   of the screen and the spectrum and waterfall move along, so you always see both sides of it. With
   a tuning knob, the mouse wheel or the keys this happens when you stop turning. While transmitting
   it waits until you receive again.
-- The green band around the red line is the passband of the demodulator.
+- The green band around the red line is the passband of the demodulator; the yellow outline in the
+  spectrum is the shape of the filter in use (not in WFM).
 - The waterfall history shifts along, so old signals stay at their frequency.
 - Drag the **border** between spectrum and waterfall (blue grip at the right) up or down to make one
   of them higher; both stay visible. Double tap = the normal place. It is remembered, separately for
@@ -235,23 +273,38 @@ transmitted. Without a choice of your own the program switches over as soon as t
   span ends it.
 - **FAST** / **MID** / **SLOW**: speed of the waterfall. Slow shows more minutes; short signals
   stay visible.
-- **REF**: shifts the level: + makes everything higher and brighter, - lower and darker.
-- **AVERAGE**: off, 2, 4 or 8: a calmer spectrum. The waterfall is not averaged.
+- **REF +0 dB**: a tap opens the slider **Reference level**, -30 to +30 dB. It shifts the level:
+  + makes everything higher and brighter, - lower and darker. Blue when it is not 0.
+- **AVERAGE**: off, 2, 4 or 8 (each tap the next): a calmer spectrum. The waterfall is not averaged.
 - **PEAK HOLD**: keeps the highest level at every frequency visible behind the spectrum.
   **CLEAR PEAK** starts again.
 - **LINE** / **WHITE** / **COLOUR**: the look: a line, filled in white, or coloured by level. Also
   in Settings > Receive. The measuring instruments keep their own look.
 
-All choices except HOLD are remembered. The decoder view has the same bar with
-shorter names (AVG, PEAK, CLEAR); the choices are shared.
+All choices except HOLD are remembered. When the bar does not fit on two lines (a narrow
+spectrum, the side panel open), the keys get shorter names (AVG, PEAK, CLEAR) and the least used
+ones move under **•••**: a tap there lists them, a tap elsewhere closes the list. The choices are
+the same in the radio and the decoder view.
 
 ## Soft keys
 
 Radio view, from left to right: **MODE**, **BAND**, **MEMORY**, **SPECTRUM**, an empty key,
-**TRANSMIT**, **MENU**. In FM, AM, USB and LSB, when the device can transmit, **SPECTRUM** becomes
-**VOICE** (voice memories, see [Voice memories](Settings-Transmit#voice-memories)); in CW mode it becomes
-**CW KEYER** (see [CW keyer](Transmit-apps#cw-keyer)). The decoder view has its own keys (see
-[Decoders](Digital-modes)).
+**TRANSMIT**, **MENU**. Each key shows what is in use under its name (the mode, the band, the
+memory channel, the span).
+
+- In FM, AM, USB and LSB, when the device can transmit, **SPECTRUM** becomes **VOICE** (voice
+  memories and VOX, see [Voice memories](Settings-Transmit#voice-memories)); under it "memories",
+  "recording", "sending" or "VOX". The span is then chosen with the text at the top right of the
+  spectrum.
+- In CW mode it becomes **CW KEYER** ("memories", or "sending" while a memory goes out; see
+  [CW keyer](Transmit-apps#cw-keyer)).
+- **TRANSMIT** shows **PTT**, **TX** while transmitting, or "no TX" when the device cannot
+  transmit (see [Transmit](Transceiver#transmit-ptt)).
+- **MENU** shows **UPDATE** above it when an update is waiting (see [MENU](Transceiver#menu)).
+
+Decoder view: **MODE**, **PRESET**, **MEMORY**, **TEXT** (clears the decoded text), **SPECTRUM**,
+**TRANSMIT**, **MENU** (see [Decoders](Digital-modes#decoder-view)). With the CW decoder **TEXT** becomes
+**CW KEYER**.
 
 ## Mode
 
@@ -266,7 +319,7 @@ The program switches the [transverter profile](Settings-Transverter) along (the 
 and split set there); a band in **BAND** outside QO-100 switches back to the profile used before. Grey =
 the radio cannot reach it. Then **Digital TV and radio** (DATV, DAB+ radio) and the digital modes
 (decoders), in groups: choosing one switches to the decoder view (see [Decoders](Digital-modes#choosing-a-decoder));
-an analog mode goes back to the radio view.
+an analog mode goes back to the radio view. The mode or decoder in use is marked.
 
 ### On the screen: MODE
 
@@ -282,7 +335,8 @@ an analog mode goes back to the radio view.
 Your favourite bands, as keys. A tap only tunes to the band (to its tune frequency, else its middle)
 and sets the span so that the band fits on the screen (at most 2 MHz). When the band has a **MODE**
 (in **Band plans...**), that mode is set too (a decoder is left); with MODE "none" the mode stays as it is. The key shows the band you are in, from the [band plan](Transceiver#band-plan);
-with the QO-100 profile it shows QO-100 NB or WB.
+with the QO-100 profile it shows QO-100 NB or WB, and "-" outside every band. The band you are in is
+marked in the list. Without favourites the window says "No favourites: mark bands with Band plans...".
 
 Which bands are keys here is chosen in **Band plans...** (at the top): mark a band as favourite, see
 [Band plans](Transceiver#band-plans). The standard favourites are 160 m to 4 m, FM broadcast, Airband, 2 m,
@@ -315,8 +369,10 @@ used for. The radio and the decoder view have it; the measuring instruments do n
   in [Band plans](Transceiver#band-plans).
 - A band that is narrow on the screen shows its own name (**40 m**). Zoom in (**SPECTRUM**) and
   its parts get a name: **40 m CW**, **40 m digital**, **40 m SSB**.
-- **Tap the strip**: a list of everything in view, with the borders; what you tapped is marked. A tap
-  on a line tunes to it, as a key in **BAND**. **Band plans...** at the top opens the editor.
+- **Tap the strip**: the window **Band plan at 145.500 MHz** with a list of everything in view, with
+  the borders; what you tapped is marked. A tap on a line tunes to it, as a key in **BAND**.
+  **Band plans...** at the top opens the editor.
+- The strip can be switched off in [Settings > Receive](Settings-Receive#band-plan).
 
 The standard plan is the one for Europe (ITU Region 1), with the amateur bands as used in Belgium. It is
 for information: your licence decides where you may transmit, and the program does not stop you at
@@ -434,6 +490,11 @@ Outside the transmit bands (your licence, kept in the database) the key stays, b
 red and struck through: it does not transmit, a tap only says why (the transmit frequency, with
 the shift, lies outside the bands).
 
+- With a LoRa decoder (MeshCore, Meshtastic, LoRa) **TRANSMIT** does not key the transmitter: it
+  opens the window to send a message (see [Sending a group message](MeshCore#sending-a-group-message)).
+- When you start transmitting but nothing would be heard, a message says why: the demo source
+  ("Demo: nothing is really transmitted"), **TX POWER** at 0 %, or no microphone in use.
+
 ## Side panel
 
 In CW, and for every decoder, a panel slides in from the right over the height of the spectrum
@@ -446,6 +507,9 @@ and waterfall, between the top band and the soft keys (both always stay). On its
 - **Settings**: the settings of this mode or decoder (keyer, FT8/FT4, WSPR, RTTY, JS8, DMR, C4FM,
   LoRa). A change works at once; a decoder starts again with it when you let go.
 
+A decoder opens with its panel out (the first time at 45 % of the width); the CW keyer of the radio
+view starts closed. A page longer than the panel scrolls (scroll bar at the right).
+
 Tap a lip to open its page; tap the open lip (or the arrow under the lips) to close the panel.
 Drag a lip (or the strip of lips) sideways to change the width: the panel follows your finger,
 from a quarter to three quarters of the screen, and stays where you let go. Each
@@ -454,8 +518,9 @@ the keys above the spectrum use two lines; what does not fit is under **••�
 
 ## Switching off
 
-Only on the Raspberry Pi: the red button with the power sign, next to the title of **MENU**. It
-asks what you want; **Close** does nothing.
+Only on the Raspberry Pi: the red button with the power sign, next to the title of **MENU**. The
+window **Switch off or restart?** asks what you want; **Close** does nothing. When it does not work, the
+window says so with the reason.
 
 - **Restart the program**: only this program closes (transmitter off, settings saved) and starts
   again, in a few seconds. Handy when a sound card or headset no longer plays.
@@ -472,12 +537,17 @@ off has to wait.
 
 ## MENU
 
-- **Settings**: station, transmit, receive, decoders, apps, controls, network, Bluetooth,
-  transverter, about.
-- **Spectrum analyser**, **Signal generator**, **Network analyser (VNA)**, **Power meter**,
-  **Signal analyser**, **Radio tester**: the measuring instruments, each on its own screen.
-- **DATV**: digital amateur television (QO-100).
-- **DAB+ radio**: digital broadcast radio.
+- **Settings**: the settings window with its tabs (see [Settings](Settings)).
+- **Update** with the version number: only when an update is waiting; it opens the window that
+  asks whether to install it (see [Update](Settings-Update)). The **MENU** key then shows
+  **UPDATE**.
+- Under **Measuring instruments**: **Spectrum analyser**, **Signal generator**, **Network analyser
+  (VNA)**, **Power meter**, **Signal analyser**, **Radio tester**, **Wi-Fi scanner**, **Antenna
+  analyser** and **EMI receiver**, each on its own screen.
+- Under **Recording**: **IQ recorder** (see [IQ recorder](Transceiver#iq-recorder)).
+- On the Raspberry Pi the red power button next to the title (see [Switching off](Transceiver#switching-off)).
+
+DATV and DAB+ radio are in the [MODE](Transceiver#mode) list.
 
 - [Spectrum analyser](Spectrum-analyser)
 - [Signal generator](Signal-generator)
@@ -485,6 +555,9 @@ off has to wait.
 - [Power meter](Power-meter)
 - [Signal analyser](Signal-analyser)
 - [Radio tester](Radio-tester)
+- [Wi-Fi scanner](Wi-Fi-scanner)
+- [Antenna analyser](Antenna-analyser)
+- [EMI receiver](EMI-receiver)
 - [DATV](DATV)
 - [DAB+ radio](DAB-radio)
 
@@ -506,8 +579,9 @@ off has to wait.
 
 ## Audio output
 
-The list of sound cards (**Devices** in the Volume window): **System default**, every output
-device (the system's default marked "(default)") and **No sound**. The choice is remembered.
+The window **Audio output (now: name)** (**Devices** in the Volume window) lists the sound cards:
+**System default**, every output device (the system's default marked "(default)") and **No sound**.
+A tap chooses one; **Cancel** keeps the one in use. The choice is remembered.
 
 Above the list, **Sound card itself** is the own volume of the headset or sound card in use. Many
 headsets start at about half: is the sound too soft at 100, raise this one. On the PC it is the
@@ -523,23 +597,23 @@ headset by itself, also one that you plug in later. Your own choice takes over a
 The squelch threshold from -120 dB (left = off) to -20 dB. Below the threshold the audio
 is muted. Decoders always get the signal before the squelch.
 
-In mode **FM** the CTCSS tones are here too (in other modes they do nothing and are not shown):
+The window **Squelch (left = off)** opens with a tap on **SQL** or on the tone chip. In mode **FM**
+the CTCSS tones are here too (in other modes the window only says "CTCSS tones: only in mode FM"):
 
 - **Receive** (tone squelch): Off or a tone (67.0-250.3 Hz): the sound is only heard while the
   received signal carries this tone. The level above is then not used; it stays as you set it and
   counts again when you choose **Off**. The orange **TSQ** label shows that the tone squelch is on.
 - **Transmit**: Off or one of the 50 standard tones, sent along with your voice; many
   repeaters need it.
+- A tone chosen here replaces a DTCS code of a memory channel.
 
 The yellow line and triangle on the S/Po bar of the meter are the same threshold: put a finger
 (or the mouse) on the meter and drag left or right. Fully left = off (grey triangle). A tap alone changes nothing. The line moves
 when you change the gain, because the threshold belongs to the received level after the gain.
 
-The decoder view has the same **SQL** field and line, **RX** (green = squelch open) and **TX** with
-the transmit power: tap **TX** to set the power. Orange = ready to transmit, red = transmitting,
-grey = 0 % or transmitting is disabled. The squelch
-mutes the sound there too, but the decoder keeps decoding weak signals. With a LoRa decoder there
-is no sound: **RX** then only shows that the signal is above the line.
+The decoder view has the same top band, so the same **SQL** chip, meter line and **RX** (green =
+squelch open). The squelch mutes the sound there too, but the decoder keeps decoding weak signals.
+With a LoRa decoder there is no sound: **RX** then only shows that the signal is above the line.
 
 
 
@@ -561,13 +635,47 @@ channel, **Edit** changes every field and the channel's own name, **Move** gives
 **Delete** empties it. A tap on a used channel recalls it; hold a channel to choose it for Edit,
 Move or Delete. The keys and the groups stay at the top, only the list scrolls. A channel with a digital
 mode opens the right decoder screen. The key shows the channel in use; it disappears as soon as you
-tune away. The list is kept in the settings database; export and import it as CSV (`,` or `;`, decimals
-with a point) in Settings > Backups. D-STAR fields (DSQL, code, your call) are stored as a receive filter only.
+tune away. The list is kept in the settings database (and so in its [backup](Transceiver#backups)).
+D-STAR fields (DSQL, code, your call) are stored as a receive filter only. A channel cannot be
+recalled while transmitting.
+
+The list shows per channel: number, name, frequency, mode, the duplex or split and the tones. After
+the used channels there is one empty place, "(empty) - Store puts the radio's setting here".
+
+- **Store**: takes the radio's setting into the chosen channel (or the first free one) and opens the
+  editor, so that you can give it a name. Nothing is kept before **Save**. Storing over a used
+  channel keeps its name, DTMF code and D-STAR fields.
+- **Edit**: the editor of the chosen channel (with an empty place chosen: the same as **Store**).
+- **Move**: type the new number (1 to 1000) on the keypad; a channel already there swaps places with it.
+- **Delete**: asks once more ("Delete channel 12 (name)" or **Cancel**).
+- Without a chosen channel **Move** and **Delete** only say "Choose a channel first".
+
+The editor (title **Channel 12**, **Cancel** and **Save** at the top):
+
+- **NAME**: **Name**, at most 24 characters (a tap opens the keyboard; the chip under the frequency
+  shows the first 8, or CH 12 without a name).
+- **FREQUENCY**: **Frequency** (keypad), **Mode** (a list: **Voice (radio screen)** FM, AM, WFM,
+  USB, LSB, CW; **Own screen** DAB+ and DATV; then every decoder by group), **Filter** 1, 2 or 3
+  with its bandwidth (not for WFM, DAB+ and DATV), **Split** OFF / ON. Without split: **Duplex**
+  OFF, -DUP or +DUP and **Offset** (keypad); with split: **Transmit frequency** (keypad). The grey
+  line "Transmits on ..." shows the result.
+- **TONE / TSQL / DTCS (FM)**: **Tone mode** OFF, TONE (send the repeater tone), TSQL (send and
+  listen for the TSQL tone), DTCS (send and listen for the code), DTCS(T), TONE(T)/DTCS(R),
+  DTCS(T)/TSQL(R) or TONE(T)/TSQL(R); **Repeater tone** and **TSQL tone** (the 50 CTCSS tones),
+  **DTCS code** (the standard codes) and **DTCS polarity** (Both N, TN-RR, TR-RN, Both R: normal or
+  reversed for transmit and receive). Fields the tone mode does not use are grey.
+- **DIGITAL (D-STAR, receive)**, only for a D-STAR channel: **Squelch** OFF, DSQL (only your call)
+  or CSQL (only the code), **Code** 0-99 and **Your call** (CQCQCQ = everybody).
+- **DTMF**: **DTMF code** of this channel (0-9, *, #, A-D); it appears in the
+  [DTMF](Transceiver#dtmf-and-1750-hz) window.
 
 The channels are kept in **groups** (like an Icom radio: "2m", "70cm", "23cm" ...). The bar above
 the list chooses the group (arrows, or tap the name for the whole list) and has **New group**,
-**Rename** and the bin to delete one. A tap on a channel uses it and closes the list; hold a channel
-to choose it for **Edit**, **Move** or **Delete**. A new channel starts without CTCSS/DTCS.
+**Rename** and the bin to delete one. The group list shows each group with its number of channels.
+A group name has at most 16 characters; there are at most 100 groups. Deleting a group asks once
+more and removes its channels too; the last group cannot be deleted. A tap on a channel uses it and
+closes the list; hold a channel to choose it for **Edit**, **Move** or **Delete**. A new channel
+starts without CTCSS/DTCS.
 
 On a new installation (and on an update of a device that has no memory channels yet) the program
 puts lists of Belgian repeaters in: 23cm, 70cm, 2m, 70cm D-STAR and 2m repeaters. Channels you
@@ -594,8 +702,10 @@ window, the mouse wheel chooses another recorded memory.
 The filter chip in the header (also in the decoder view for RTTY and digital voice) shows the
 bandwidth in use, for example **500** (500 Hz) or **2.4K** (2.4 kHz); it sets the receive and the
 transmit bandwidth. Each mode has three filters (1, 2, 3), each with its own bandwidth: the mouse
-wheel over the chip switches between them, a tap opens the list of bandwidths, and a choice sets
-the bandwidth of the filter in use. The standard bandwidths:
+wheel over the chip switches between them, a tap opens the window **Filter (USB)** with the list of
+bandwidths (**Bandwidth (receive and transmit):**), and a choice sets the bandwidth of the filter in
+use (it stays open, so you can try several). For RTTY the window has three keys, one per filter
+with its fixed bandwidth: a tap chooses that filter. The standard bandwidths:
 
 | Filter | SSB | CW | AM | FM, DV | RTTY |
 |---|---|---|---|---|---|
@@ -630,10 +740,19 @@ filter and the bandwidth of each of its three filters; the other decoders keep t
 
 ## DTMF and 1750 Hz
 
-The chip **DTMF** (FM, transmitting enabled) opens a keypad. The keys add to the code, **SEND**
-transmits it with the chosen speed (50/100/200 ms per tone). Three codes can be kept: tap = use,
-hold = store the code shown. **1750 Hz** transmits the repeater opening tone as long as you hold it
-(at most 10 s). All the TX rules (enabled, timeout, power) apply. DTMF is not received.
+The chip **DTMF** (FM, a device that can transmit) opens the window **DTMF and 1750 Hz (FM)**:
+
+- Left: the code that will be sent (at most 24 characters), the backspace key, and the keypad 0-9,
+  A-D, * and #. The keys add to the code.
+- **Codes (tap = use, hold = store the code above)**: the DTMF code of the memory channel in use
+  (when it has one) and **Code 1** to **Code 3**. A tap puts that code in the field; holding a
+  code key stores the code shown in it ("DTMF code stored").
+- **Speed**: 50, 100 or 200 ms per tone (remembered).
+- **1750 Hz (hold)**: transmits the repeater opening tone as long as you hold it (at most 10 s).
+- **SEND**: transmits the code. The chip shows **DTMF TX** (red) meanwhile.
+
+All the TX rules (enabled, timeout, power, transmit bands) apply; a message says why nothing was
+sent. DTMF is not received.
 
 ## Backups
 
@@ -684,6 +803,21 @@ A FAT32 stick holds at most 4 GB per file: use exFAT or NTFS for large backups.
   now (settings, memory channels, band plan, logbook, ...) is replaced. The current state is kept: it is the first
   entry of the list next time, **The state before the last restore**, to go back.
 
+### Export / import (CSV)
+
+Under the backup, **Export / import (CSV)** writes or reads the **Memory channels** or the **Band plan** as one CSV
+file, to edit in a spreadsheet or to take to another radio.
+
+- **Export...**: on the Raspberry Pi to the USB stick (`pluto-memories-&lt;date>-&lt;time>.csv` or
+  `pluto-bandplan-&lt;date>-&lt;time>.csv`), on a PC to a folder you choose. The line under the buttons says where it went.
+- **Import...**: on the Raspberry Pi you choose a CSV file on the USB stick, on a PC any file. The whole file is
+  checked first and the result is shown under the buttons: how many lines are correct, and each error or warning with
+  its line and column. **Nothing changes before you choose.** Memory channels (only the correct lines are taken over):
+  **Add (same group and number are replaced)**, **Replace all groups**, or **As new group "&lt;file name>"** (at most 100
+  groups); the old list is kept as `memories.csv.before-import` in the settings folder. Band plan: a file with any error
+  is refused; a correct one is taken over with **Replace the band plan** (the old one: `bandplan.txt.before-import`), or
+  **Cancel**.
+
 ### On the screen: Settings tab Backups
 
 ![On the screen: Settings tab Backups](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_set_backups.png)
@@ -697,11 +831,13 @@ A FAT32 stick holds at most 4 GB per file: use exFAT or NTFS for large backups.
 ## IQ recorder
 
 MENU > IQ recorder records the raw IQ signal around the red line, for looking at it again later.
+The line at the top says at which frequency it records.
 
 - **Bandwidth**: from the whole picture (about 1.6 MHz, 8 MB/s) down to 12 kHz. The list shows how much
   disk space a minute takes. The Pi's SD card has little room: choose a narrow bandwidth, or copy
   recordings to a USB stick and delete them.
-- **At most**: the recording stops by itself after this time. It always stops before the disk is full.
+- **At most**: 1 min, 5 min, 15 min, 1 h or **until the disk is full**; the recording stops by itself
+  after this time. It always stops before the disk is full, and a message says why it stopped.
 - **Save to**: where recordings go.
   - **Internal SD card** (Pi): at most 100 MB per recording (12 s of the whole picture, 6.5 min at
     64 kHz), and only one: the next recording replaces it. The orange line says so, and which
@@ -714,10 +850,13 @@ MENU > IQ recorder records the raw IQ signal around the red line, for looking at
 - **Record** starts, **Stop** (red while recording) ends the recording. The window may be closed
   meanwhile: the radio and decoder screens then show a red **REC m:ss** next to RX/TX; a tap on it
   stops the recording too. While recording, the line shows the length, the size, the free space and the
-  samples lost because the disk was too slow (normally 0).
+  samples lost because the disk was too slow (normally 0); otherwise it shows the free space, how long
+  that lasts at this bandwidth, and the folder. **Save to** cannot be changed while recording.
 - Recordings are SigMF files (`.sigmf-data` with 16-bit IQ, `.sigmf-meta` with frequency, sample rate,
   time, device and gain), in the folder `iq` next to the settings. GNU Radio, inspectrum, SDR++ and
   Universal Radio Hacker read them too.
+- The list under it shows the recordings of the chosen place (at most 30, newest first): name, size,
+  length, frequency and sample rate, "(cannot be read)" for a damaged one, or "No recordings yet.".
 - **Play**: the recording becomes the receiver, played in real time in a loop. The radio view,
   the decoders and the measuring instruments that receive (spectrum analyser, signal analyser,
   power meter) then work on it. You can tune within the recorded band. Transmitting is not possible.

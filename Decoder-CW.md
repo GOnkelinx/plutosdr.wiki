@@ -18,7 +18,9 @@ as they come in.
   keypad to type one.
 - **Status line**: the measured speed and tone, for example "18 WPM  702 Hz".
 - **View**: the audio spectrum 0-4 kHz and the decoded text. **TEXT** becomes **CW KEYER**
-  in CW mode: see [CW keyer](Transmit-apps#cw-keyer) to send.
+  in CW mode: see [CW keyer](Transmit-apps#cw-keyer) to send. The side panel has a page **Keyer** with
+  the keyer's keys (memories, paddles, beacon) next to the page **Decoder** with the text, and a page
+  **Settings** with the keyer settings.
 
 ## Settings
 

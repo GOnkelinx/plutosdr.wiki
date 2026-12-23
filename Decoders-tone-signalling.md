@@ -60,7 +60,8 @@ Receive only.
 ## HF selcall (CCIR 493-4)
 
 Selective calling of HF land-mobile networks (Codan, Barrett, the UN 6-digit standard): 100 Bd FSK on
-1700 / 1870 Hz in USB. Tune the dial frequency of the channel in USB; the decoder accepts about +-30 Hz.
+1700 / 1870 Hz in USB (set when the decoder is chosen; no preset list, type the channel with
+**Custom frequency...**). Tune the dial frequency of the channel in USB; the decoder accepts about +-30 Hz.
 Each call shows the called and the calling address (4 or 6 digits) and the type: selcall, beacon request,
 telcall (with the telephone number), pagecall (with its text), GPS position (decimal degrees), GPS or
 status request, hang up, emergency. Damaged symbols are taken from the repeat that every call carries.
@@ -70,7 +71,7 @@ The table lists every caller with its last call.
 
 Kenwood FleetSync data bursts on FM channels (business radio): the PTT ID of a radio that keys up,
 status numbers, emergency, short text messages. FleetSync I and II, 1200 and 2400 bit/s, are recognised
-by themselves. A radio is shown as fleet-unit (e.g. 107-1772); the table keeps every radio with its last
+by themselves. Mode NFM is set; put the red line on the channel (no preset list). A radio is shown as fleet-unit (e.g. 107-1772); the table keeps every radio with its last
 message. Command and sub-command bytes are shown raw because their full meaning is not published.
 
 ## UV-K5 messenger
@@ -83,10 +84,18 @@ the older joaquimorg messenger are not decoded.
 ## R09 tram / bus telegrams
 
 R09.1x telegrams (VDV 420) that trams and buses send at reporting points to request priority at traffic
-lights (e.g. Dresden 170.81 MHz, Berlin 170.45 MHz). Each telegram shows the line, the course (run
+lights. **PRESET** lists 170.81 (Dresden), 170.45 (Berlin), 153.87, 150.91 and 150.81 MHz; mode NFM is
+set. Each telegram shows the line, the course (run
 number), the destination / route, the reporting point with its kind (advance notice, check-in, check-out,
 door closed), priority and delay. 2400 and 1200 bit/s are tried side by side. The table keeps every
 line / course with its last reporting point. Reporting point numbers are defined by each operator.
+
+## Settings
+
+The tone signalling decoders have no settings: tone sets, bit rates and tuning errors are found in the
+signal itself. All are receive only.
+
+- [Back to the overview](Digital-modes)
 
 ---
 [Contents](Home) | [Troubleshooting](Troubleshooting)

@@ -1,3 +1,14 @@
+## 0.1.21
+
+*2026-12-23*
+
+- QO-100 dish finder: in QO-100 DATV, receive side panel Settings > Channel > Dish finder... Azimuth, elevation, LNB skew and distance from your position, a beacon meter with tone to peak the dish, and the LNB rotation.
+- Help and online manual completed: every screen, option and sub-screen described; all pages in the contents; new pictures with numbers (dish finder, Wi-Fi scanner, antenna analyser, EMI receiver, test pictures, SDR firmware).
+- Back keys: the firmware windows and the DAB+ screen now have "Back".
+- ADS-B, AIS, DRM and the other IQ decoders no longer refuse PTT as if they were LoRa; LoRa-APRS no longer opens the Meshtastic settings.
+- The ? of FST4W, ATIS, 406 MHz beacons, Horus and the QO-100 beacons opens their own help section.
+- Demo source: the made-up antenna for the antenna analyser now has a correct resonance curve.
+
 ## 0.1.20
 
 *2026-12-23*

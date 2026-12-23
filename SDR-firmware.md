@@ -43,7 +43,7 @@ On the left the choices, on the right what each one means:
   Analog Devices. The title shows the maker and version too (also in Settings > About).
 - On the right, under **What changes**: a short summary. The key **Release notes of the maker...** beside it
   opens the maker's own release notes from GitHub over the whole screen in large letters, untranslated, as on
-  the release page (**&lt; Back** closes them).
+  the release page (**Back** closes them).
 - **All versions (also older ones)**: tick it to list the older releases of Analog Devices and F5OEO
   as well (read from GitHub, the last 30 of each, newest first). Only to go back to a version that
   worked when a newer one misbehaves. Untick it to see the newest versions only.
@@ -52,12 +52,28 @@ The download is checked with the SHA-256 that GitHub publishes for the file (whe
 file must be a firmware file of the Pluto. Before the update the program keeps a copy of the firmware
 that is on the Pluto now (only Analog Devices' versions can be fetched again) for the recovery.
 
-**Recovery...** opens the recovery window (below). **Pluto settings...** opens the window below.
+**Install...** asks the question below and then writes the firmware you chose. **Recovery...** opens the
+recovery window (below). **Pluto settings...** opens the window below.
 
 **Keep the Pluto's settings** (unticked every time the window opens: an update normally brings back the
 maker's own settings; tick it only to keep yours): before the update the program reads the settings
 inside the Pluto (its U-Boot environment) and afterwards puts the ticked groups back where they
 changed; the Pluto then restarts once more. After a recovery over DFU it uses the copy read last.
+
+### On the screen: Firmware of the ADALM-Pluto (example)
+
+![On the screen: Firmware of the ADALM-Pluto (example)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_fw_pluto.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Back | Back to the Update tab. |
+| **2** | Versions | Tick All versions for older ones too. The installed one is marked; a file from a USB stick is possible too. |
+| **3** | Details | Source, frequency range, file, how it is written and what is kept. |
+| **4** | What changes | The maker's release notes. |
+| **5** | Keep the Pluto's settings | Keep the settings inside the Pluto (crystal correction, mode, address). |
+| **6** | Install... | Asks first, then writes the firmware. |
+| **7** | Pluto settings... | The settings inside the Pluto (U-Boot environment). |
+| **8** | Recovery... | When the Pluto does not come back. |
 
 ## Settings inside the Pluto
 
@@ -131,6 +147,17 @@ frequency range it reports.
 
 On the Raspberry Pi this needs the package dfu-util (`sudo apt-get install dfu-util`); on Windows
 dfu-util.exe on the PATH. Still nothing? Export the service log (Settings > Service) and ask for help.
+**Help page** opens this page; **Close** closes the recovery window.
+
+### On the screen: The Pluto did not come back after an update
+
+![On the screen: The Pluto did not come back after an update](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_fw_recovery.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | 1 Unplug | Unplug, plug in again and search. |
+| **2** | 2 Previous firmware | Write the version that was installed before. |
+| **3** | 3 Recovery mode (DFU) | The last resort: the boot loader always stays intact. |
 
 ## HackRF One
 

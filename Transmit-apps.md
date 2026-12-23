@@ -4,19 +4,24 @@ must be enabled in Settings > Transmit, the power is the **TX POWER** tile (reme
 
 ## CW keyer
 
-In CW mode the soft key **CW KEYER** (instead of SPECTRUM, or TEXT in the decoder view)
-opens the keyer:
+In CW mode the keyer is the page **Keyer** of the [side panel](Transceiver#side-panel). The soft key
+**CW KEYER** (instead of SPECTRUM, or TEXT in the decoder view) opens and closes that page; under
+its name it says "memories", or "sending" while a memory goes out. The keyer of the radio view
+starts with the panel closed.
 
-- **M1** to **M8**: the eight memories with the start of their text (grey = empty). **Tap** =
-  send the memory once; **long press** = repeat it as a beacon, with the pause set in the
-  options between the repeats.
+- **M1** to **M8**: the eight memories with the start of their text (two per row in the panel).
+  An empty memory is grey and cannot be tapped. **Tap** = send the memory once; **long press** =
+  repeat it as a beacon, with the pause set in the options between the repeats (a message says
+  "CW beacon: memory 3 is repeated (Stop = end)"). A memory that cannot be sent gives a message
+  with the reason ("Nothing to send", transmitting off ...).
 - **Stop**: stops a memory or beacon that is being sent.
 - The key: with a straight key one large **KEY** button (pressed = key down); with iambic
   keying two paddles, **DIT** and **DAH**. Hold them like real paddles.
 - The status line shows "Sending: ..." with the text still to go, "Beacon: ...", "Beacon
-  waits." between two repeats, "Key down" or "Ready".
+  waits." between two repeats, "Key down" or "Ready". Under it a short reminder: transmit must be
+  enabled, the power is **TX POWER**.
 
-Closing the keyer releases the paddles. A controller button can also be a dit or dah
+Leaving CW mode releases the paddles. A controller button can also be a dit or dah
 paddle (Settings > Controls). The keyer only works in CW mode.
 
 ### On the screen: CW KEYER
@@ -31,9 +36,11 @@ paddle (Settings > Controls). The keyer only works in CW mode.
 
 ## FT8 and FT4
 
-With the FT8 or FT4 decoder the text area becomes a list of decoded messages: UTC time,
-SNR in dB, time offset in s, audio frequency in Hz and the message. Green = a CQ call, red
-= a message to you, grey = your own transmissions.
+With the FT8 or FT4 decoder the text area on the page **Decoder** of the side panel becomes a list
+of decoded messages (the audio scope is hidden to make room; the waterfall shows the signals): UTC
+time (hhmmss), SNR in dB, time offset in s, audio frequency in Hz and the message. Green = a CQ
+call, red = a message to you, grey text = your own transmissions. The list keeps the last 100
+messages and scrolls to the newest.
 
 - **Tap a station** in the list to answer it; the program then goes through the QSO (report,
   RR73, 73) when automatic answering is on.
@@ -41,19 +48,31 @@ SNR in dB, time offset in s, audio frequency in Hz and the message. Green = a CQ
 - **TX off** / **TX on**: transmitting for FT8/FT4 on or off (red = on), like "Enable Tx"
   in WSJT-X. Off also stops a transmission; the messages are still prepared but not sent.
 - **Stop**: stops the transmission at once and clears the queued message.
-- The line above the list shows the next transmission (even or odd period, repeats left),
-  the progress while sending, or the station you are working.
+- The line above the list shows:
+  - "TX 40%: ..." with the message, while sending;
+  - "Next TX (even, 3x left): ..." with the next message, the period (even or odd) and the repeats
+    left, followed by "- TX is off" when **TX off** is chosen;
+  - "QSO with CALL GRID" while you work a station;
+  - otherwise "Tap a station to answer, or CQ (TX on 1325 Hz)".
 
-A completed QSO is written to **log.adi** (ADIF) in the settings folder, with your callsign
-and locator from Settings > Station.
+A completed QSO is written to **log.adi** (ADIF) in the settings folder and to the logbook in the
+settings database, with your callsign and locator from Settings > Station. A message says "QSO
+logged: CALL"; "Log not written: ..." when the file could not be written.
+Changing to another decoder stops FT8/FT4 transmitting.
 
 ## WSPR beacon
 
-With the WSPR decoder a **Beacon on** / **Beacon off** button appears above the text. The
-beacon sends your callsign, locator (4 characters) and the reported power in the periods
-chosen in the options; the line under the button shows how often it sends, how many times
-it has sent and why a period was skipped. Before it starts, choose how often it transmits
-(side panel, page **Settings**) and fill in callsign and locator (Settings > Station).
+With the WSPR decoder a **Beacon on** / **Beacon off** button appears above the text (red while
+the beacon is on). The beacon sends your callsign, locator (4 characters) and the reported power in
+the periods chosen in the options. The line under the button shows:
+
+- with the beacon off: "Beacon off. Transmit: ..." with how often it would transmit;
+- while sending: "TX 40%: ... on 1500 Hz";
+- otherwise "Beacon on: 1 in 5 periods, sent 3 times", and why a period was skipped.
+
+Before it starts, choose how often it transmits (side panel, page **Settings**; with **Receive
+only** the button only says so) and fill in callsign and locator (Settings > Station; without them
+the button says so too). Changing to another decoder stops the beacon.
 
 ## Options (side panel, page Settings)
 

@@ -1,12 +1,14 @@
-The MeshCore settings are in their own window: start the MeshCore decoder (DECODER - LoRa -
+The MeshCore settings are in their own window: start the MeshCore decoder (MODE - LoRa -
 MeshCore) and tap **Settings...** in the side tab **Settings** of the decoder view. The window shows only the MeshCore
 settings; **Close** saves them and restarts the decoder with them. Besides receiving, the
 program can send a text message to a group channel (part "Sending a group message" below); it
 sends nothing else (no adverts, no repeating).
 
-The frequency of a LoRa decoder is a fixed channel: the tuning knob, the mouse wheel and taps
-in the spectrum / waterfall do not move it. It changes only with **PRESET** (choose or
-Custom frequency...) or with the frequency in this settings window.
+The MeshCore frequency is the channel: it changes with **PRESET** (a preset or **Custom
+frequency...**) or with the frequency in this settings window, it is remembered and the red line
+goes there when MeshCore is chosen. The tuning knob, the mouse wheel and taps in the spectrum /
+waterfall still move the red line, but the decoder only listens around it: go back to the channel
+with **PRESET** to decode.
 
 Belgian references (type them in a browser):
 
@@ -27,6 +29,32 @@ Belgian references (type them in a browser):
 | **4** | Status | Frequency, region and how much transmit time is left this hour. |
 | **5** | Messages | The received text. |
 | **6** | TRANSMIT message | Write and send a group message. |
+
+## Receiving
+
+The decoder needs the same frequency, bandwidth and spreading factor as the network (part
+[Radio](MeshCore#radio)); the coding rate is read from every packet. It works on the radio
+signal itself (IQ, as wide as the LoRa bandwidth): the audio spectrum is hidden and the speaker stays
+silent. One line per packet, with the UTC time at the start and at the end the hops (", 2 hops", with
+the path hash size when it is larger than 1 byte), the region scope (see [Region scopes](MeshCore#region-scopes))
+and "[SNR x dB, +y kHz]":
+
+- **advert**: a node announces itself: name, role (chat, repeater, room server, sensor) and the first
+  8 hex digits of its public key, with its position when it sends one.
+- **[channel] text**: a group message on a channel you have (Public, a ticked known channel or an own
+  channel), with the sender's name as part of the text ("ON4XYZ: hello"); "group data" for data on a
+  channel.
+- **group message, unknown channel 0x..**: a group message of a channel you do not have (the number is
+  the first byte of the channel's key hash).
+- Other packets with their kind and size: private message, request, response, path, ack, trace,
+  anonymous request ...; for a private message, request, response and path also the first byte of the
+  receiver > sender keys ("3a > c1"). Private messages cannot be read (they are encrypted per pair of nodes).
+- "LoRa N bytes, CRC error": a damaged packet (counted in the status line).
+
+The **node table** above the text lists every node that sent an advert or a packet: **Node** (the key
+digits), **Name**, **Heard** (last time), **SNR** and **Position / info** (role, position). The status
+line counts packets, nodes, CRC errors, packets hidden by the scope filter and the SNR of the last
+packet.
 
 ## Settings window
 
@@ -83,10 +111,11 @@ page MeshCore/Kanalen). Tick the ones you want; each has its purpose next to it:
   matter: every LoRa packet carries it in its header.
 - **Frequency (MHz)**: type it in the field, or tap **Keypad** and enter the number with its
   unit (MHz, kHz ...). With the keypad the red line moves there at once when the MeshCore
-  decoder is running. The frequency is also the first choice under the FREQ. key.
+  decoder is running. The frequency is also the first choice under the **PRESET** key.
 - **Bandwidth**, **Spreading factor**: the receiver's LoRa settings (62.5, 125, 250, 500 kHz;
   SF 7 to 12). They must match the network.
-- **Coding rate**: stored with the preset (4/5 to 4/8); the receiver reads it from each packet.
+- **Coding rate (receiving: from each packet)**: stored with the preset (4/5 to 4/8) and used for
+  sending; the receiver reads it from each packet.
 - **Path hash size**: 1, 2 or 3 bytes per repeater in a packet's path (2 bytes = max 32 hops).
   The Belgian advice is 2 bytes, but only once the repeaters around you use it (firmware
   1.16 or later): older repeaters drop packets with larger hashes. A sent message uses this
@@ -117,8 +146,9 @@ mention.
   be-wna (Namen).
 - Repeaters match the exact name only: a repeater that allows be-vbr does not forward be-vov.
   The parents only order the list and serve the "sub-regions" filter below.
-- **Default region scope**: your home region, normally **be** (as the companion's Default
-  Region Scope). Used by the filter.
+- **Default region scope**: your home region, chosen from the names in the list, normally **be**
+  (as the companion's Default Region Scope); **\* (none)** = no scope. Used by the filter and by a
+  sent message.
 - **Show packets**:
   - **All**: every packet.
   - **Default scope and its sub-regions**: only packets scoped to the default scope or a

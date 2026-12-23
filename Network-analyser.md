@@ -96,6 +96,9 @@ into the new session with it, then the calibration is valid. **Clear calibration
   difference M2-M1.
 - The menu keys at the right: **Sweep**, **Measure**, **Format**, **Cal.**, **Marker**,
   and **Start / Stop**. Below them the six keys of the chosen menu.
+- Before the first sweep the graph says **Press Start**; during the first sweep
+  **measuring...**. A wider vector span than 1.6 MHz gives **Vector: span max 1.6 MHz (scalar for
+  wider sweeps)** in the title bar.
 
 ### On the screen: Network analyser
 
@@ -129,8 +132,10 @@ Frequencies are limited to 1 MHz - 6 GHz and to the range of the device.
 
 ## Measurement menu
 
-- **S21 (transmission) / S11 (reflection)**: what is measured (default S21). Each has its own
-  calibration.
+- **S21 (through) / S11 (reflection)**: what is measured (default S21); tap to switch. Each has
+  its own calibration.
+- Tap **Vector / Scalar**, **IF bandwidth** and **Averaging** to go to the next value; **Level
+  (TX)** and **RX gain** open the keypad.
 - **Vector (phase) / Scalar (amplitude)**: the sweep kind (default scalar).
 - **Level (TX)**: transmit gain in dB within the range of the device. Remembered
   (first time: the minimum).
@@ -147,7 +152,9 @@ Frequencies are limited to 1 MHz - 6 GHz and to the range of the device.
 - **SWR**: S11 only.
 - **Smith**: Smith chart, vector S11 only.
 
-Formats that are not available in the current measurement are grey.
+Formats that are not available in the current measurement are grey; tapping one says why
+(**Only in vector mode** / **Only with S11**). The format is remembered, like the sweep, the
+measurement settings and the markers.
 
 ## Cal. menu
 

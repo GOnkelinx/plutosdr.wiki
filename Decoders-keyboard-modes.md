@@ -161,9 +161,10 @@ Only in the settings database (pluto_radio.db in the settings folder, table deco
 - **digi_center**: the audio centre of the PSK and RTTY decoders in Hz, 400-2600, default
   1000.
 - **rtty_usos**: 0 turns unshift-on-space off, default on.
+- **fsq_freq**: the audio centre FSQ listens around, in Hz, 300-2700, default 1500.
 
-Olivia, Contestia, MFSK, DominoEX, THOR, MT63 and Hellschreiber have no settings. A change takes effect when the
-settings dialog closes (the decoder is started again).
+Olivia, Contestia, MFSK, DominoEX, THOR, MT63 and Hellschreiber have no settings. A change on the
+**Settings** page takes effect at once (the decoder is started again).
 
 ## Limits
 

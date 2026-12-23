@@ -39,6 +39,10 @@ generator, **Function (audio)** this one. The choice is remembered.
 - Tuning knob: changes the frequency of the selected channel (in steps of about 1 % of the
   value).
 - Values are typed on the keypad; frequencies are limited to the highest frequency.
+- Without a sound card output the top line says **No audio output (MENU - Audio)**; **OUTPUT**
+  then reminds you to choose one.
+- The whole setup of both channels (except the output switches), the unit, the rate and the
+  counter settings are remembered.
 
 ### On the screen: Function generator
 
@@ -71,7 +75,10 @@ generator, **Function (audio)** this one. The choice is remembered.
   and trailing edge 10-90 %, 0 = fastest), **BW** (noise: **Full band** or **Band-limited**
   with a bandwidth), **Harmonics...**, **Arb:** (choose a built-in waveform or a CSV file),
   **Tones...**.
-- **Mode**: **Continuous**, **Modulation**, **Sweep** or **Burst**.
+- **Mode**: **Continuous**, **Modulation**, **Sweep** or **Burst**. Not every waveform works in
+  every mode (for example noise or DC cannot be swept): the mode then stays and the title bar
+  says **This waveform cannot be used in that mode**.
+- Choosing **DC** or an offset shows a note that most sound cards are AC coupled.
 - **Utility...** and **Counter**.
 
 ## Harmonics, arbitrary waveforms, two tones
@@ -122,10 +129,26 @@ generator, **Function (audio)** this one. The choice is remembered.
 - **Unit**: Vpp, Vrms, dBV, dBm (600 ohm), dBFS.
 - **Calibrate...**: with a sine on the selected channel, measure the output with a scope or
   meter and type the measured Vpp (0 = forget the calibration). Stored per sound card.
-- **Copy CH1 > CH2** (or the other way), **Coupling...** (frequency, amplitude and phase of
-  CH2 follow CH1 with an offset or a ratio), **Track** (CH2 is a copy of CH1), **Align phase**.
-- **More...**: **Rate** (auto, 44.1, 48, 96 or 192 kHz), **Presets...** (**Save** / **Recall**
-  1-4), **Default setup**, **Input cal** (input Vpp at full scale for the counter).
+- **Copy CH1 > CH2** (or **Copy CH2 > CH1** with CH2 selected): copies the whole channel; the
+  output switch of the target stays as it was.
+- **Coupling...**: CH2 follows changes of CH1:
+  - **Freq cpl** on/off, **F mode: offset** (CH2 = CH1 + **F dev** in Hz) or **F mode: ratio**
+    (CH2 = CH1 x **F ratio**); tap the value key to type it.
+  - **Ampl cpl** on/off, **A mode: offset** (**A dev**, a fraction of full scale) or **A mode:
+    ratio** (**A ratio**).
+  - **Phase cpl** on/off, **P mode: offset** (**P dev** in degrees) or **P mode: ratio**.
+- **Track** on/off: CH2 is an exact copy of CH1; the CH2 panel cannot be selected meanwhile
+  (**Tracking is on: CH2 follows CH1**).
+- **Align phase**: puts both channels back to their start phase at the same moment.
+- **More...**:
+  - **Rate**: auto (the highest the sound card offers), 44.1, 48, 96 or 192 kHz; tap for the
+    next one. The output is opened again at the new rate.
+  - **Presets...**: **Save 1** - **Save 4** store the whole setup of both channels (a lit key
+    holds a setup), **Recall 1** - **Recall 4** load it, always with both outputs off (**This
+    preset is empty** when nothing was saved there).
+  - **Default setup**: back to the factory setup, outputs off.
+  - **Input cal**: input Vpp at full scale for the counter, stored per sound card (needs an
+    open audio input: MENU - Transmit - Microphone).
 
 ## Counter
 

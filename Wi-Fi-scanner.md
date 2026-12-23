@@ -3,6 +3,21 @@ useful to pick a quiet channel for your own access point. The list comes from th
 adapter (on the Raspberry Pi its built-in Wi-Fi); optionally the SDR sweeps the band as well and shows
 everything that transmits there, also what is not Wi-Fi. It only receives.
 
+## On the screen: Wi-Fi scanner (channel view; this PC has no Wi-Fi adapter)
+
+![On the screen: Wi-Fi scanner (channel view; this PC has no Wi-Fi adapter)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_instr_wifi.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Status line | How many networks per band, the least used channel, or why nothing is scanned. |
+| **2** | Channels | Every network as a hill over its channels, height = signal. The coloured zones say good / fair / weak; Busy below = how full each channel is. Tap a network for its details. |
+| **3** | Networks | The list: name, channel, band and width, signal, security. |
+| **4** | 2.4 / 5 / 6 GHz | The channel view of one band. |
+| **5** | History | The signal of every network over the last minutes. |
+| **6** | Scan now | Scan once more straight away. |
+| **7** | Auto scan | On: scans again by itself every few seconds. |
+| **8** | SDR spectrum | On: the radio's own spectrum of the band under the channels (radios that reach 2.4 / 5 GHz). |
+
 ## Views
 
 - **Networks**: a table with every access point: network name (**SSID**; `(hidden)` when it does not
@@ -34,15 +49,21 @@ everything that transmits there, also what is not Wi-Fi. It only receives.
 
 ## Keys
 
+- **Networks**, **2.4 GHz**, **5 GHz**, **6 GHz**, **History**: the views above (the lit key is
+  the view shown). A band chart without networks says **No networks in this band**.
 - **Scan now**: asks the adapter for a new scan (takes a few seconds).
-- **Auto scan**: a new scan every 10 seconds (on by default).
+- **Auto scan**: a new scan every 10 seconds (on by default). While a scan runs the info line
+  says **scanning...**.
+- **Sort** (Networks view): by **signal** (strongest first) or by **channel**.
 - **SDR spectrum** (band charts): the radio sweeps the whole band and draws behind the networks the
   average level as a green area and the highest level seen (max hold) as a light green line above it:
   short bursts show in the line, steady signals in the area. That also shows Bluetooth, video senders, wireless cameras and
   microwave ovens (2.4 GHz). The 2.4 GHz band needs a radio up to 2.5 GHz, 5 and 6 GHz one up to 6 GHz
   (ADALM-Pluto, HackRF; not an RTL-SDR); the level is as calibrated as the spectrum analyser
-  (**sa_ref_offset**). While the sweep runs, the transceiver does not receive.
-- **Clear hold**: starts the max hold of the sweep again.
+  (its **Level offset**). While the sweep runs, the transceiver does not receive. A radio that
+  does not reach the band shows **This radio does not reach this band**.
+- The view, auto scan and sort are remembered; the SDR spectrum starts off every time.
+- **Clear hold** (only with SDR spectrum on): starts the max hold of the sweep again.
 
 ## Notes
 

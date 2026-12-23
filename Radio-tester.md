@@ -6,7 +6,14 @@ a limit turn green (pass) or red (fail).
 Modes (buttons at the top): **TX test**, **RX test**, **Duplex**, **AF**. The **RF OFF / RF
 ON** key switches the test signal (RX test and Duplex only). RF is off when the screen opens
 and after every mode change; the generator level is the one of the last time; transmitting must be
-enabled in the settings; the TX timeout (default 180 s) applies.
+enabled in the settings; the TX timeout (default 180 s) applies. In the TX test and AF modes the
+RF key only says **RF generator only in RX test and Duplex**.
+
+The info line under the mode keys shows what is set (the frequency the radio transmits on, the
+generator frequency and modulation, or the AF generator) and at the right the TX time used,
+**RF off**, **transmitting is disabled** or **device cannot transmit**, **input OK** / **no sound
+input** for the sound card and **OVERLOAD** for the receiver. The readings are tiles (see
+[readings](#readings)); the chart under them shows the audio. All settings are remembered.
 
 - [Connections overview](Connections)
 
@@ -67,6 +74,11 @@ enabled in the settings; the TX timeout (default 180 s) applies.
   antenna port through a power attenuator to a resistive splitter; the splitter to the Pluto
   RX and, through an attenuator, from the Pluto TX. **Duplex offset** = radio TX - radio RX
   (default +600 kHz).
+- **Duplex offset** key: +600 kHz, -600 kHz, +7.6 MHz, -7.6 MHz, 0, or **Enter** (type it; use
+  the - key for a negative offset). The analysis frequency follows the generator: TX = RX +
+  offset.
+- Keys: **DUT RX freq.** (the generator; the knob moves it), **Duplex offset**, **Gen. level**,
+  **Modulation**, **12 dB SINAD search**, **Measure S/N**, **System**, **Receiver**, **Limits**.
 - Not possible on a half-duplex device (HackRF).
 
 ## AF: sound card only
@@ -77,6 +89,29 @@ enabled in the settings; the TX timeout (default 180 s) applies.
 
 - The AF generator on the sound card output, the AF analyser on the input: level, frequency,
   SINAD, THD, S/N of an amplifier, filter or audio stage. Start at a low level.
+- Keys: **AF generator**, **Measure S/N**, **Input filter**, **Display**, **Limits**. The knob
+  changes the AF generator frequency in steps of 10 Hz.
+
+## Readings
+
+- **TX test**: **TX power** (dBm, with W or µV), **Frequency error** (Hz and ppm), **Deviation
+  pk** (FM: also 1/2 peak-peak and RMS) or **AM depth pk**, **AF counter (DUT)** (modulation
+  frequency, with the measured carrier frequency), **SINAD (DUT TX)** (with THD+N), **THD (DUT
+  TX)**, **Hum & noise**, **Occupied BW 99 %** (with RX gain and ADC level), **CTCSS / DCS** (the
+  tone found, the nearest standard tone or **no std. tone**, its deviation; a DCS code with N or
+  I (inverted); FM only), **AF generator**, **System** and **Demodulation** with the AF filters.
+- **RX test**: **Generator level** (dBm and µV, RF on/off), **Generator freq. (MHz)** (with the
+  TX gain), **Test modulation**, **Sensitivity 12 dB** (the result of the search, or its progress),
+  **SINAD (DUT RX)**, **Distortion THD+N**, **THD (AF input)**, **S/N** (**modulation on/off**),
+  **AF level** and **AF frequency** of the sound card input.
+- **Duplex**: the generator and receiver tiles of the RX test together with the transmitter
+  tiles of the TX test.
+- **AF**: **AF generator**, **AF level**, **AF frequency**, **SINAD**, **THD**, **Distortion
+  THD+N**, **S/N** and the input filter.
+- **Hum & noise**: the RMS modulation now (measure it with no audio into the radio), relative to
+  60 % of the system deviation, or relative to a stored reference: **Receiver - Hum&noise ref**
+  stores the RMS modulation of that moment (for example with the test tone on) as the reference
+  (**stored**); tap again to go back to 60 % sys.dev.
 
 ## Submenus
 

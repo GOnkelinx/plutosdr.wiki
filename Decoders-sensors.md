@@ -3,8 +3,9 @@ Part of the [digital modes overview](Digital-modes). List group **Sensors**.
 ## ISM sensors
 
 Wireless weather sensors, thermometers and remote controls on the licence-free ISM bands, decoded the
-way rtl_433 does: choose **ISM sensors** and pick 433.92 MHz, 868.3 MHz, 915 MHz or 315 MHz from the list of
-frequencies. The decoder looks at 360 kHz around the red line at once, so sensors that are 50-100 kHz
+way rtl_433 does: choose **ISM sensors (rtl_433-like)** and pick a frequency with **PRESET**: 433.92 MHz,
+868.3 MHz, 915 MHz, 315 MHz, 345 MHz (Honeywell 5800 / 2GIG alarm sensors, America) or 868.95 MHz (Visonic
+PowerCode). Mode AM is set, but the decoder reads the IQ signal itself: filter and squelch do not matter. The decoder looks at 360 kHz around the red line at once, so sensors that are 50-100 kHz
 off (cheap crystals) are still found.
 
 Known devices:

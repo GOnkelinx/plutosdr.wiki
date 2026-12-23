@@ -50,7 +50,8 @@ itself after 90 s (also after a restart of the program); **Undo** restores it at
   servers configured.
 - **Time from the internet (NTP)**: on/off.
 - **NTP servers (max. 4)**: names or IP addresses separated by spaces or commas; empty = system default.
-  The example buttons fill in be.pool.ntp.org, pool.ntp.org or the default. **Apply** sets it.
+  **Examples**: the buttons **be.pool.ntp.org**, **pool.ntp.org** and **Default** (empty = the system's
+  own servers) fill in the field. **Apply** sets it; the line below says **Done.** or what failed.
 - A server in the local network works too. The time zone is set in tab Station. The frequency
   calibration (Station) measures against this clock: wait until it is synchronised.
 

@@ -59,13 +59,16 @@ Open it on the **Sig.anal.** screen with the first key, **Mode**: **Analog** swi
 - **Format**: the families **PSK** (BPSK, QPSK, OQPSK, 8PSK, DBPSK, DQPSK, pi/4-DQPSK, D8PSK,
   pi/8-D8PSK), **QAM** (16 to 256QAM), **FSK** (2, 4, 8, 16FSK), **MSK / GMSK**, **ASK** (2ASK,
   4ASK), and **Standards**: GSM, TETRA, PHS, NADC, PDC, DMR / dPMR, P25 C4FM, M17, D-STAR
-  (sets format, symbol rate, filters and deviation). Default QPSK.
+  (sets format, symbol rate, filters and deviation). Default QPSK. A family key opens the
+  formats of that family; choosing one from another family also sets the usual filters of that
+  format and the first view of its family.
 - **Symbol rate**: 100 Bd - 512 kBd (default 10 kBd).
-- **Filters**: **Meas. filter** and **Ref. filter** (Off, RRC, RC, Gaussian, Half sine),
+- **Filters** (the key shows measurement filter / reference filter and alpha):
+  **Meas. filter** and **Ref. filter** (tap for the next one: Off, RRC, RC, Gaussian, Half sine),
   **Alpha / BT** (0.05 - 1), **Nominal deviation** (FSK; 0 = auto), **Equalizer** on/off
   (linear formats), **Defaults** (the usual filters of the format).
 - **Length**: measurement length 16 - 4096 symbols (default 128).
-- **View**: PSK/QAM: constellation, I/Q vector, I eye, Q eye, I/Q vs time, EVM vs time,
+- **View** (only the views of the current family are offered): PSK/QAM: constellation, I/Q vector, I eye, Q eye, I/Q vs time, EVM vs time,
   magnitude error, phase error, spectrum, symbol table. FSK: frequency vs time, frequency eye,
   FSK error, I/Q vector, spectrum, symbol table. MSK: constellation, vector, I eye, frequency,
   frequency eye, EVM, phase error, FSK error, spectrum, symbols. ASK: amplitude vs time,
@@ -74,8 +77,10 @@ Open it on the **Sig.anal.** screen with the first key, **Mode**: **Analog** swi
   attenuation, added), **Calibration** (shared with the power meter).
 - **Trigger / avg.**: **Free run** (default) or **RF burst** (a capture starts when the
   channel power rises above **Burst level**, default -60 dBm); **Averaging** over 1 (off) to
-  1000 captures; **Restart**.
-- **Knob step**.
+  1000 captures; **Restart** (throws the current capture and the average away and starts
+  again).
+- **Knob step**: the step of the tuning knob.
+- All settings are remembered.
 
 - [Signal analyser (analogue)](Signal-analyser)
 

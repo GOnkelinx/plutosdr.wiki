@@ -12,7 +12,8 @@ software bill of materials (SBOM): every component from other people that the pr
 ## This computer
 
 Model, operating system, processor, memory (RAM) and how much of it is free, free storage,
-temperature and how long it has been on. The values are refreshed every few seconds.
+temperature and how long it has been on, and the size of the **Screen** in pixels. The values are
+refreshed every few seconds.
 
 ## Connected devices
 

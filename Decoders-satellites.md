@@ -82,6 +82,32 @@ preferably an LNA. Every burst is found and demodulated (DQPSK, 25 ksym/s) and r
 The table lists the satellites and beams heard with the satellite's Iridium time. Never shown: subscriber
 identities (TMSIs, pager addresses), voice and data contents.
 
+## QO-100 beacons
+
+Two decoders read the digital beacons of the geostationary amateur satellite QO-100 (Es'hail-2,
+26 degrees east). Both need the QO-100 receive set-up: an LNB on a dish and the QO-100 transverter
+profile (see [Transverter](Settings-Transverter)); the beacons are in the narrowband transponder
+at 10489.5-10490 MHz. Choosing one sets **USB** and tunes to the beacon (**PRESET**). The decoders
+work on the audio, find the signal themselves within the passband and never transmit.
+
+- **QO-100 PSK beacon (text)** (id QO100-P3): the middle beacon on 10489.750 MHz, AMSAT's 400 bit/s
+  PSK text beacon in the AO-40 format. Dial 10489.7485 MHz, so the signal sits at about 1.5 kHz audio.
+  Every block of 8 lines of 64 characters is shown with a header line "[12:34:56 UTC] P3 block K  CRC
+  ok": the block letter and how it was checked (**CRC ok**; **FEC** = repaired by the AO-40 error
+  correction that follows every frame; **FEC, lines 5-8 unchecked**; **CRC error** = shown as received).
+  Status line: "searching for the beacon", "carrier 1500 Hz, waiting for a frame", then the number of
+  frames, how many had a good CRC and how many were repaired.
+- **QO-100 multimedia beacon (DX spots)** (id QO100-MM): AMSAT-DL's HSmodem beacon on 10489.995 MHz,
+  2400 Bd 8APSK, about 3 kHz wide. Dial 10489.993 MHz with the wide SSB filter (100-4100 Hz), set by the
+  decoder. Of everything the beacon sends, the DX cluster spots ("DX  ...") and the reports of the CW
+  skimmers ("CW  ... de skimmer") are shown, one line each with the UTC time; the same spot is shown only
+  once. Pictures, files, bulletins and the waterfall spectra of the beacon are not shown. Status line:
+  "searching for the beacon", "carrier found, Es/N0 12 dB, waiting for a frame" or "locked, Es/N0 12 dB,
+  n frames".
+
+Both beacons are strong with a 60-80 cm dish; if nothing comes in, check the LNB correction first
+(the beacon must be at its place in the waterfall).
+
 ## Limits
 
 - FUNcube: the whole-orbit data and the high-resolution data in the block are not shown, only the real
@@ -89,8 +115,11 @@ identities (TMSIs, pager addresses), voice and data contents.
 - ORBCOMM: no message contents; uplink and gateway channels are shown only as frequencies.
 - GPS: only L1 C/A (no L2/L5, Galileo, GLONASS or BeiDou); no SBAS corrections, no ionosphere or
   troposphere model (a few metres more error); the almanac is not used.
-- Iridium: only ring alerts are decoded; messaging bursts are only counted; broadcast/time frames, voice,
-  data and the uplink are not decoded. Not yet tried on real recordings.
+- Iridium: ring alerts, broadcast (IBC), time/location (ITL) and pager (IMS) frames are decoded; traffic
+  frames are only counted; voice, data and the uplink are not decoded. Not yet tried on real recordings.
+- QO-100: only the text of the PSK beacon and the DX spots / CW skimmer reports of the multimedia beacon.
+
+- [Back to the overview](Digital-modes)
 
 ---
 [Contents](Home) | [Troubleshooting](Troubleshooting)

@@ -25,11 +25,20 @@ generator on the sound card; the choice is remembered.
 
 ## Controls
 
-- **Frequency** (tap the large value): default 100 MHz. **Step**: 1 Hz ... 100 MHz (default
-  1 kHz) for the tuning knob.
+- **Frequency** (tap the large value): default 100 MHz. A frequency outside the range of the
+  device is limited, with **Frequency out of range** in the title bar. **Step** (tap the key to
+  go to the next step): 1 Hz ... 100 MHz (default 1 kHz) for the tuning knob.
+- The line under the frequency shows where the transmitter's LO is (**LO ... (+200 kHz)**: the
+  signal is made 200 kHz beside the LO, so LO leakage stays outside it), **Sweep to ...** in
+  the SWEEP mode, or **Harm. x2/x3 of ...** above 6 GHz.
 - **Level** (tap): level in dBm (estimated); **-10 / -1 / +1 / +10** dB buttons; **CAL**:
   carrier at maximum gain, -100 to +40 dBm (default +5 dBm, shared with the radio tester).
-- **RF OFF / RF ON**: switches the output (shows the TX time left while on).
+- The line under the level: what the level means for the modulation (**carrier** for AM,
+  **per tone** for 2-TONE, **average** for NOISE, **peak** for PULSE, otherwise **estimated**),
+  the TX gain and its range. The level is remembered per kind of radio.
+- **RF OFF / RF ON**: switches the output (shows the TX time left while on). On a radio that
+  cannot transmit (RTL-SDR) the key says **NO TRANSMITTER** and is grey. When transmitting is
+  not enabled the engine refuses and the title bar says why.
 - Modulation: **CW** (default), **AM** (waveform, modulation frequency 1 Hz - 100 kHz, depth
   0-100 %, default 1 kHz / 50 %), **FM** (deviation up to 100 kHz, default 5 kHz), **PM**
   (phase deviation up to 10 rad), **FSK** (2- or 4-FSK, shift, symbol rate 1 Bd - 100 kBd,
@@ -63,6 +72,29 @@ generator on the sound card; the choice is remembered.
 | **2** | Mod. frequency | The tone that modulates the carrier. |
 | **3** | Deviation | How far the frequency swings. |
 | **4** | Preview | What the modulation looks like. |
+
+## Parameters and preview
+
+Under the modulation keys a short description of the chosen modulation, its parameter fields
+and at the right a preview of the modulation (for example **Envelope, 2 x 1 kHz**: the envelope
+over two periods; FM/PM/FSK/SWEEP show the frequency or phase over time).
+
+- **Waveform** (AM, FM, PM; tap to go to the next one): **Sine**, **Square**, **Triangle**.
+- **Mod. frequency** (default 1 kHz), **Modulation depth** (AM, default 50 %), **Deviation**
+  (FM, default 5 kHz), **Phase deviation** (PM, default 1 rad).
+- FSK: **Levels** (tap: 2-FSK or 4-FSK), **Shift** (2-FSK, distance between the two tones) or
+  **Tone spacing** (4-FSK), default 1 kHz; **Symbol rate** (default 300 Bd); **Data** (tap:
+  **1010...**, **PRBS9** (default, pseudo-random) or **Text**); with Text a field **Text (ASCII
+  8N1)** that opens a keyboard (**FSK text (ASCII, repeated)**, default "CQ CQ TEST").
+- PULSE: **Period** (default 1 ms) and **Pulse width** (default 0.25 ms, with the duty cycle in %).
+- 2-TONE: **Tone spacing** (default 1 kHz), the two tones lie symmetrically around the frequency.
+- SWEEP: **Start** and **Stop** (default 99.5 - 100.5 MHz), **Step** (0 = **linear**, a
+  continuous sweep in **Sweep time**, default 1 s; with a step it jumps in steps and waits **Time
+  per step**, default 50 ms). In SWEEP the large frequency shows the frequency now; tapping it
+  says to set start and stop in the parameters.
+
+All parameters, the modulation, the frequency, the step and **CAL** are remembered; RF never
+is (it is always off when the screen opens).
 
 ## Above 6 GHz: harmonics
 

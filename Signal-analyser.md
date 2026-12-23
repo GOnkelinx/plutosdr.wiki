@@ -23,8 +23,13 @@ modulation analyser; the choice is remembered.
 - First row of tiles: power (dBm and uV), frequency error (Hz and ppm), modulation frequency
   (with SINAD and THD), occupied bandwidth 99 % (with the carrier frequency).
 - Second row: deviation pk+, pk-, 1/2 pk-pk and RMS (FM in kHz, AM in %, PM in rad).
-- Chart: demodulated scope, modulation spectrum or IF spectrum. The tuning knob changes the
-  frequency by the knob step.
+- Info line: frequency, IF bandwidth, demodulator and AF filters (with **de-emph.**); at the
+  right the range (**auto** / **manual** gain), **avg. n/N** while averaging, **OVERLOAD** or
+  **measuring...**.
+- Chart: **Scope (demodulated)** (triggered waveform), **Modulation spectrum** (spectrum of the
+  demodulated audio) or **IF spectrum (channel)**. The tuning knob changes the frequency by the
+  knob step.
+- All settings are remembered.
 
 ### On the screen: Signal analyser
 
@@ -49,15 +54,20 @@ modulation analyser; the choice is remembered.
 - **Mode**: **Analog** (this page) or **Digital** ([digital modulation analyser](Digital-modulation-analyser)).
 - **Frequency**: default the transceiver frequency.
 - **IF bandwidth**: 6.25, 12.5, 25 (default), 50, 100, 200 kHz, or **Enter** (1-200 kHz).
-- **Demodulation**: AM, FM (default), PM.
+- **Demodulation**: AM, FM (default), PM; tap for the next one.
 - **AF filter**: presets 300 Hz - 3 kHz (default) and 50 Hz - 15 kHz; **High-pass** off / 50 /
   300 Hz; **Low-pass** off / 3 / 15 kHz; **De-emphasis** off (default) / 750 / 50 / 75 us.
-- **Display**: scope (default), modulation spectrum, IF spectrum.
-- **Time base**: 12.5 (default), 25, 50, 100 ms per screen.
-- **Level**: **Range auto** (default on), **Gain +10 / -10 dB**, **Attenuator** (external
-  attenuation, added to the reading), **Calibration** (shared with the power meter).
-- **Loudspeaker on/off**: demodulated audio (default off).
-- **Knob step**: default 12.5 kHz.
+  The two presets set high-pass and low-pass together; **High-pass**, **Low-pass** and
+  **De-emphasis** go to the next value on every tap.
+- **View**: scope (default), mod. spectrum, IF spectrum; tap for the next one.
+- **Time base**: 12.5 (default), 25, 50, 100 ms per screen; tap for the next one.
+- **Averaging**: the tile values are averaged over N readings (1 = off, default, up to 1000).
+- **Level** (sub-menu):
+  - **Range auto** (default on), **Gain +10 dB** / **Gain -10 dB** (manual gain).
+  - **Attenuator** (external attenuation, added to the reading), **Calibration** (shared with
+    the power meter).
+  - **Loudspeaker** on/off: the demodulated audio on the sound card (default off).
+  - **Knob step**: default 12.5 kHz.
 
 ---
 [Contents](Home) | [Troubleshooting](Troubleshooting)

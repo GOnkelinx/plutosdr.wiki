@@ -24,8 +24,11 @@ for new firmware of the connected SDRs, both at once.
 
 ## Program (app)
 
-- **Installed version**: the version that runs now. Below it: the result of the last check and when
-  it was done.
+- **Installed version**: the version that runs now. Below it: the result of the last check (**This is
+  the newest version.**, **New version:** with its size, **Not checked yet since the start.**, or what
+  went wrong) and when it was done.
+- **Release notes and install...** (green, only when there is a new version): opens the window of the
+  new version (see [Installing](Settings-Update#installing)).
 - **Release notes**: what is new in the installed version and in the ones before it. This works
   without the internet.
 - **Update server**: the web address of the server. Empty = the standard server, shown in grey:
@@ -61,6 +64,19 @@ an open dialog.
 
 Installing works on the Raspberry Pi, when the program was installed as a package. Elsewhere the
 program only tells that there is a new version.
+
+## When it fails
+
+- "Fill in the address of the update server first.": this computer knows no update server; type its
+  address in **Update server**.
+- "The update server does not answer, or has no update for this system.": check the internet
+  connection (tab [Test](Settings-Test#the-other-lines), line Internet).
+- "The signature is wrong: this update does not come from the maker. Not installed." / "The downloaded
+  file is damaged. Try again." / "The download was interrupted. Try again." / "The update server sent
+  something unreadable.": nothing was installed; try again later.
+- "Not enough free space on the SD card.": remove recordings or other files first.
+- "Installing failed; the present version stays in use.": the program keeps working as before.
+  Export the [service log](Service#service-log) and send it to the maker.
 
 Before every update a copy of your settings is made. If the settings of an earlier version are in
 another place, they are taken over by themselves at the first start.

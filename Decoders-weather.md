@@ -91,7 +91,7 @@ frames a second.
 ## Horus Binary (amateur balloons)
 
 Radio amateurs fly small balloons ("high-altitude balloons") with a Horus Binary transmitter: 4FSK
-at 100 Bd with 270 Hz between the tones, a few mW on 70 cm (often 434.200 MHz). A packet comes every
+at 100 Bd with 270 Hz between the tones, a few mW on 70 cm (**PRESET**: 434.199, 434.639 and 437.599 MHz dial, USB). A packet comes every
 few seconds with the balloon's position, height, speed, temperature and battery voltage.
 
 - **Tuning**: choose **Horus Binary** (mode USB), then tune so the four tones lie in the audio

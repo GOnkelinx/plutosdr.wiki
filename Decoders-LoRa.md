@@ -27,7 +27,8 @@ bandwidth and sync word as the sender (the coding rate is in each frame's header
   signal (IQ) around the red line directly from the SDR stream, as wide as the LoRa
   bandwidth. The audio spectrum is hidden and the speaker / headset stays silent.
 - **No PTT**: controller and headset PTT are refused with a LoRa decoder; a tap on the **TRANSMIT** /
-  **PTT** soft key opens the send window instead (Meshtastic, LoRa (adjustable) and MeshCore).
+  **PTT** soft key opens the send window instead (Meshtastic, LoRa (adjustable) and MeshCore; LoRa-APRS sends nothing:
+  "No PTT with a LoRa decoder").
 - **Tuning**: on the channel centre frequency (**PRESET** lists the default channel of
   each region). The tuning knob, the mouse wheel, the frequency digits and taps in the
   spectrum / waterfall tune as in every other mode; tune back to the channel centre to decode
@@ -161,9 +162,12 @@ page). **Close** saves them and starts the decoder again with them.
   channel. These channels are also offered when sending.
 - **LoRa (adjustable)**: **Spreading factor** SF 7-12 (default 7); **Bandwidth** 62.5, 125
   (default), 250 or 500 kHz; **Sync word (hex)**: default 34 (public, LoRaWAN), 12 = private;
-  **Coding rate**: for sending, default 4/5 (received frames carry their own).
+  **Coding rate (receiving: from each packet)**: for sending, default 4/5 (received frames carry
+  their own).
 - **MeshCore**: channels (known Belgian channels and your own), radio preset and region scopes,
   see [MeshCore](MeshCore#settings-window).
+- **LoRa-APRS** and **LoRa-APRS 1200** have no settings of their own (fixed radio: SF, bandwidth,
+  sync word); only the channel is chosen with **PRESET**.
 
 ## Limits
 

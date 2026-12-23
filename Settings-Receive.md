@@ -40,7 +40,11 @@ CSV in **Settings > Backups**, change it on a PC and import it again. Every line
 wider one, so you can add your own channels. A **bandplan.txt** of an older version is taken over once, then removed.
 
 - **Standard band plan**: the plan of the program again. The plan you had is kept as text in
-  **bandplan.txt.old** in the settings folder.
+  **bandplan.txt.old** in the settings folder. If that fails, the line says so and the plan stays
+  as it was.
+- The line next to it shows how many bands the plan has, whether it is **the standard plan** or
+  **changed by you**, and the full name of the database. Lines of an imported plan that could not be
+  read are counted there in orange, with the number of the first one.
 
 An update renews only the bands and categories of the standard plan that you left as they were; bands
 you changed or made yourself are always kept, and a standard band you deleted does not come back.

@@ -1,5 +1,5 @@
-A tap on the clock (radio view, decoder view or the measuring instruments) opens the world map.
-The radio keeps running underneath.
+A tap on the clock (radio view, decoder view, DATV, DAB+ radio or the measuring instruments) opens the world map.
+The radio keeps running underneath. **Close** at the top right goes back to where you were.
 
 ## On the screen: The world clock
 
@@ -14,21 +14,37 @@ The radio keeps running underneath.
 | **5** | Chosen countries | Their time and date. Blue = another date than here. |
 | **6** | Sunrise and sunset | Needs your locator: Settings > Station. |
 
+## The screen
+
+- **Top bar**: your own time (large), the weekday and date with "local time" (or UTC when the
+  clocks show UTC, see [Station](Settings-Station)), **Countries**, **?** and **Close**. A tap on
+  the map shows a short message there for a few seconds (the country and its time, "removed", or
+  "No country here").
+- **Hour strip** above the map, the map in the middle.
+- **Bottom row**: at the left the solar data, in the middle a card per chosen country (name, local
+  time, weekday, difference with UTC; slide sideways when there are many), at the right sunrise and
+  sunset at your station.
+- The first time the map shows your own country (from your locator), New York, Tokyo and Sydney.
+
 ## The map
 
 - **Day and night**: the dark part is where the sun is down now; the soft edge is the twilight
   (the grey line, interesting for HF). The lights are cities. The yellow disc is where the sun is
   straight overhead.
 - **Red house**: your station, from the locator in [Station](Settings-Station).
-- **Tap a country**: it is ticked and turns orange, and its local time appears on the map and in
-  the bottom row. Tap again to remove it.
+- **Tap a country**: it is ticked and turns orange, and its local time appears on the map (a yellow
+  dot with the city and its time) and as a card in the bottom row. Tap again to remove it. A tap
+  just beside a small island still finds it; a tap in the sea says "No country here".
 - **Drag sideways**: turns the globe. The position is remembered.
-- **Numbers above the map**: the theoretical hour zones of 15 degrees, with their difference
-  from UTC below. Countries often use another time: the ticked countries show the official one.
+- **Numbers above the map**: the theoretical hour zones of 15 degrees (the hour there now), with
+  their difference from UTC below (-11 to +12). Countries often use another time: the ticked countries show the official one.
 
 ## Countries and time zones
 
-**Countries** shows the list: **Chosen**, or a first letter. Tick as many as you like. A
+**Countries** opens the list over the whole screen, with **Close** at the top right. The keys
+**Chosen** (the countries you ticked) and **A** to **Z** (the countries with that first letter, by
+their name in the language of the program) choose what the list shows; every line has the local
+time in front. Tick as many as you like; the map follows at once. A
 country with several time zones (United States, Russia, Australia, Brazil ...) has one line per
 zone, named after its main city; on the map you tap the zone itself.
 
@@ -39,14 +55,17 @@ the program is needed.
 
 ## Sun and propagation
 
-- **Sunrise** and **Sunset** at your station, in your own local time.
+- **Sunrise** and **Sunset** at your station, in your own local time, with "sunrise in h:mm" or
+  "sunset in h:mm" and your locator below. Near the poles: **Midnight sun** or **Polar night**.
+  Without a locator: "set your locator (Station)".
 - **Solar flux**: radio flux at 10.7 cm. Higher (above about 120) = better high HF bands.
 - **Sunspots**: the sunspot number; **Spot area**: their total area (millionths of the visible
   half of the sun).
 - **A** and **K**: unrest of the earth's magnetic field. K of 4 or more = disturbed HF.
 - **Dst**: the ring current in nT. Far below zero (-50 and lower) = a magnetic storm.
 
-The solar data comes from NOAA (USA) over the internet, at most once every half hour and only
+The solar data panel shows "loading..." until the data is there, "no internet" when it cannot be
+fetched, and "off" when it is switched off. The solar data comes from NOAA (USA) over the internet, at most once every half hour and only
 while this screen is open. Nothing about you is sent. Switch it off in **Countries** with
 **Solar data from the internet (NOAA)**. Flux and sunspots are yesterday's values: NOAA
 publishes them once a day.

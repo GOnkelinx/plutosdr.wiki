@@ -43,11 +43,15 @@ speed. Own implementation, in every build. Receive only.
 
 EFR (Europäische Funk-Rundsteuerung) switches tariffs, street lights, heat pumps and similar loads by
 radio from DCF49 (129.1 kHz), HGA22 (135.6 kHz) and DCF39 (139.0 kHz): FSK 200 Bd, 340 Hz shift. Tune
-in USB 1 kHz below the carrier. Each telegram is shown once (they are sent twice) with message number,
+in USB 1 kHz below the carrier (**PRESET**: 128.1, 134.6 and 138.0 kHz). Each telegram is shown once (they are sent twice) with message number,
 address and type: time telegram (address 0000), precise time (2000, encrypted), probably weather data
 (200C-201F), text/identification, or a switching command; the data bytes are shown in hex because
 the user protocols (Versacom, Semagyr-TOP) carry no identifier. LF reception needs an upconverter, a
 LimeSDR or an RTL-SDR in direct sampling mode (the Pluto and HackRF do not go that low).
+
+The pager decoders have no settings.
+
+- [Back to the overview](Digital-modes)
 
 ---
 [Contents](Home) | [Troubleshooting](Troubleshooting)

@@ -63,6 +63,8 @@ front of the radio, that voltage destroys its input.
 
 ## QO-100
 
+The part **QO-100 beacon lock (LNB drift)**:
+
 - **Beacon**: the lower CW beacon 10489.500, the middle PSK beacon 10489.750 or the upper CW
   beacon 10490.000 MHz.
 - **Follow the beacon continuously**: the LNB drifts with temperature; the receiver keeps the
@@ -73,9 +75,11 @@ front of the radio, that voltage destroys its input.
   the crystal correction it was measured with: when the crystal correction (tab
   [Station](Settings-Station#frequency-calibration)) changes later, the LNB correction follows, so
   the downlink stays in place. The beacon only corrects receiving; transmitting uses the
-  crystal correction alone.
-- **Hear the own downlink while transmitting** (full duplex): not possible with a half-duplex
-  device such as the HackRF.
+  crystal correction alone. The lock state on that line: **searching beacon**, **beacon locked**,
+  **calibrated**, **beacon not found**, **beacon lock off** or **beacon outside the received band**
+  (tune nearer to the beacon). **Calibrate on beacon** needs a running SDR (**Start an SDR first**).
+- **Full duplex**, **Hear the own downlink while transmitting**: not possible with a half-duplex
+  device such as the HackRF; the tab then says so.
 - Uplink 2400.000-2400.500 MHz (narrowband) and 2401.5-2410.0 MHz (wideband). The radio transmits
   SSB/CW only on 2400.005-2400.490 MHz and DATV only with its centre on 2403.250-2409.750 MHz;
   elsewhere the transmitter refuses. These two ranges are rows of the list of transmit bands
@@ -86,6 +90,13 @@ front of the radio, that voltage destroys its input.
 
 A dish with feed is an antenna: never transmit into it for tests. Transmitting must be
 allowed (tab Transmit), the power is the one of the last time and the TX timeout applies.
+
+## On the main screen
+
+While a profile is in use, a small line on the main screen shows it: **QO-100  LNB ... Hz** with the
+lock state (coloured), or the name of the transverter with its LO. With split it also shows **TX split
+XIT ... Hz**. The band label says **QO-100 NB** (narrowband downlink), **QO-100 WB** (wideband) or
+**QO-100**.
 
 ---
 [Contents](Home) | [Troubleshooting](Troubleshooting)

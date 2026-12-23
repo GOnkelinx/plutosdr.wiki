@@ -157,7 +157,8 @@ in a word are corrected by the parity code.
 
 ## Settings
 
-NAVTEX and DSC have no settings. Noise blanker and noise reduction are off while a decoder
+None of the maritime decoders has settings (NAVTEX, SITOR, DSC, ATIS, 406 MHz beacons, AIS,
+Inmarsat-C, DGPS). Noise blanker and noise reduction are off while a decoder
 runs.
 
 - [Back to the overview](Digital-modes)

@@ -15,6 +15,23 @@ RTL-SDR (receive only) cannot measure.
 - With the demo source a made-up antenna (resonances on 40 m, 20 m, 2 m and 70 cm behind 12 m of
   coax) answers, without calibration.
 
+## On the screen: Antenna analyser (SWR of the demo antenna, 2 m)
+
+![On the screen: Antenna analyser (SWR of the demo antenna, 2 m)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_instr_antenna.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Status line | Band, kind of measurement (scalar = SWR only, vector = also impedance) and whether it is calibrated. |
+| **2** | SWR curve | SWR over the band; the triangle is the marker, the green bar the part with SWR below 2. Tap the curve to put the marker there. |
+| **3** | Values | At the marker: SWR, return loss, and the width with SWR below 2. |
+| **4** | Start / Stop | Starts or stops the measurement (transmits a weak tone: transmitting must be allowed). |
+| **5** | SWR > | The view: SWR, One frequency, Smith, All bands, Cable. |
+| **6** | Band | Choose an amateur band: sets start and stop. |
+| **7** | Start / Stop frequency | Type the edges of the sweep. |
+| **8** | Marker | Puts the marker back on the lowest SWR. |
+| **9** | Cal. > | Calibration with open / short / load at the end of the cable. |
+| **10** | Setup > | Points, transmit level and receiver gain. |
+
 ## Connecting
 
 ![TX - bridge IN; bridge DUT port - feed line - antenna; bridge CPL (coupled port) - RX. Calibrate at the antenna end of the feed line.](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/ant_connect.png)
@@ -27,22 +44,39 @@ RTL-SDR (receive only) cannot measure.
 
 ## Keys
 
+The soft keys at the right change with the view:
+
 - **Start / Stop**: measures continuously (in **All bands**: **Scan**, one pass).
-- **View**: SWR, One frequency, Smith, All bands, Cable.
-- **Band**: puts start and stop around a band (only the bands this radio reaches).
-- **Start / Stop frequency**: type the sweep limits.
-- **Marker**: tap the graph (SWR, Smith) or turn the knob to put the marker on a point; **Marker
-  to minimum** follows the lowest SWR again.
-- **Cal.**: calibration (below). **Setup**: number of points (51/101/201), transmit level,
-  receiver gain.
+- The second key shows the view (for example **SWR >**) and opens the list of views: SWR, One
+  frequency, Smith, All bands, Cable. Choosing one stops a running measurement.
+- SWR and Smith: **Band**, **Start** and **Stop** (type the sweep limits), and **Marker:
+  minimum** (the marker follows the lowest SWR) or, after you placed it, **Marker to minimum**.
+- One frequency: the frequency (tap to type it), **Step** (100 Hz, 1 kHz, 10 kHz or 100 kHz;
+  tap for the next one) and **Band**.
+- Cable: the cable type with its velocity factor (tap for the next one: RG-58 0.66, RG-213
+  0.66, RG-8X 0.78, Aircell 7 0.83, Ecoflex 10 0.86, H-155 0.79, LMR-400 0.85, 450 Ω ladder line
+  0.91) and the measuring frequency (tap to type it).
+- **Band** opens a list of the amateur bands this radio reaches (160 m, 80 m, 60 m, 40 m, 30 m,
+  20 m, 17 m, 15 m, 12 m, 10 m, 6 m, 4 m, 2 m, 70 cm, 23 cm) and sets start and stop around the
+  band (with some room on both sides) and the frequency of One frequency and Cable to its middle.
+- **Marker**: tap the graph (SWR, Smith) or turn the knob to put the marker on a point.
+- **Cal. >**: calibration (below).
+- **Setup >**: **Points** (51, 101 or 201; tap for the next one), **Level** (transmit level in
+  dB within the range of the radio, remembered per kind of radio) and **RX gain** (0-70 dB).
+- The info line above the graph: the sweep range, **vector** or **scalar (SWR only)** and the
+  calibration state (**not calibrated**; **demo antenna** with the demo source); in All bands the
+  band being measured or calibrated. Bands the radio does not reach are marked **out of range**.
+- The view, frequencies, step, points, RX gain, cable type and the band calibration are
+  remembered.
 
 ## Views
 
 - **SWR**: SWR over the sweep (1 - 5, log scale), the band shaded, the 2:1 line. Below: the
   minimum or marker with SWR, impedance, return loss and the bandwidth with SWR below 2.
 - **One frequency**: large values at one frequency: SWR, |Z|, R, X, return loss, phase, the
-  series L or C and Q, and a hint (antenna too long or too short). The knob tunes; **Step**
-  sets the tuning step.
+  series L or C and Q, and a hint: **Resonant here (X close to 0)**, **Inductive (X > 0)**: the
+  antenna is too long, or **Capacitive (X &lt; 0)**: too short for this frequency. The knob tunes
+  (**knob = tune**); **Step** sets the tuning step.
 - **Smith**: the impedance on the Smith chart with the SWR 2 circle, values of the marker and a
   small SWR graph.
 - **All bands**: measures every band this radio reaches one after the other and shows its lowest

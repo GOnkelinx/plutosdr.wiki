@@ -11,9 +11,11 @@ direction of the signal.
 - **ADALM-Pluto**: two SMA ports, **TX** and **RX**, full duplex: every instrument works.
 - **LimeSDR**: TX and RX ports like the Pluto (use the TX/RX port pair the app selects).
 - **HackRF**: one antenna port and half duplex (it cannot transmit and receive at the same
-  time): no network analyser and no duplex test.
-- **RTL-SDR**: receive only: spectrum analyser, power meter, signal analyser, and the radio
-  tester's TX test.
+  time): no network analyser, no antenna analyser and no duplex test.
+- **RTL-SDR**: receive only (24 MHz - 1.766 GHz): spectrum analyser, power meter, signal
+  analyser, EMI receiver and the radio tester's TX test.
+- The Wi-Fi scanner needs no SDR at all (it uses the computer's Wi-Fi adapter); its optional SDR
+  sweep needs a radio up to 2.5 GHz (5/6 GHz: up to 6 GHz).
 
 **Safety first:** the Pluto RX must never get more than about **0 dBm** (1 mW). Never connect
 a transmitter directly: always through a power attenuator or a dummy load with a tap. All
@@ -30,9 +32,14 @@ Only the **RX** port is used. Start with plenty of attenuation and reduce it whi
 for the overload warning. Enter the attenuation in the instrument (level offset / attenuator)
 so the readings are right.
 
+The EMI receiver is connected the same way: a measuring antenna or a LISN (line impedance
+stabilisation network) into the RX, with an attenuator or limiter in front when strong signals
+are present (enter it as a correction table).
+
 - [Spectrum analyser](Spectrum-analyser)
 - [Power meter](Power-meter)
 - [Signal analyser](Signal-analyser)
+- [EMI receiver](EMI-receiver)
 
 ## Signal generator
 
@@ -45,6 +52,14 @@ protects the device under test.
 
 - [Signal generator](Signal-generator)
 
+## Function generator (audio)
+
+The function generator does not use the SDR: CH1 is the left and CH2 the right channel of the
+sound card output, the counter reads the sound card input chosen as microphone. Start at a low
+level and never put a headset on your ears while you switch an output on.
+
+- [Function generator (audio)](Function-generator)
+
 ## Network analyser (VNA)
 
 ![S21: TX - attenuator - DUT - RX.](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/vna_s21.png)
@@ -56,6 +71,17 @@ protects the device under test.
 *S11: TX - bridge IN, bridge DUT port - DUT, bridge CPL - RX.*
 
 - [Network analyser: connections and calibration](Network-analyser)
+
+## Antenna analyser
+
+![TX - bridge IN; bridge DUT port - feed line - antenna; bridge CPL - RX.](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/ant_connect.png)
+
+*TX - bridge IN; bridge DUT port - feed line - antenna; bridge CPL - RX.*
+
+Like the S11 measurement of the VNA: an SWR bridge or directional coupler between TX, RX and the
+feed line of the antenna. Calibrate at the antenna end of the feed line.
+
+- [Antenna analyser](Antenna-analyser)
 
 ## Radio tester
 

@@ -107,10 +107,14 @@ confirmation, and keeps your settings.
 
 - **"This system is ..."** or **"A 64-bit system is needed"**: the card has another system. Make it
   again with the choice of step 1.
-- **"No answer from ..."**: check the address and the internet connection.
+- **"Run this with sudo"**: type the command again with **sudo** in it, as shown above.
+- **"No answer from ..."** or **"No signature on ..."**: check the address and the internet connection.
+- **"The server sent something unreadable"**: try again later.
 - **"Less than 900 MB free"**: use a larger SD card.
 - **"The signature is wrong"** or **"The download is damaged"**: nothing was installed. Try again,
   and tell the maker if it keeps happening.
+- **"Version ... is installed and newer than ... on the server"**: nothing was changed; an older
+  version is never installed over a newer one.
 - You can always run the command again. It repairs the installation and keeps your settings.
 
 - [Update: new versions](Settings-Update)

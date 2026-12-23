@@ -80,7 +80,7 @@ mode 2) and VW (Voice Wide); a data-mode transmission is only shown as "data".
 
 **Settings** (the side panel, page **Settings**, part **C4FM**):
 
-- **C4FM DG-ID**: All (default) or 1-99: only transmissions with this DG-ID.
+- **DG-ID**: All (default) or 1-99: only transmissions with this DG-ID.
 
 ## NXDN48
 
@@ -154,7 +154,9 @@ Phase 2 (TDMA) and CQPSK/LSM simulcast sites are not supported.
 
 ## Speech settings
 
-The side panel, page **Settings**, part **Voice decoding** (DMR, D-STAR, C4FM, NXDN and dPMR):
+The side panel, page **Settings**, part **Voice decoding**. It is shown with DMR, D-STAR and C4FM;
+NXDN48 and dPMR have no settings page but use the same choice (set it once with one of the other
+three):
 
 - **Voice D-STAR/DMR/C4FM**: **mbelib (software)** (default) or **AMBE dongle (ThumbDV,
   DV3000)**.
@@ -167,7 +169,8 @@ A change takes effect at once (the decoder is started again).
 ## Limits
 
 - Receive only: the program does not send DMR, D-STAR, C4FM, NXDN, dPMR, M17 or FreeDV.
-- No trunking (DMR Tier III, Capacity Plus, NXDN trunking, dPMR mode 3), no P25, no NXDN96.
+- No trunking (DMR Tier III, Capacity Plus, NXDN trunking, dPMR mode 3), no P25 speech or phase 2, no NXDN96.
+- M17 packet data is not decoded; FreeDV: only 700D, 700E and 1600.
 - Encrypted calls are shown but play silence.
 
 - [Back to the overview](Digital-modes)

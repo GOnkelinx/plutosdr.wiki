@@ -218,7 +218,8 @@ build. Receive only.
   bursts (R / T channels), not 10500 bit/s, not the voice calls. The exact P channel frequencies are not
   listed: find them in the waterfall.
 - ILS: the DDM is scaled with the nominal modulation depths (exact on the course only). GBAS: messages of types 1, 2, 3, 4 and 11 are shown; other types (5, 101, authentication) are only listed by number.
-  only detected, their messages are not decoded.
+
+- [Back to the overview](Digital-modes)
 
 ---
 [Contents](Home) | [Troubleshooting](Troubleshooting)

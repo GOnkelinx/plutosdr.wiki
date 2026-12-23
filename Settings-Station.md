@@ -65,6 +65,8 @@ The position is used by FT8 / FT4 and WSPR, the log, the DATV test card and the 
   on a serial port, never the port of the AMBE dongle. The line below shows the port, the
   position, the locator, the number of satellites and how far the computer clock is off. A
   computer without network has no correct clock: the GPS time is then used for the clock.
+  Other texts on that line: **GPS off**, **Looking for a GPS receiver on the serial ports...**,
+  **GPS paused while scanning**, or the port with "no position yet" and the number of satellites.
 - **GPS port**: **Automatic** tries every serial port, or choose one. On the Raspberry Pi the
   list also shows what is behind each port (maker, product, USB id); on Windows the name of the
   driver (e.g. Silabser0 = Silicon Labs CP210x).
@@ -101,7 +103,8 @@ is in ppm; **+** means the crystal (and so the device) is too high.
 - **Start measurement** / **Stop**: every measurement ends with a question that shows the
   measured value next to the one in use: **Apply** or **Keep the old value**. Nothing changes
   without Apply. Leaving the Station tab or closing the settings stops a measurement; nothing
-  is applied.
+  is applied. Without a radio the button says **Start an SDR first**; the DAB measurement also needs
+  every measuring instrument to be closed first.
 
 ### Internet time (NTP)
 

@@ -2,7 +2,8 @@ A decoder turns a received signal into text, a picture or a list. Each mode has 
 help page with its frequencies, how to tune, what the view shows and every setting that
 affects it. In the decoder view the **?** button opens the page of the decoder that is
 running. Which decoders are present depends on the build: the Windows build made with Visual
-Studio has no CW, FT8/FT4/WSPR and JS8 decoders.
+Studio has no CW, FT8/FT4/WSPR, JS8, HFDL and FreeDV decoders (they need liquid-dsp, fftw3f or
+Codec2; see the Limits part of each page).
 
 ## Overview
 
@@ -22,10 +23,11 @@ Studio has no CW, FT8/FT4/WSPR and JS8 decoders.
 
 - [PSK, RTTY, Olivia, MFSK, DominoEX, THOR, MT63, Hellschreiber, FSQ](Decoders-keyboard-modes)
 
-- **Maritime**: NAVTEX, SITOR-B and SITOR-A telex, DSC (MF/HF), DSC on VHF channel 70, AIS ship tracking,
-  Inmarsat-C EGC (SafetyNET maritime safety information from the satellite, 1.5 GHz) and DGPS beacons.
+- **Maritime**: NAVTEX, SITOR-B and SITOR-A telex, DSC (MF/HF), DSC on VHF channel 70, ATIS of the
+  inland waterways, 406 MHz distress beacons (COSPAS-SARSAT), AIS ship tracking, Inmarsat-C EGC
+  (SafetyNET maritime safety information from the satellite, 1.5 GHz) and DGPS beacons.
 
-- [NAVTEX, SITOR, DSC, AIS, DGPS](Decoders-maritime)
+- [NAVTEX, SITOR, DSC, ATIS, 406 MHz beacons, AIS, Inmarsat-C, DGPS](Decoders-maritime)
 
 - **Broadcast**: RDS-TMC traffic messages of FM stations; DRM digital radio on short and medium wave
   (station information and audio); DRM+ on VHF (station information and audio).
@@ -98,6 +100,8 @@ Studio has no CW, FT8/FT4/WSPR and JS8 decoders.
   uses a wider receive filter (100-4100 Hz). Needs the QO-100 receive set-up (LNB, see
   [Transverter](Settings-Transverter)).
 
+- [QO-100 beacons](Decoders-satellites#qo-100-beacons)
+
 The HF modes need an SDR that reaches HF: the ADALM-Pluto starts at 70 MHz, so use an HF
 upconverter with a transverter profile (see [Transverter](Settings-Transverter)).
 All decoders receive; sending is only possible for FT8/FT4, WSPR (see
@@ -117,7 +121,9 @@ The decoder is remembered and comes back at the next start. Its options (RTTY re
 time correction, DMR/D-STAR/C4FM filters, the AMBE dongle, ...) are in the side panel, page
 **Settings** (see the page of each mode); the decoder restarts with a changed option at once.
 They are no longer in MENU > Settings. The LoRa decoders (MeshCore,
-Meshtastic, LoRa adjustable) have a **Settings** button in the decoder view instead.
+Meshtastic, LoRa adjustable) have a button **Settings...** on that page instead: it opens a window
+with their channels, keys and radio settings. Which decoder has which options: see
+[Options per decoder](Digital-modes#options-per-decoder).
 
 ### On the screen: Choosing a decoder
 
@@ -133,11 +139,21 @@ Meshtastic, LoRa adjustable) have a **Settings** button in the decoder view inst
   time and date); it stays in every view.
 - Panel on the right, page **Decoder**, at the top: the decoder name with its status ("searching
   for signal" while it has nothing) and **?** for the help page of the running decoder.
+- The panel has up to three pages, chosen with the lips on its edge: **Decoder** (status, picture,
+  table and text), **Keyer** (CW only: the keys of the CW keyer) and **Settings** (only for a
+  decoder with options). A decoder opens with its panel out; width, page and open / closed are
+  remembered per decoder. While another page is shown, a number on the **Decoder** lip counts the
+  new lines (not for CW).
 - Left: the spectrum and the waterfall; tap or drag to tune, as on the main screen.
 - Right: **AUDIO 0 - 4 kHz**, the spectrum of the audio the decoder gets (hidden for picture
   decoders, Hellschreiber, FT8/FT4 and LoRa), the picture of an SSTV/WEFAX decoder, the node table of the
   LoRa decoders, the FT8/FT4 list or the WSPR beacon (see [Transmit apps](Transmit-apps)) and
   the decoded text (the oldest text is dropped after about 4000 characters).
+- **Table** above the text: decoders that keep a list of what they heard (ships, aircraft, nodes,
+  stations, sondes, sensors, cells, satellites ...) show it there, usually the last heard on top.
+  Its columns are explained on the page of each decoder.
+- **Pictures** (SSTV, WEFAX, HamDRM, Meteor-M LRPT, Hellschreiber) are drawn above the text
+  instead of the audio spectrum; see [Pictures](Decoders-pictures).
 
 Soft keys in the decoder view: **MODE**, **PRESET**, **MEMORY**, **TEXT** (clears the
 text), **SPECTRUM**, **TRANSMIT** and **MENU**. In CW mode **TEXT** becomes **CW KEYER**
@@ -173,6 +189,30 @@ decoder runs (the chips show NB- / NR-).
 | **21** | TRANSMIT | Transmitter on and off. With LoRa: type a message. |
 | **22** | MENU | Settings, instruments and DATV. |
 
+## Options per decoder
+
+Most decoders have no options: they measure speed, offset and format from the signal itself.
+The ones with options show them in the side panel, page **Settings**; a change restarts the
+decoder at once.
+
+- **CW**: only the keyer (sending), see [CW keyer options](Transmit-apps#options-side-panel-page-settings).
+- **FT8**, **FT4**: transmit frequency, automatic answers, repeats and CQ modifier; **WSPR**: the
+  beacon. See [Transmit apps](Transmit-apps#options-side-panel-page-settings).
+- **RTTY 45 Bd**, **RTTY 75 Bd**, **RTTY DWD weather**: **RTTY reverse (mark/space)**, see
+  [Keyboard modes](Decoders-keyboard-modes#settings).
+- **JS8**, **JS8 Fast**, **JS8 Turbo**, **JS8 Slow**: **JS8 time correction**, see
+  [Weak signal](Decoders-weak-signal#settings).
+- **DMR**: time slot, colour code, talkgroups, own DMR ID; **D-STAR**: repeater; **C4FM (YSF)**:
+  DG-ID; for these three also the voice decoding (mbelib or an AMBE dongle, also used by NXDN48 and
+  dPMR). See [Digital voice](Decoders-digital-voice#speech-settings).
+- **MeshCore**, **Meshtastic** (LongFast, MediumFast, ShortFast), **LoRa (adjustable)**: the button
+  **Settings...** opens their own window, see [LoRa](Decoders-LoRa#settings) and
+  [MeshCore](MeshCore#settings-window).
+
+Settings elsewhere that decoders use: your callsign (D-STAR "for you", FT8/FT4, sending with
+MeshCore and Meshtastic) and the station position (distance and order of the aircraft in ADS-B) come
+from MENU > Settings > Station.
+
 ## Preset
 
 **PRESET** lists the presets of the decoder: its usual frequencies (for example the NAVTEX, WEFAX or
@@ -194,9 +234,9 @@ a LimeSDR the ones in its range can be chosen. A typed frequency outside the ran
 
 The frequency at the top of the decoder view works as in the radio view: the tuning knob (RC-28),
 the mouse wheel and the keyboard tune, a tap on a digit chooses the tuning step and holding it
-opens the keypad. Only with a LoRa decoder (MeshCore, Meshtastic, LoRa adjustable) the frequency is a fixed channel:
-it changes only with **PRESET**, not with the tuning knob (RC-28), the mouse wheel, a tap in
-the spectrum / waterfall or on the frequency.
+opens the keypad. With a LoRa decoder they tune as well, but the decoder only listens around the
+red line: to decode, go back to the channel with **PRESET** (the channel chosen there is the one
+that is remembered).
 
 - [MeshCore (LoRa)](MeshCore)
 

@@ -25,6 +25,10 @@ microphone for transmitting. On a PC this tab shows "Not available on this compu
   - **Pair** (**Cancel** while pairing), then **Connect** / **Disconnect**;
   - **Trust** / **Untrust**: a trusted device may connect by itself;
   - **Forget**: removes the pairing.
+- The line under the list shows the result of the last action: "...: done." or "...: failed:" with the
+  reason. When connecting is refused: is the device switched on, and not in use by two other devices
+  (phone, PC)? Disconnect it there. Still refused: **Forget** it here, put it in pairing mode and pair
+  it again.
 
 ## Pairing questions
 

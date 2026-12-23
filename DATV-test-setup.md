@@ -8,9 +8,11 @@ Dish (60 cm or more) -> LNB with a stable oscillator (PLL LNB, preferably locked
 27 MHz from a GPSDO or a TCXO; a plain LNB drifts too much for narrow DATV) -> coax -> **bias
 tee** (12-18 V for the LNB; 13 V = vertical, 18 V = horizontal: QO-100 is linear, choose the
 polarisation that gives the strongest beacon) -> DC block -> SDR input. With LO 9750 MHz the
-downlink 10491-10499.5 MHz arrives at about 741-750 MHz. Check the setup on the beacon: in the
-[channel picker](DATV-channels) the beacon must be clearly visible; with a beacon lock
-(transceiver, QO-100 SSB/CW) the LNB error is corrected.
+downlink 10491-10499.5 MHz arrives at about 741-750 MHz. Point the dish and turn the LNB with
+the [dish finder](QO-100-dish-finder) (QO-100 DATV, receive view, **Dish finder...**): it gives
+azimuth, elevation and LNB skew for your position and a beacon meter with a tone. Check the setup
+on the beacon: in the [channel picker](DATV-channels) the beacon must be clearly visible;
+with a beacon lock (transceiver, QO-100 SSB/CW) the LNB error is corrected.
 
 ## Transmit chain
 
@@ -22,7 +24,8 @@ Measure the power with a power meter and a directional coupler or an attenuator;
 transmit into an amplifier without a load.
 
 Keep the signal at least 1 dB below the beacon (BATC band plan) and use the lowest symbol
-rate that does the job.
+rate that does the job. DATV has its own transmit timeout (Settings > Transmit > **Transmit
+timeout DATV**, **Never** by default): set one when the amplifier must not stay on unattended.
 
 ## First on the bench
 
