@@ -1,4 +1,4 @@
-Opened from **Band plan + spectrum...** in the DATV screen. **&lt; DATV** goes back.
+Opened from **Band plan + spectrum...** in the DATV screen. **&lt; Back** goes back to the DATV screen.
 
 At the top the wideband transponder from 10490.75 to 10499.75 MHz. The receiver sees 2 MHz of it
 at a time (sample rate 2.048 MS/s): that part shows the spectrum, the rest stays dark. The red
@@ -16,12 +16,16 @@ A green box holds a signal (at least 3 dB above the noise in the part the receiv
 one is selected. Tap a box: its downlink and uplink frequency, the symbol rates the plan allows
 there and its level. Choose the symbol rate, then:
 
-- **Receive here**: tunes the receiver to the channel.
-- **Transmit here**: sets the uplink of the channel and the symbol rate, and switches to the
-  transmit view (only with a radio that can transmit).
 - **Favourite** / **Remove favourite**: keeps the channel with this symbol rate in the row at the
   bottom. A tap on a favourite receives there. **+ Own channel** keeps the frequency and symbol
-  rate the receiver uses now (tuned by hand).
+  rate the receiver uses now (tuned by hand). These are the **receive memory channels**: with any
+  of them, the keys **&lt; Ch** / **Ch >** of the receive view step through them (whether anyone is on
+  them or not); without any they go to the next occupied channel.
+- Opened from the **transmit view** the row holds the **transmit memory channels**, apart from the
+  receive ones: **TX memory** / **Remove TX memory** keeps the channel; a tap on one transmits there
+  (on air: the transmitter stops and starts again on it); **+ Own channel** keeps the transmit
+  channel now. The keys **&lt; Ch** / **Ch >** of the transmit view step through these only, also on
+  air; without any they do nothing.
 
 The tuning knob moves to the next channel of the same section.
 

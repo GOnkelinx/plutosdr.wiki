@@ -1,3 +1,15 @@
+## 0.1.19
+
+*2026-12-23*
+
+- **DATV keys at the bottom**, as in the other modes: the two channel keys first, then **VIEW** (receive: picture or mosaic, each tap switches) or **SOURCE** (transmit: test pictures or camera, each tap switches), **TRANSMIT** where PTT is on the transceiver screen, and **Back** last (it replaces "< Transceiver" at the top). While on air TRANSMIT shows STOP in both views and **Back does not work**: stop transmitting first.
+- **Memory channels for DATV**, separate for receive and transmit, made in **Band plan + spectrum** (from the receive view for receive, from the transmit view for transmit). With memory channels the channel keys step through them, also when nobody is on them; without, the receive keys go to the next occupied channel as before. The transmit channel keys only use the transmit memory channels (grey when there are none) and also work on air: the transmission stops and restarts on the new channel. The buttons "Receive here" / "Transmit here" are gone from that page.
+- **Busy channel guard** (QO-100 DATV): you cannot transmit on a channel where BATC's wideband monitor shows another station, taking the bandwidth of both signals into account. The key then reads **CHANNEL IN USE** and a tap says which signal. Without BATC's monitor (no internet) there is no guard.
+- **Your transmit channel in red** in the spectrum under the receive picture.
+- **Test picture editor**: a separate screen to place callsign, clock, locator and your own text on every test picture, kept per picture; with a news bar and a scrolling LED ticker. New test card: a **circle card**.
+- **CPU load** of the computer under the clock (QO-100 DATV).
+- Tidier: no more "Spectrum: BATC (internet)" in the spectrum or "Outgoing: ..." over the transmit picture; the scroll bar of the settings panel no longer covers the panels' edge.
+
 ## 0.1.18
 
 *2026-12-22*
