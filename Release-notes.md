@@ -9,6 +9,7 @@
 - The ? of FST4W, ATIS, 406 MHz beacons, Horus and the QO-100 beacons opens their own help section.
 - Demo source: the made-up antenna for the antenna analyser now has a correct resonance curve.
 - Settings > Backups: CSV export and import of the memory channels and the band plan are back (under the database backup).
+- Demo source: a QPSK station (10 kBd) at 144.350 MHz, for trying the digital modulation analyser without hardware.
 
 ## 0.1.20
 

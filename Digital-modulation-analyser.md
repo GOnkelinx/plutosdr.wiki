@@ -6,9 +6,12 @@ signal with an ideal reference. It only receives.
 Open it on the **Sig.anal.** screen with the first key, **Mode**: **Analog** switches to
 **Digital** and back. The choice is remembered.
 
-## On the screen: Digital modulation analyser
+Without a radio (the demo source) there is a QPSK station at **144.350 MHz**, 10 kBd, RRC 0.35: set
+**Frequency** to 144.35 MHz and leave the other keys at their defaults to see a clean constellation.
 
-![On the screen: Digital modulation analyser](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_instr_dma.png)
+## On the screen: Digital modulation analyser (the demo's QPSK station, 10 kBd, at 144.35 MHz)
+
+![On the screen: Digital modulation analyser (the demo's QPSK station, 10 kBd, at 144.35 MHz)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_instr_dma.png)
 
 | No. | What | What it does |
 |---|---|---|
@@ -23,6 +26,14 @@ Open it on the **Sig.anal.** screen with the first key, **Mode**: **Analog** swi
 | **9** | View | Constellation, eye, spectrum... |
 | **10** | Level | Gain and attenuator. |
 | **11** | Trigger / avg. | Free running or on a signal, and averaging. |
+
+## On the screen: View I eye
+
+![On the screen: View I eye](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_instr_dma_eye.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Eye | The I signal over two symbols, all symbols on top of each other: a wide open eye in the middle = little noise and no intersymbol interference. |
 
 ## Connecting
 
