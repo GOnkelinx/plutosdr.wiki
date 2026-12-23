@@ -164,6 +164,16 @@ measurement settings and the markers.
   continuous one). **Clear calibration** removes all standards of the current measurement.
   **Explanation** opens the calibration section of this page.
 
+### On the screen: Cal. (S21)
+
+![On the screen: Cal. (S21)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_instr_vna_cal.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Cal. | The calibration keys. |
+| **2** | Thru, Isolation | Measure with a cable instead of the device (Thru), then with the ends terminated (Isolation). Clear calibration starts over; Explanation shows the steps. |
+| **3** | Calibration state | Red: no calibration yet. |
+
 ## Marker menu
 
 - **Marker 1 / Marker 2**: selects the active marker and switches it on (marker 1 is on by

@@ -19,6 +19,16 @@ their RDS data: traffic jams, accidents, closed roads, roadworks, weather on the
   service number and the number of messages; "no TMC service seen yet" while only plain RDS comes
   in.
 
+### On the screen: RDS-TMC on the demo station (100.0 MHz)
+
+![On the screen: RDS-TMC on the demo station (100.0 MHz)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_dec_rds_tmc.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Header | Station, TMC table and service, how many messages. |
+| **2** | Table | The traffic messages, newest first: when heard, how often, the text. |
+| **3** | Text | Every message as it comes in. |
+
 ## DRM
 
 Digital Radio Mondiale is digital broadcasting on long, medium and short wave: OFDM in 4.5 to 20 kHz

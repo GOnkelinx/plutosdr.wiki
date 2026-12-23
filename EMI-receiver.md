@@ -85,6 +85,14 @@ draws a **limit line** (EN 55032 / CISPR 32) and measures the strongest signals 
   first). The list holds at most 10 frequencies (**The signal list is full (10).**). **Clear
   list** empties it.
 
+### On the screen: Limit... > Limit line
+
+![On the screen: Limit... > Limit line](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_instr_emi_limit.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Limit lines | EN 55032 class A / B, conducted and radiated, QP / AV / PK, or your own line. Choosing one can set the scan range. |
+
 ## Detectors
 
 - **Peak**: the highest value of the envelope. Fast; always at least as high as quasi-peak.

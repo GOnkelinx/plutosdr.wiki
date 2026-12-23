@@ -86,6 +86,14 @@ matching part of this page. Tapping the dark area beside a popup also closes it.
   - The yellow line and triangle on the S/Po bar are the squelch threshold: drag on the meter
     to set it (see [Squelch](Transceiver#squelch)).
 
+### On the screen: Tuning step (tap the step under the frequency)
+
+![On the screen: Tuning step (tap the step under the frequency)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_step.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Steps | 1 Hz to 10 MHz, also 6.25, 8.33 and 9 kHz. The blue one is in use; the knob and the wheel tune in this step. |
+
 ## Status chips
 
 The small labels above the frequency, from left to right:
@@ -286,6 +294,14 @@ spectrum, the side panel open), the keys get shorter names (AVG, PEAK, CLEAR) an
 ones move under **•••**: a tap there lists them, a tap elsewhere closes the list. The choices are
 the same in the radio and the decoder view.
 
+### On the screen: Reference level (scope bar > REF)
+
+![On the screen: Reference level (scope bar > REF)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_ref.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Slider | -30 to +30 dB: + makes spectrum and waterfall brighter and higher, - darker and lower. |
+
 ## Soft keys
 
 Radio view, from left to right: **MODE**, **BAND**, **MEMORY**, **SPECTRUM**, an empty key,
@@ -435,6 +451,26 @@ The plan is kept with your settings: see [Settings > Receive](Settings-Receive#b
 
 The names are kept in English and Dutch; you change the one of the language in use. The band plan is in the
 backup of the settings database (see [Backups](Transceiver#backups)).
+
+### On the screen: Band plans (BAND > Band plans...)
+
+![On the screen: Band plans (BAND > Band plans...)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_bandplans.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | New category | A category of your own, with its colour. |
+| **2** | Categories | Tap one to change, add or delete its bands. |
+
+### On the screen: The bands of a category
+
+![On the screen: The bands of a category](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_bp_cat.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | &lt; | Back to the categories. |
+| **2** | New band | A band of your own: name, edges, tuning frequency, mode. |
+| **3** | Name, colour, delete... | Change the category itself. |
+| **4** | Bands | Tap = change the band. The star = favourite: a key in the window BAND. |
 
 ## Pre-gain
 
@@ -697,6 +733,26 @@ window, the mouse wheel chooses another recorded memory.
 | **2** | Group | Previous / next group, tap the name for the list of groups; new group, rename, delete. |
 | **3** | Channels | Tap = use the channel (the window closes), hold = choose it for Edit / Move / Delete. |
 
+### On the screen: Memory groups (MEMORY > tap the group name)
+
+![On the screen: Memory groups (MEMORY > tap the group name)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_mem_group.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Groups | Tap a group to show its channels; the number is how many channels it holds. |
+
+### On the screen: Channel editor (MEMORY > hold a channel > Edit)
+
+![On the screen: Channel editor (MEMORY > hold a channel > Edit)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_mem_edit.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Name | Up to 16 characters, shown instead of MEM. |
+| **2** | Frequency and mode | Receive frequency and mode of the channel. |
+| **3** | Filter, split | Filter width; split = its own transmit frequency. |
+| **4** | Duplex and offset | Repeater shift: -DUP or +DUP with the offset. Below (scroll): tones (TONE/TSQL/DTCS), D-STAR fields and the DTMF code. |
+| **5** | Cancel / Save | Save keeps the changes; Cancel forgets them. |
+
 ## Filters
 
 The filter chip in the header (also in the decoder view for RTTY and digital voice) shows the
@@ -753,6 +809,19 @@ The chip **DTMF** (FM, a device that can transmit) opens the window **DTMF and 1
 
 All the TX rules (enabled, timeout, power, transmit bands) apply; a message says why nothing was
 sent. DTMF is not received.
+
+### On the screen: DTMF and 1750 Hz (FM, tap the DTMF chip)
+
+![On the screen: DTMF and 1750 Hz (FM, tap the DTMF chip)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_dtmf.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Code | What you typed; the arrow key removes the last sign. |
+| **2** | Keypad | 0-9, *, # and A-D. |
+| **3** | Code 1-3 | Tap = put this code in the field; hold = store the code that is in the field. |
+| **4** | Speed | Length of each tone: 50, 100 or 200 ms. |
+| **5** | 1750 Hz | Transmits the repeater opening tone as long as you hold it. |
+| **6** | SEND | Transmits the code. |
 
 ## Backups
 
@@ -863,6 +932,18 @@ The line at the top says at which frequency it records.
   **Back to the radio** returns to the device you had before.
 - **USB** (Pi): copies the recording to the first USB stick. A FAT stick holds at most 4 GB per file.
 - **Delete** (bin): hold the button.
+
+### On the screen: IQ recorder (MENU > IQ recorder)
+
+![On the screen: IQ recorder (MENU > IQ recorder)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_iqrec.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Bandwidth | How wide the recording is, with the size per minute. |
+| **2** | At most | Longest recording, up to until the disk is full. |
+| **3** | Save to | Where the files go; the round arrow looks again for USB sticks. |
+| **4** | Record / Stop | Starts and stops the recording (SigMF files). |
+| **5** | Room and list | Free room, how long that lasts, and the recordings made. |
 
 ---
 [Contents](Home) | [Troubleshooting](Troubleshooting)

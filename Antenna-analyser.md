@@ -88,6 +88,24 @@ Spans up to 1.6 MHz are measured as **vector** (magnitude and phase: impedance, 
 Wider spans are **scalar**: SWR and return loss only. A real distance-to-fault plot is not
 possible with these radios (that needs a phase-coherent sweep over many MHz).
 
+### On the screen: View Smith (vector measurement)
+
+![On the screen: View Smith (vector measurement)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_instr_ant_smith.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Smith chart | The impedance over the band; the circle is SWR 2, the red ring the marker. |
+| **2** | Values | At the marker: SWR, impedance, return loss, reflection, and the matching part (here a series capacitor). |
+| **3** | SWR | The SWR curve of the same sweep. |
+
+### On the screen: View All bands
+
+![On the screen: View All bands](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_instr_ant_bands.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Bands | Every amateur band once: lowest SWR (green below 2) and where it is. Scan measures them one after the other. |
+
 ## Calibration
 
 Without calibration the cables and the bridge are part of the measurement.

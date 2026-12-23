@@ -49,6 +49,16 @@ modulation analyser; the choice is remembered.
 | **10** | Averaging | For calmer values. |
 | **11** | Level | Gain and your attenuator. |
 
+### On the screen: View: modulation spectrum
+
+![On the screen: View: modulation spectrum](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_instr_siga_mod.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Readings | Power, frequency error, modulation frequency, occupied bandwidth, deviation (FM). |
+| **2** | Modulation spectrum | The spectrum of the demodulated sound. |
+| **3** | View | Scope, modulation spectrum or IF spectrum. |
+
 ## Keys
 
 - **Mode**: **Analog** (this page) or **Digital** ([digital modulation analyser](Digital-modulation-analyser)).

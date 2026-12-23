@@ -64,6 +64,16 @@ input** for the sound card and **OVERLOAD** for the receiver. The readings are t
 - Keys: **DUT RX freq.**, **Gen. level**, **Modulation**, **12 dB SINAD**, **Measure S/N**,
   **Input filter**, **System**, **Display**, **Limits**. The knob moves the generator frequency.
 
+### On the screen: Radio tester, RX test
+
+![On the screen: Radio tester, RX test](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_instr_rt_rx.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Modes | TX test, RX test, Duplex, AF, and RF on/off of the generator. |
+| **2** | Readings | Generator level and frequency, test modulation, 12 dB SINAD sensitivity, SINAD, distortion, S/N, AF level and frequency of the radio under test (sound card input). |
+| **3** | Keys | Generator settings, 12 dB SINAD search, S/N, filters, system and limits. |
+
 ## Duplex: both at once
 
 ![Radio ANT - power attenuator - resistive splitter; splitter - Pluto RX and Pluto TX (through 20 dB) - splitter.](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/tester_duplex.png)
@@ -81,6 +91,15 @@ input** for the sound card and **OVERLOAD** for the receiver. The readings are t
   **Modulation**, **12 dB SINAD search**, **Measure S/N**, **System**, **Receiver**, **Limits**.
 - Not possible on a half-duplex device (HackRF).
 
+### On the screen: Radio tester, Duplex
+
+![On the screen: Radio tester, Duplex](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_instr_rt_duplex.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Readings | Receive and transmit of a repeater or duplex radio at the same time: generator, power, frequency error, deviation, SINAD, CTCSS / DCS. Red = outside the limits. |
+| **2** | Duplex offset | Distance between generator and analysis: +/-600 kHz, +/-7.6 MHz, 0 or typed. |
+
 ## AF: sound card only
 
 ![Sound card output - device under test - sound card input.](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/tester_af.png)
@@ -91,6 +110,15 @@ input** for the sound card and **OVERLOAD** for the receiver. The readings are t
   SINAD, THD, S/N of an amplifier, filter or audio stage. Start at a low level.
 - Keys: **AF generator**, **Measure S/N**, **Input filter**, **Display**, **Limits**. The knob
   changes the AF generator frequency in steps of 10 Hz.
+
+### On the screen: Radio tester, AF
+
+![On the screen: Radio tester, AF](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_instr_rt_af.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Readings | Only the sound card: AF generator, level, frequency, SINAD, THD, S/N. |
+| **2** | AF generator | A test tone on the sound card output. |
 
 ## Readings
 

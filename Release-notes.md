@@ -8,6 +8,7 @@
 - ADS-B, AIS, DRM and the other IQ decoders no longer refuse PTT as if they were LoRa; LoRa-APRS no longer opens the Meshtastic settings.
 - The ? of FST4W, ATIS, 406 MHz beacons, Horus and the QO-100 beacons opens their own help section.
 - Demo source: the made-up antenna for the antenna analyser now has a correct resonance curve.
+- Settings > Backups: CSV export and import of the memory channels and the band plan are back (under the database backup).
 
 ## 0.1.20
 

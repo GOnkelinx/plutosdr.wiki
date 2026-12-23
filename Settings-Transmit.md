@@ -56,6 +56,17 @@ power (**TX POWER** on the main screen) is remembered for each screen and each k
   stop speaking.
 - **Voice memory: pause between repeats**: 5 to 60 s, default 10 s.
 
+### On the screen: Tab Transmit, further down: voice
+
+![On the screen: Tab Transmit, further down: voice](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_set_tx_low.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Microphone EQ, ALC | Presence boost at 2 kHz; SSB peak limiter against splatter. |
+| **2** | Roger beep | A tone at the end of transmitting. |
+| **3** | VOX | Transmit on the voice: threshold and hold time. |
+| **4** | Voice memory | Pause between repeats of a voice message. |
+
 ## Voice memories
 
 **VOICE** (soft key, FM, AM, USB, LSB) opens 8 memories of up to 60 seconds. Transmit must be

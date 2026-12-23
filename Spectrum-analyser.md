@@ -137,12 +137,31 @@ of the device, resolution bandwidth 100 Hz - 100 kHz. It only receives; it never
 - A measurement switches the detector to RMS; with another detector the reading is too high
   (a warning is shown).
 
+### On the screen: Measure > ACPR
+
+![On the screen: Measure > ACPR](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_instr_sa_acpr.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Channels | Green = the main channel, red = the channels next to it. |
+| **2** | Result | Power of the channel and of the lower and upper channels relative to it. |
+
 ## Sweep
 
 - **Continuous** (default) / **Single** (one sweep, then it stops; **Single** starts it).
 - **New sweep**: starts the sweep again from the left; **Clear traces**: empties max/min hold
   and averages.
 - **Spectrogram on/off** (default off): a waterfall of the last sweeps under the graph.
+
+
+
+### On the screen: Sweep > Spectrogram
+
+![On the screen: Sweep > Spectrogram](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_instr_sa_spectro.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Spectrogram | The spectrum over time, like a waterfall: new lines at the top. |
 
 ---
 [Contents](Home) | [Troubleshooting](Troubleshooting)

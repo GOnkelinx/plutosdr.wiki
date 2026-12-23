@@ -134,6 +134,18 @@ time per hour); the program counts the air time and refuses a packet that would 
 are responsible for following the rules where you transmit (an SDR is not a certified SRD
 radio; a radio amateur licence does not cover 868 MHz).
 
+### On the screen: Meshtastic message (TRANSMIT with a Meshtastic decoder)
+
+![On the screen: Meshtastic message (TRANSMIT with a Meshtastic decoder)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_dec_lora_send.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | To | The channel: the preset's primary channel or one of your keys. |
+| **2** | Message | Up to 200 bytes; the counter is at the right. |
+| **3** | Radio | Frequency, preset, node id, power and the duty cycle left. |
+| **4** | Announce name | Sends your node info (name) instead of a text. |
+| **5** | Cancel / Send | Send transmits once (with the transmit rules: enabled, power, timeout). |
+
 ## Sending raw LoRa frames
 
 With **LoRa (adjustable)** running, the same state line

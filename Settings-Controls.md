@@ -89,6 +89,16 @@ At the top: **connected** or **not connected**, refreshed every second. Then, de
 Transmitting from a controller follows the same rules as the PTT on the screen: it must be allowed in
 the tab Transmit and the timeout applies.
 
+### On the screen: Setting up a controller (gear of a controller)
+
+![On the screen: Setting up a controller (gear of a controller)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_set_ctl_setup.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | State | Connected or not connected. |
+| **2** | Knob | Speed and acceleration of the tuning knob. |
+| **3** | Buttons | What each button does; the list of actions is the same for every controller. |
+
 ## Learning
 
 The MIDI controller and the other input device have no fixed layout: you show the program which knob
@@ -156,6 +166,14 @@ Understood: frequency, mode (USB, LSB, CW, AM, FM, WFM, PKTUSB ...), VFO, PTT, s
 and the usual queries of WSJT-X and fldigi. It only works on the radio screen and the decoder view (not
 while a measuring instrument, DAB+ radio or DATV is open); PTT is refused with a LoRa decoder and with a radio that cannot
 transmit.
+
+### On the screen: Tab Controls, further down: network control
+
+![On the screen: Tab Controls, further down: network control](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_set_controls_low.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | rigctld | A Hamlib rigctld port for WSJT-X, fldigi, Gpredict: port, from other computers, PTT over the network. |
 
 ## Fan
 

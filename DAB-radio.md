@@ -47,6 +47,16 @@ plays.
 
 After some years stations move to another channel: then scan again.
 
+### On the screen: DAB+ radio, scanning
+
+![On the screen: DAB+ radio, scanning](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_dab_scan.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Scan / Stop | Searches every DAB channel (5A-13F); Stop ends it. |
+| **2** | Progress | The channel being searched and the stations found so far. |
+| **3** | List | The stations found. |
+
 ## The station
 
 - The picture (slideshow or logo, "No picture" without one), the name, the ensemble with its

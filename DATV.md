@@ -215,6 +215,16 @@ keys or the knob also go back to the picture. The sound is off in the mosaic, an
 frequency is not changed by it (**Picture** returns to it). The mosaic pauses in the transmit
 view and comes back with **Receive**. Remembered.
 
+### On the screen: Receive, VIEW Mosaic
+
+![On the screen: Receive, VIEW Mosaic](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_datv_mosaic.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Tiles | A tile for every station in the wideband spectrum; one receiver visits them in turn. Tap a tile to receive it. |
+| **2** | VIEW | Picture or Mosaic. |
+| **3** | State | Which station is looked at now. |
+
 ## Whole screen
 
 Tap the received picture: it fills the screen. A bar at the top shows the service, frequency,

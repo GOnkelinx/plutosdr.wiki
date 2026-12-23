@@ -53,6 +53,16 @@ Nepal). "summer" behind the time means that summer time is in force there. A blu
 date than here. The rules are part of the program: when a country changes its time, an update of
 the program is needed.
 
+### On the screen: Countries (world clock > Countries)
+
+![On the screen: Countries (world clock > Countries)](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_pop_countries.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Solar data | On: the solar indices are fetched from NOAA over the internet. |
+| **2** | Letters | Chosen = the countries on the clock; a letter = all countries with that letter. |
+| **3** | Countries | Tick a country (or a city of a large one) to show its clock. |
+
 ## Sun and propagation
 
 - **Sunrise** and **Sunset** at your station, in your own local time, with "sunrise in h:mm" or

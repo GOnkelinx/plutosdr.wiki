@@ -63,6 +63,16 @@ The same functions as on the Xiegu X6100. They are off while a digital decoder r
   strongest whistle itself; otherwise set **Notch frequency** (100-3000 Hz in 10 Hz steps,
   default 1000 Hz) and **Notch width** (10-100 Hz, default 50 Hz).
 
+### On the screen: Tab Receive, further down: noise blanker, noise reduction, notch
+
+![On the screen: Tab Receive, further down: noise blanker, noise reduction, notch](https://raw.githubusercontent.com/wiki/GOnkelinx/plutosdr/images/mark_set_rx_low.png)
+
+| No. | What | What it does |
+|---|---|---|
+| **1** | Noise blanker | Against pulses (ignition, electric fences): threshold and width. |
+| **2** | Noise reduction | Against hiss; the level. |
+| **3** | Notch | Removes a whistle: by hand (frequency, width) or automatic. |
+
 ## Receiver LO beside the frequency
 
 **Receiver LO beside the frequency (against hum)**: Off, 50, 100 (default) or 200 kHz. The receiver
