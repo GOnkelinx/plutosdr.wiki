@@ -1,3 +1,11 @@
+## 0.1.22
+
+*2026-12-23*
+
+- **QO-100 DATV: tuning on the right frequency.** A tap on a station in the wideband spectrum tuned to the raw centre of BATC's coarse spectrum (often 10-30 kHz off, enough for "No lock"). It now tunes to the frequency of the station's label: the band plan channel when the station sits close to one, else the 12.5 kHz (25 kHz from 700 kS/s) grid.
+- **QO-100 DATV: < Ch / Ch >** without memory channels go to the next station in the wideband spectrum, with its own frequency and symbol rate (they kept the old symbol rate before).
+- Tip when no station is received: Dish finder > BEACON **WB DATV**. Around 0 dB means the wideband (horizontal polarisation) does not arrive: check the LNB output, LNB type under Transverter and the skew. "Let the Pluto modulate" (F5OEO firmware) changes the Pluto's sample rate, also for the receiver.
+
 ## 0.1.21
 
 *2026-12-23*

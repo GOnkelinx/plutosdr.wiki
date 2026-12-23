@@ -130,13 +130,16 @@ without one the receiver makes its **own sweep** of the 9 MHz (about every 2 s, 
 receives nothing and you do not transmit: it pauses while a signal is received, the last sweep
 then stays). Until the first data arrive it says "Waiting for the spectrum...".
 
-- **Tap a signal** to tune to it with its symbol rate. The beacon and signals above 1000 kS/s
+- **Tap a signal** to tune to it with its symbol rate, on the frequency of its label: the band
+  plan's channel when the signal sits close to one, else the 12.5 kHz (25 kHz from 700 kS/s) grid
+  of the labels. The beacon and signals above 1000 kS/s
   cannot be received ("This signal cannot be received here"). Elsewhere you tune to the nearest
   channel centre.
 - **&lt; Ch** / **Ch >** step through the receive memory channels of
   [Choose channel](DATV-channels) when there are any, whether anyone is on them or not; else
-  to the next occupied channel (a signal at least 3 dB above the noise), or to the next channel
-  when none is seen.
+  to the next station in the wideband spectrum, with its frequency and symbol rate as on its label;
+  without a spectrum to the next occupied channel (a signal at least 3 dB above the noise), or to
+  the next channel when none is seen.
 - The **grip** on the border between picture and spectrum: drag it up for a taller spectrum (the
   picture becomes smaller), down for a larger picture; double tap = the normal height.
   Remembered; the mosaic uses the same border.
