@@ -137,9 +137,10 @@ then stays). Until the first data arrive it says "Waiting for the spectrum...".
   channel centre.
 - **&lt; Ch** / **Ch >** step through the receive memory channels of
   [Choose channel](DATV-channels) when there are any, whether anyone is on them or not; else
-  to the next station in the wideband spectrum, with its frequency and symbol rate as on its label;
-  without a spectrum to the next occupied channel (a signal at least 3 dB above the noise), or to
-  the next channel when none is seen.
+  to the next station in the wideband spectrum, with its frequency and symbol rate as on its label
+  (after the last station the first again). The spectrum is BATC's monitor, or without internet the
+  program's own sweep through the SDR. With no station in it, the keys go to every narrow channel
+  N1 - N14 in turn (after N14 comes N1).
 - The **grip** on the border between picture and spectrum: drag it up for a taller spectrum (the
   picture becomes smaller), down for a larger picture; double tap = the normal height.
   Remembered; the mosaic uses the same border.
@@ -311,21 +312,26 @@ bottom.
 - **Choose channel...** (QO-100 DATV only): the channel picker with the **transmit memory
   channels**; a tap on one sets the uplink and symbol rate of that channel.
 - **Modulation**: DVB-S2 QPSK, DVB-S2 8PSK, DVB-S QPSK, DVB-S2 16APSK or DVB-S2 32APSK.
-- **Symbol rate**: 1000, 500, 333, 250, 125, 66 or 33 kS. Changing it proposes a picture size:
-  320x240 at 15 fps up to 125 kS/s, 640x480 at 25 fps up to 500 kS/s, 1280x720 at 25 fps for
-  1000 kS/s (change them afterwards when you like).
+- **Symbol rate**: 1000, 500, 333, 250, 125, 66 or 33 kS. Picture size and frame rate stay as you
+  set them. When the video bit rate is very low for them, the status under the picture says
+  "Low bit rate for ...": a smaller picture or frame rate then looks better (for instance 320x240 at
+  15 fps up to 125 kS, 640x480 at 25 fps up to 500 kS).
 - **FEC**: the code rates of the chosen modulation: DVB-S2 QPSK 1/4 to 9/10, 8PSK 3/5 to 9/10,
   16APSK 2/3 to 9/10, 32APSK 3/4 to 9/10, DVB-S 1/2 to 7/8. A rate that does not exist in the new
   modulation becomes the nearest lower one.
 - **Frame**: **Normal** or **Short** (DVB-S2).
 - **Roll-off**: 0.35, 0.25 or 0.20 (DVB-S2; DVB-S always uses 0.35).
 - **Pilots** (DVB-S2): pilot symbols help the receiver at low signal levels and with drift.
-- **Picture size**: 320x240, 640x360, 640x480, 720x576, 960x540 or 1280x720.
-- **Frame rate**: 10, 15, 20, 25 or 30 fps.
+- **Picture size**: 320x240, 640x360, 640x480, 720x576, 960x540 or 1280x720 (at first 960x540).
+- **Frame rate**: 10, 15, 20, 25 or 30 fps (at first 15). Picture size and frame rate are
+  remembered and stay as they are when you change the symbol rate.
 - **Video codec**: H.264 or H.265. H.265 is made by the processor: a Raspberry Pi 4 uses its
   fastest setting. H.264 is made by the video chip of the Raspberry Pi 4. The video bit rate
   follows from the symbol rate, modulation and FEC (shown under the picture).
-- **Sound (microphone)**: the microphone goes along as MPEG audio layer II, 64 kbit/s.
+- **Sound (microphone)**: the microphone goes along.
+- **Sound codec**: **AAC** (AAC-LC; 24 kbit/s up to 66 kS, 32 kbit/s up to 250 kS, 48 kbit/s above it,
+  so more is left for the picture) or **MP2** (MPEG audio layer II, 64 kbit/s, for a receiver that
+  cannot play AAC).
 
 ### Power
 

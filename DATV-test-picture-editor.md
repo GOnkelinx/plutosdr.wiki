@@ -46,8 +46,8 @@ the clock is UTC.
 
 For **Text** under its row:
 
-- the words (at most 60 characters): capitals, digits and - / : . + (the picture's font has no
-  other characters); tap the field for the keyboard;
+- the words (at most 60 characters): any character, also lower case, accents, other scripts and
+  emoji (the same fonts as the screen); tap the field for the keyboard;
 - **Style**: **Plain**, **News bar** (a red band over the whole width, like a news ticker) or **LED
   ticker** (light dots on a black band);
 - **Running text**: **Still**, **Slow**, **Normal** or **Fast**: the text runs from right to left

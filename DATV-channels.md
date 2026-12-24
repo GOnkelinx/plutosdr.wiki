@@ -38,9 +38,11 @@ then:
   away; a tap on one sets the uplink and symbol rate of that channel, closes the picker and shows
   the transmit view (it does not start transmitting; on air the transmitter stops and starts
   again on the new channel). **+ Own channel** keeps the transmit channel now. The keys **&lt; Ch** /
-  **Ch >** of the transmit view step through these only, also on air; without any they are grey.
+  **Ch >** of the transmit view step through these, also on air; without any they step through the
+  narrow channels N1-N14 in turn, skipping those the BATC spectrum shows busy (the symbol rate is
+  kept within the channel's range).
 
-A transmit memory channel also sets the picture size and frame rate that suit its symbol rate
+A transmit memory channel leaves the picture size and frame rate as they are
 (see [Channel + modulation](DATV#channel--modulation)). The tuning knob moves to the next channel of the
 same section.
 

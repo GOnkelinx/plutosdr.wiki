@@ -61,6 +61,7 @@
 - [Receive](Settings-Receive)
 - [Controls](Settings-Controls)
 - [Keyboard](Settings-Keyboard)
+- [Display: brightness, dimming](Settings-Display)
 - [Fan on a GPIO pin](Settings-Fan-on-a-GPIO-pin)
 - [Network](Settings-Network)
 - [Bluetooth](Settings-Bluetooth)

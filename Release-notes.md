@@ -1,3 +1,15 @@
+## 0.1.24
+
+*2026-12-24*
+
+- Display (Raspberry Pi touch screen): brightness setting and automatic dimming when nobody touches the screen (settings tab Station, under Screen rotation). Dimmed can also be Off (screen dark). The first tap on a dimmed screen only wakes it.
+- QO-100 DATV receive: the channel keys < Ch / Ch > go round through the stations in the wideband spectrum (BATC, or without internet the own sweep through the SDR); with no station in it, through every narrow channel N1 - N14.
+- QO-100 DATV transmit: the channel keys < Ch / Ch > step through the transmit memories; without any, through the free narrow channels N1 - N14 (busy ones in the BATC spectrum are skipped).
+- DATV transmit: sound as AAC (default; 24-48 kbit/s depending on the symbol rate, more room for the picture) or MP2 as before. Picture size and frame rate no longer change with the symbol rate; the status warns when the bit rate is very low for them. A new installation starts with 960x540 at 15 fps (your own choice is kept).
+- DATV transmit: the automatic video bit rate uses more of the transport stream (85 % instead of 75 %, minus the sound), for H.264 and H.265.
+- DATV test pictures: texts are drawn with real fonts: any character (lower case, accents, other scripts, emoji), smooth edges; the LED ticker keeps its dots.
+- Raspberry Pi: serial ports and cameras are no longer handed on to helper programs (a USB serial device could stay busy while the BATC chat ran); the automatic GPS search leaves the ports of the ADALM-Pluto and of Nordic nRF52 dongles alone.
+
 ## 0.1.23
 
 *2026-12-24*

@@ -30,6 +30,9 @@ other way round (for instance to have its cable at the top). The picture turns a
 screen and the mouse follow; the choice is kept and used from the next start on. A quarter turn
 (portrait) is not offered: the screens are made for 800 x 480 landscape.
 
+Under it, on a Pi touch screen: **Brightness**, **Dim when not touched**, **After** and **Dimmed brightness**.
+See [Display](Settings-Display).
+
 ## Station
 
 - **Callsign**: your callsign, up to 10 characters (stored in capitals). Used by the transmit
@@ -67,7 +70,8 @@ The position is used by FT8 / FT4 and WSPR, the log, the DATV test card and the 
   computer without network has no correct clock: the GPS time is then used for the clock.
   Other texts on that line: **GPS off**, **Looking for a GPS receiver on the serial ports...**,
   **GPS paused while scanning**, or the port with "no position yet" and the number of satellites.
-- **GPS port**: **Automatic** tries every serial port, or choose one. On the Raspberry Pi the
+- **GPS port**: **Automatic** tries every serial port except those of an ADALM-Pluto and of Nordic
+  nRF52 dongles (never a GPS), or choose one. On the Raspberry Pi the
   list also shows what is behind each port (maker, product, USB id); on Windows the name of the
   driver (e.g. Silabser0 = Silicon Labs CP210x).
 - **GPS speed**: **Automatic** tries 9600, 4800, 38400 and 115200 Bd, or choose one. Many GPS
