@@ -9,7 +9,10 @@ direction of the signal.
 *The SDRs and their antenna ports.*
 
 - **ADALM-Pluto**: two SMA ports, **TX** and **RX**, full duplex: every instrument works.
-- **LimeSDR**: TX and RX ports like the Pluto (use the TX/RX port pair the app selects).
+- **LimeSDR**: TX and RX ports like the Pluto (use the TX/RX port pair the app selects). The LimeSDR USB covers
+  100 kHz - 3.8 GHz, the **LimeSDR Mini** (v1.x and 2.0) 10 MHz - 3.5 GHz; the instruments keep to that range.
+  Both drivers come with the program: LimeSuite (LimeSDR USB, Mini, Mini 2.0) and, as a spare, LimeSuiteNG
+  (driver `limesuiteng`). A LimeSDR that both find is listed once, through LimeSuite.
 - **HackRF**: one antenna port and half duplex (it cannot transmit and receive at the same
   time): no network analyser, no antenna analyser and no duplex test.
 - **RTL-SDR**: receive only (24 MHz - 1.766 GHz): spectrum analyser, power meter, signal

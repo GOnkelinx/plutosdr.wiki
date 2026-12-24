@@ -173,6 +173,9 @@ Shows the firmware and gateware (FPGA). **Update with LimeUtil...** runs `LimeUt
 carries the versions that belong to it and writes only what differs (about 1 minute). Needs LimeUtil
 (package limesuite).
 
+LimeUtil also knows the **LimeSDR Mini 2.0**. A LimeSDR that only LimeSuiteNG finds (the spare driver, listed with
+"limesuiteng") says "This program cannot update this radio": update it with LimeSuiteNG's own tools.
+
 ## RTL-SDR
 
 An RTL-SDR has no firmware: everything is fixed in the chip. The window shows its USB data (EEPROM):

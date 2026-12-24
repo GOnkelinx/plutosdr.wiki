@@ -1,3 +1,11 @@
+## 0.1.23
+
+*2026-12-24*
+
+- LimeSDR Mini (v1.x and 2.0): the instruments use its own range (10 MHz - 3.5 GHz) instead of the LimeSDR USB range.
+- LimeSuiteNG's SoapySDR module (driver limesuiteng) comes with the package as a spare driver for LimeSDR devices;
+  a LimeSDR that LimeSuite also finds is listed once. udev rules for the LimeSDR are now part of the package.
+
 ## 0.1.22
 
 *2026-12-23*
